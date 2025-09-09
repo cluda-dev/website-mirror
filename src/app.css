@@ -1,9 +1,39 @@
 @import 'tailwindcss';
 
-@import 'tailwindcss';
-
 @import '@skeletonlabs/skeleton';
 @import '@skeletonlabs/skeleton/optional/presets';
 @import '@skeletonlabs/skeleton/themes/cerberus';
+@import './cluda';
+@import './satoshi';
 
 @source '../node_modules/@skeletonlabs/skeleton-svelte/dist';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where([data-mode=dark], [data-mode=dark] *));
+/* @custom-variant dark (&:where(.dark, .dark *)); */
+
+@theme {
+	--font-display: 'Satoshi-Light', sans-serif;
+	--font-display-it: 'Satoshi-LightItalic', sans-serif;
+	--font-bold: 'Satoshi-Bold', sans-serif;
+	--font-bold-it: 'Satoshi-BoldItalic', sans-serif;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+[data-theme='cluda'] .h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+	font-family: var(--font-display);
+	font-weight: 700;
+}
+
+[data-theme='cluda'] strong {
+	font-family: var(--font-bold);
+	font-weight: 700;
+}

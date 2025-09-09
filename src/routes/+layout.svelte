@@ -4,6 +4,8 @@
 	import { repositoryName } from '$lib/prismicio';
 
 	import "../app.css";
+	import NavBar from '$lib/components/NavBar.svelte';
+	import Footer from '$lib/components/Footer.svelte';
 
 	let { children } = $props();
 </script>
@@ -21,7 +23,10 @@
 		<meta name="twitter:card" content="summary_large_image" />
 	{/if}
 </svelte:head>
+
+<NavBar />
 <main>
 	{@render children()}
 </main>
+<Footer />
 <PrismicPreview {repositoryName} />
