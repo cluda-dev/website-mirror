@@ -15,6 +15,8 @@
 @theme {
 	--font-display: 'Satoshi-Light', sans-serif;
 	--font-display-it: 'Satoshi-LightItalic', sans-serif;
+	--font-medium: 'Satoshi-Medium', sans-serif;
+	--font-medium-it: 'Satoshi-MediumItalic', sans-serif;
 	--font-bold: 'Satoshi-Bold', sans-serif;
 	--font-bold-it: 'Satoshi-BoldItalic', sans-serif;
 }

@@ -1,7 +1,4 @@
-<script lang="ts">
-	import type { Content } from '@prismicio/client';
-
-    // export let navigation: Content.MainNavigationDocument;
+<script>
 
 </script>
 
