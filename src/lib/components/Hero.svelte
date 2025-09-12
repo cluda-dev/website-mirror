@@ -23,7 +23,7 @@
             </svg>
         </div>
     
-        <div class="slogan h2 leading-12 mt-6 text-surface-400">
+        <div class="slogan font-display text-3xl md:text-4xl leading-12 mt-6 text-surface-400">
              <PrismicRichText field={slice.primary.slogan} />
         </div>
         

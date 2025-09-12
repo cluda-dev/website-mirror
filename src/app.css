@@ -32,6 +32,7 @@ html {
 .h5,
 .h6 {
 	font-family: var(--font-display);
+	font-weight: 300;
 }
 
 [data-theme='cluda'] strong {
