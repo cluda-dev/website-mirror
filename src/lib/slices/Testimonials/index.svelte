@@ -1,12 +1,61 @@
 <script lang="ts">
 	import { isFilled, type Content } from '@prismicio/client';
 	import { PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
+	import { Splide, SplideSlide, type Options } from '@splidejs/svelte-splide';
+	import '@splidejs/svelte-splide/css';
 	import Testimonial from './Testimonial.svelte';
 
 	type Props = SliceComponentProps<Content.TestimonialsSlice>;
 
 	const { slice }: Props = $props();
+
+	// Slider Props
+	let dNum = 2;
+	let mNum = 1;
+	let duration = 6000;
+	let move = 1;
+
+	const mainOptions : Options = {
+		autoplay: true,
+		lazyLoad: 'nearby',
+		interval: duration,
+		type: 'loop',
+		perPage: dNum,
+		perMove: move,
+		gap: '0.25rem',
+		arrows: false,
+		pagination: false,
+		autoHeight: true
+	};
+
+	const mobileOptions : Options = {
+		autoplay: true,
+		lazyLoad: 'nearby',
+		interval: duration,
+		type: 'loop',
+		perPage: mNum,
+		perMove: move,
+		gap: '0.5rem',
+		arrows: false,
+		pagination: true,
+		autoHeight: true
+	};
 </script>
+
+<!-- Slider -->
+{#snippet slider(options : Options)}
+	<Splide {options} aria-label="Testimonials">
+		{#each slice.primary.quotes as item, i}
+
+			<SplideSlide>
+				<div id={'testimonials_'+ i.toString()} class="item">
+					<Testimonial {item}/>
+				</div>
+			</SplideSlide>
+
+		{/each}
+	</Splide>
+{/snippet}
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
 	<div class="w-full max-w-7xl mx-auto mb-10">
@@ -24,12 +73,14 @@
 			{/if}
 		</div>
 
-		<div class="quotes grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 px-4">
-			{#each slice.primary.quotes as item, i}
-				<div id={'testimonials_'+ i.toString()} class="item">
-					<Testimonial {item}/>
-				</div>
-			{/each}
+		<div class="quotes px-4">
+
+			<div class="hidden lg:block">
+				{@render slider(mainOptions)}
+			</div>
+			<div class="block lg:hidden">
+				{@render slider(mobileOptions)}
+			</div>
 		</div>
 
 	</div>

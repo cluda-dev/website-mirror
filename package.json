@@ -17,6 +17,9 @@
 	"dependencies": {
 		"@prismicio/client": "^7.20.1",
 		"@prismicio/svelte": "^2.0.0",
+		"@splidejs/splide": "^4.1.4",
+		"@splidejs/svelte-splide": "^0.2.9",
+		"@sveltejs/adapter-netlify": "^5.2.3",
 		"@tailwindcss/vite": "^4.1.13",
 		"tailwindcss": "^4.1.13"
 	},

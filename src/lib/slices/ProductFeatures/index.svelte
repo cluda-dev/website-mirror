@@ -8,7 +8,7 @@
 </script>
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full max-w-7xl mx-auto">
+	<div class="w-full max-w-7xl mx-auto min-h-[75dvh]">
 		<div class="py-12 px-4 md:px-0 text-center text-balance">
 			{#if isFilled.keyText(slice.primary.title)}
 				<h2 class="h2">{slice.primary.title}</h2>
