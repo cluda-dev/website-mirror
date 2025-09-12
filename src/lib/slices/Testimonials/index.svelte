@@ -24,7 +24,7 @@
 		perMove: move,
 		gap: '0.25rem',
 		arrows: false,
-		pagination: false,
+		pagination: true,
 		autoHeight: true
 	};
 
@@ -85,3 +85,12 @@
 
 	</div>
 </section>
+
+<style>
+    :global(.splide__pagination__page.is-active) {
+        background-color: var(--color-primary-500)
+    }
+   :global(.splide__pagination__page) {
+        background-color: var(--color-surface-950);
+    }
+</style>
