@@ -3,6 +3,7 @@
 	import { PrismicLink } from '@prismicio/svelte';
 	import { onDestroy, onMount } from "svelte";
 	import Logo from "./Logo.svelte";
+	import NavCta from './NavCta.svelte';
 
     const { navigation } = $props<{ navigation: Content.MainNavDocument }>();
 
@@ -49,7 +50,7 @@
 </script>
 
 <header>
-    <div class={`w-full fixed top-0 left-0 z-50 transition-all duration-500 ease-in-out ${showNav ? 'bg-transparent -translate-y-60' : 'bg-surface-50/10 backdrop-blur-sm'}`}>
+    <div class={`w-full fixed top-0 left-0 z-50 transition-all duration-500 ease-in-out ${showNav ? 'bg-transparent -translate-y-60' : 'bg-surface-900/20 backdrop-blur-sm'}`}>
         <nav class="w-full max-w-screen-xl min-h-20 mx-auto md:flex md:justify-between md:items-center md:px-6">
             <!-- NavBar content -->
              <div class="flex items-center justify-between">
@@ -93,6 +94,8 @@
                     {#each navigation.data.nav_item as item, index }
                         <PrismicLink class="font-medium text-surface-50 dark:text-surface-100 hover:text-white md:hover:text-primary-500 py-4 px-2 transition-all duration-250 ease-in-out hover:bg-primary-500 dark:hover:bg-surface-800 md:hover:bg-transparent md:dark:hover:bg-transparent" field={item.link} aria-label={item.link} onclick={showMenu? toggleNavbar : undefined}>{item.label}</PrismicLink>
                     {/each}
+
+                    <NavCta data={navigation.data.cta} />
                     
                 </div>
 

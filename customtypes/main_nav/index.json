@@ -32,6 +32,17 @@
 						}
 					}
 				}
+			},
+			"cta": {
+				"type": "Link",
+				"config": {
+					"label": "Call To Action",
+					"placeholder": "",
+					"select": null,
+					"allowTargetBlank": true,
+					"allowText": true,
+					"repeat": false
+				}
 			}
 		}
 	}

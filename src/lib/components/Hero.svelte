@@ -6,7 +6,7 @@
 </script>
 
 <div class="hero-wrapper w-full max-w-7xl -mt-12 mx-auto bg-primary-500">
-    <div class="noisy min-h-full h-[100dvh] lg:h-[60em] relative flex justify-center items-center flex-row overflow-hidden">
+    <div class="noisy min-h-full h-[110dvh] lg:h-[60em] relative flex justify-center items-center flex-row overflow-hidden">
         <!-- svg noise filter -->
         <svg style="display: none;">
             <filter id="noise">
@@ -23,7 +23,7 @@
             </svg>
         </div>
     
-        <div class="slogan h2 leading-12 mt-8 text-surface-400">
+        <div class="slogan h2 leading-12 mt-6 text-surface-400">
              <PrismicRichText field={slice.primary.slogan} />
         </div>
         
