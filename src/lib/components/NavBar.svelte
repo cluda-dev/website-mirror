@@ -1,6 +1,10 @@
-<script>
+<script lang="ts">
+    import { type Content} from '@prismicio/client';
+	import { PrismicLink } from '@prismicio/svelte';
 	import { onDestroy, onMount } from "svelte";
 	import Logo from "./Logo.svelte";
+
+    const { navigation } = $props<{ navigation: Content.MainNavDocument }>();
 
     const scrollNavBar = 80;
     let showNav = $state(false);
@@ -85,12 +89,11 @@
                 <div
                 class={`uppercase text-center md:text-left flex-col space-y-1 md:flex md:space-y-0 md:flex-row md:items-center md:space-x-6 lg:space-x-10 md:mt-0 bg-gray-100 dark:bg-secondary-600 md:bg-transparent md:dark:bg-transparent py-1 ${showMenu ? 'flex' : 'hidden'}`}
                 >
-                    <div class="text-surface-50 dark:text-surface-100 hover:text-secondary-800 md:hover:text-secondary-800 py-4 px-2 transition-all duration-250 ease-in-out hover:bg-primary-900 dark:hover:bg-secondary-800 md:hover:bg-transparent md:dark:hover:bg-transparent">
-                        <a href="/">Home</a>                    
-                    </div>
-                    <div class="text-surface-50 dark:text-surface-100 hover:text-secondary-800 md:hover:text-secondary-800 py-4 px-2 transition-all duration-250 ease-in-out hover:bg-primary-900 dark:hover:bg-secondary-800 md:hover:bg-transparent md:dark:hover:bg-transparent">
-                        <a href="/another-page">Another Page</a>                    
-                    </div>
+
+                    {#each navigation.data.nav_item as item, index }
+                        <PrismicLink class="text-surface-50 dark:text-surface-100 hover:text-secondary-800 md:hover:text-secondary-800 py-4 px-2 transition-all duration-250 ease-in-out hover:bg-primary-900 dark:hover:bg-secondary-800 md:hover:bg-transparent md:dark:hover:bg-transparent" field={item.link} aria-label={item.link} onclick={showMenu? toggleNavbar : undefined}>{item.label}</PrismicLink>
+                    {/each}
+                    
                 </div>
 
         </nav>

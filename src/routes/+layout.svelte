@@ -7,7 +7,7 @@
 	import NavBar from '$lib/components/NavBar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 
-	let { children } = $props();
+	let { children, data } = $props();
 </script>
 
 <svelte:head>
@@ -24,9 +24,11 @@
 	{/if}
 </svelte:head>
 
-<NavBar />
+<NavBar navigation={data.navigation} />
+{#key data.url }
 <main>
 	{@render children()}
 </main>
-<Footer />
+<Footer footer={data.footer} />
+{/key}
 <PrismicPreview {repositoryName} />
