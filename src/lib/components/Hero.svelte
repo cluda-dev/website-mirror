@@ -15,7 +15,7 @@
             </filter>
         </svg>
     
-        <div class="logo-wrapper w-64 h-32 my-12 -ml-20" aria-label="cluda logo" title={slice.primary.title}>
+        <div class="logo-wrapper w-48 h-48 mt-24 -ml-20" aria-label="cluda logo" title={slice.primary.title}>
             <svg id="logo_cluda" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 2000 1200" fill="#ede9e4">
                 <path id="c" class="st0" d="M985.21,361.68c119.11,0,208.15,70.54,233.59,175.77h-54.35c-23.13-82.1-97.14-128.36-179.24-128.36-123.73,0-211.62,94.83-211.62,245.16s80.95,241.69,204.68,241.69c89.04,0,163.05-50.88,188.49-126.05h54.35c-30.07,105.23-124.89,174.62-242.84,174.62-152.64,0-256.72-115.64-256.72-289.1s104.08-293.73,263.66-293.73Z"/>
                 <rect id="line" class="st0" x="829.79" y="255.49" width="283.08" height="47.69"/>
@@ -23,7 +23,7 @@
             </svg>
         </div>
     
-        <div class="slogan h2 leading-12 tracking-wide mt-8 text-surface-400">
+        <div class="slogan h2 leading-12 mt-8 text-surface-400">
              <PrismicRichText field={slice.primary.slogan} />
         </div>
         

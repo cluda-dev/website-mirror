@@ -91,7 +91,7 @@
                 >
 
                     {#each navigation.data.nav_item as item, index }
-                        <PrismicLink class="text-surface-50 dark:text-surface-100 hover:text-white md:hover:text-primary-500 py-4 px-2 transition-all duration-250 ease-in-out hover:bg-primary-500 dark:hover:bg-surface-800 md:hover:bg-transparent md:dark:hover:bg-transparent" field={item.link} aria-label={item.link} onclick={showMenu? toggleNavbar : undefined}>{item.label}</PrismicLink>
+                        <PrismicLink class="font-medium text-surface-50 dark:text-surface-100 hover:text-white md:hover:text-primary-500 py-4 px-2 transition-all duration-250 ease-in-out hover:bg-primary-500 dark:hover:bg-surface-800 md:hover:bg-transparent md:dark:hover:bg-transparent" field={item.link} aria-label={item.link} onclick={showMenu? toggleNavbar : undefined}>{item.label}</PrismicLink>
                     {/each}
                     
                 </div>
