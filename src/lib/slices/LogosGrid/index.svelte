@@ -66,11 +66,6 @@
 				{#if isFilled.keyText(slice.primary.subtitle)}
 				<h4 class="h4 my-4">{slice.primary.subtitle}</h4>
 				{/if}
-				{#if isFilled.richText(slice.primary.description)}
-				<div class="my-4 lg:mb-0 px-4 md:max-w-[32em] text-pretty mx-auto">
-					<PrismicRichText field={slice.primary.description} />
-				</div>
-				{/if}
 			</div>
 		{/if}
 
@@ -79,10 +74,18 @@
 			{#each slice.primary.logos as item, i}
 				{#if isFilled.image(item.logo)}
 					<div class="flex justify-center items-center grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-300">
-						<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="h-full max-h-64 object-contain cursor-pointer" />
+						<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="h-full max-h-60 object-cover cursor-pointer" />
 					</div>
 				{/if}
 			{/each}
+		</div>
+
+		<div class="-mt-2 pb-8 px-4 md:px-0 text-center text-balance">
+			{#if isFilled.richText(slice.primary.description)}
+			<div class="my-4 lg:mb-0 px-4 md:max-w-[32em] text-pretty mx-auto">
+				<PrismicRichText field={slice.primary.description} />
+			</div>
+			{/if}
 		</div>
 	</div>
 </section>
