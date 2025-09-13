@@ -21,7 +21,7 @@
 		type: 'loop',
 		perPage: dNum,
 		perMove: move,
-		gap: '0.5rem',
+		gap: '0.25rem',
 		arrows: false,
 		pagination: false,
 		autoHeight: true
@@ -34,7 +34,7 @@
 		type: 'loop',
 		perPage: mNum,
 		perMove: move,
-		gap: '0.5rem',
+		gap: '0.35rem',
 		arrows: false,
 		pagination: false,
 		autoHeight: true
@@ -90,7 +90,7 @@
 </section>
 {:else if slice.variation === 'logosSlider'}
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full max-w-5xl mx-auto min-h-[25dvh]">
+	<div class="w-full max-w-5xl mx-auto min-h-fit">
 		<!-- Text -->
 		{#if isFilled.keyText(slice.primary.title)}
 			<div class="pb-12 px-4 md:px-0 text-center text-balance">

@@ -10,7 +10,7 @@
 </script>
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full max-w-7xl mx-auto min-h-full h-[50dvh] lg:h-[30em] mt-40 lg:mt-20 grid content-center">
+	<div class="w-full max-w-7xl mx-auto min-h-full h-[50dvh] lg:min-h-[20em] mt-40 lg:mt-20 grid content-center">
 		{#if isFilled.keyText(slice.primary.cta_label)}
 
 			<button class="flex justify-end gap-1 min-w-fit max-w-0.5 bg-black hover:bg-primary-600 text-surface-500 text-sm px-6 py-1 rounded-full mx-auto">
@@ -36,7 +36,7 @@
 			</div>
 			{/if}
 		</div>
-		<div class="pb-8 px-4 md:px-0 mx-auto">
+		<div class="px-4 md:px-0 mx-auto">
 			<EmailInput />
 		</div>
 
