@@ -1,11 +1,60 @@
 <script lang="ts">
 	import { isFilled, type Content } from '@prismicio/client';
 	import { PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
+	import { Splide, SplideSlide, type Options } from '@splidejs/svelte-splide';
+	import '@splidejs/svelte-splide/css';
 
 	type Props = SliceComponentProps<Content.LogosGridSlice>;
 
 	const { slice }: Props = $props();
+
+	// Slider Props
+	let dNum = 7;
+	let mNum = 3;
+	let duration = 5000;
+	let move = 2;
+
+	const mainOptions : Options = {
+		autoplay: true,
+		lazyLoad: 'nearby',
+		interval: duration,
+		type: 'loop',
+		perPage: dNum,
+		perMove: move,
+		gap: '0.5rem',
+		arrows: false,
+		pagination: false,
+		autoHeight: true
+	};
+
+	const mobileOptions : Options = {
+		autoplay: true,
+		lazyLoad: 'nearby',
+		interval: duration,
+		type: 'loop',
+		perPage: mNum,
+		perMove: move,
+		gap: '0.5rem',
+		arrows: false,
+		pagination: false,
+		autoHeight: true
+	};
 </script>
+
+<!-- Logo Slider -->
+{#snippet slider(options : Options)}
+	<Splide {options} aria-label="Logos Slider">
+		{#each slice.primary.logos as item, i}
+			{#if isFilled.image(item.logo)}
+				<SplideSlide>
+					<div class="flex justify-center items-center p-4 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-300">
+						<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="max-h-18 object-contain cursor-pointer" />
+					</div>
+				</SplideSlide>
+			{/if}
+		{/each}
+	</Splide>
+{/snippet}
 
 {#if slice.variation === 'logosXl'}
 	<section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
@@ -39,8 +88,43 @@
 		</div>
 	</div>
 </section>
-{:else}
+{:else if slice.variation === 'logosSlider'}
+<section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
+	<div class="w-full max-w-5xl mx-auto min-h-[25dvh]">
+		<!-- Text -->
+		{#if isFilled.keyText(slice.primary.title)}
+			<div class="pb-12 px-4 md:px-0 text-center text-balance">
+				<h2 class="h2">{slice.primary.title}</h2>
+				{#if isFilled.keyText(slice.primary.subtitle)}
+				<h4 class="h4 my-4">{slice.primary.subtitle}</h4>
+				{/if}
+				{#if isFilled.richText(slice.primary.description)}
+				<div class="my-4 lg:mb-8 px-4 md:max-w-[32em] text-pretty mx-auto">
+					<PrismicRichText field={slice.primary.description} />
+				</div>
+				{/if}
+			</div>
+		{/if}
 
+		<!-- Logos -->
+		 <div class="hidden md:block">
+			{@render slider(mainOptions )}
+		</div>
+		<div class="block md:hidden">
+			{@render slider(mobileOptions )}
+		</div>
+		<!-- <div class="max-w-4xl mx-auto grid grid-cols-3 md:grid-cols-4 gap-2 lg:grid-cols-6 pb-6">
+			{#each slice.primary.logos as item, i}
+				{#if isFilled.image(item.logo)}
+					<div class="flex justify-center items-center p-4 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-300">
+						<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="max-h-18 object-contain cursor-pointer" />
+					</div>
+				{/if}
+			{/each}
+		</div> -->
+	</div>
+</section>
+{:else}
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
 	<div class="w-full max-w-7xl mx-auto min-h-[25dvh]">
 		<!-- Text -->

@@ -433,6 +433,41 @@ export interface LogosGridSliceLogosXlPrimaryLogosItem {
 }
 
 /**
+ * Item in *LogosGrid → LogosSlider → Primary → Logos*
+ */
+export interface LogosGridSliceLogosSliderPrimaryLogosItem {
+	/**
+	 * Company field in *LogosGrid → LogosSlider → Primary → Logos*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.logosSlider.primary.logos[].company
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	company: prismic.KeyTextField;
+
+	/**
+	 * Logo field in *LogosGrid → LogosSlider → Primary → Logos*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.logosSlider.primary.logos[].logo
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	logo: prismic.ImageField<never>;
+
+	/**
+	 * Logo Link field in *LogosGrid → LogosSlider → Primary → Logos*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.logosSlider.primary.logos[].logo_link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	logo_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
  * Primary content in *LogosGrid → Default → Primary*
  */
 export interface LogosGridSliceDefaultPrimary {
@@ -549,9 +584,70 @@ export type LogosGridSliceLogosXl = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *LogosGrid → LogosSlider → Primary*
+ */
+export interface LogosGridSliceLogosSliderPrimary {
+	/**
+	 * Title field in *LogosGrid → LogosSlider → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.logosSlider.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *LogosGrid → LogosSlider → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.logosSlider.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+
+	/**
+	 * Description field in *LogosGrid → LogosSlider → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.logosSlider.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * Logos field in *LogosGrid → LogosSlider → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.logosSlider.primary.logos[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	logos: prismic.GroupField<Simplify<LogosGridSliceLogosSliderPrimaryLogosItem>>;
+}
+
+/**
+ * LogosSlider variation for LogosGrid Slice
+ *
+ * - **API ID**: `logosSlider`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LogosGridSliceLogosSlider = prismic.SharedSliceVariation<
+	'logosSlider',
+	Simplify<LogosGridSliceLogosSliderPrimary>,
+	never
+>;
+
+/**
  * Slice variation for *LogosGrid*
  */
-type LogosGridSliceVariation = LogosGridSliceDefault | LogosGridSliceLogosXl;
+type LogosGridSliceVariation =
+	| LogosGridSliceDefault
+	| LogosGridSliceLogosXl
+	| LogosGridSliceLogosSlider;
 
 /**
  * LogosGrid Shared Slice
@@ -968,9 +1064,12 @@ declare module '@prismicio/client' {
 			LogosGridSliceDefaultPrimary,
 			LogosGridSliceLogosXlPrimaryLogosItem,
 			LogosGridSliceLogosXlPrimary,
+			LogosGridSliceLogosSliderPrimaryLogosItem,
+			LogosGridSliceLogosSliderPrimary,
 			LogosGridSliceVariation,
 			LogosGridSliceDefault,
 			LogosGridSliceLogosXl,
+			LogosGridSliceLogosSlider,
 			ProductFeaturesSlice,
 			ProductFeaturesSliceDefaultPrimary,
 			ProductFeaturesSliceGridLeftPrimary,
