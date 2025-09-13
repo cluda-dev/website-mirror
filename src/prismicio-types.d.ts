@@ -398,6 +398,41 @@ export interface LogosGridSliceDefaultPrimaryLogosItem {
 }
 
 /**
+ * Item in *LogosGrid → Logos XL → Primary → Logos*
+ */
+export interface LogosGridSliceLogosXlPrimaryLogosItem {
+	/**
+	 * Company field in *LogosGrid → Logos XL → Primary → Logos*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.logosXl.primary.logos[].company
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	company: prismic.KeyTextField;
+
+	/**
+	 * Logo field in *LogosGrid → Logos XL → Primary → Logos*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.logosXl.primary.logos[].logo
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	logo: prismic.ImageField<never>;
+
+	/**
+	 * Logo Link field in *LogosGrid → Logos XL → Primary → Logos*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.logosXl.primary.logos[].logo_link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	logo_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
  * Primary content in *LogosGrid → Default → Primary*
  */
 export interface LogosGridSliceDefaultPrimary {
@@ -420,6 +455,16 @@ export interface LogosGridSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	subtitle: prismic.KeyTextField;
+
+	/**
+	 * Description field in *LogosGrid → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.default.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
 
 	/**
 	 * Logos field in *LogosGrid → Default → Primary*
@@ -446,9 +491,67 @@ export type LogosGridSliceDefault = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *LogosGrid → Logos XL → Primary*
+ */
+export interface LogosGridSliceLogosXlPrimary {
+	/**
+	 * Title field in *LogosGrid → Logos XL → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.logosXl.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *LogosGrid → Logos XL → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.logosXl.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+
+	/**
+	 * Description field in *LogosGrid → Logos XL → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.logosXl.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * Logos field in *LogosGrid → Logos XL → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.logosXl.primary.logos[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	logos: prismic.GroupField<Simplify<LogosGridSliceLogosXlPrimaryLogosItem>>;
+}
+
+/**
+ * Logos XL variation for LogosGrid Slice
+ *
+ * - **API ID**: `logosXl`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LogosGridSliceLogosXl = prismic.SharedSliceVariation<
+	'logosXl',
+	Simplify<LogosGridSliceLogosXlPrimary>,
+	never
+>;
+
+/**
  * Slice variation for *LogosGrid*
  */
-type LogosGridSliceVariation = LogosGridSliceDefault;
+type LogosGridSliceVariation = LogosGridSliceDefault | LogosGridSliceLogosXl;
 
 /**
  * LogosGrid Shared Slice
@@ -744,8 +847,11 @@ declare module '@prismicio/client' {
 			LogosGridSlice,
 			LogosGridSliceDefaultPrimaryLogosItem,
 			LogosGridSliceDefaultPrimary,
+			LogosGridSliceLogosXlPrimaryLogosItem,
+			LogosGridSliceLogosXlPrimary,
 			LogosGridSliceVariation,
 			LogosGridSliceDefault,
+			LogosGridSliceLogosXl,
 			ProductFeaturesSlice,
 			ProductFeaturesSliceDefaultPrimary,
 			ProductFeaturesSliceVariation,
