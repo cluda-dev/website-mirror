@@ -14,9 +14,9 @@
             <form class="space-y-6 text-gray-500">
 
                 <div class="mt-4 input-group grid-cols-[auto_1fr_auto] rounded-full">
-                    <input class="ig-input bg-white text-sm text-gray-50 placeholder:text-gray-500" type="text" placeholder="Your email..."/>
+                    <input class="ig-input bg-white text-sm text-gray-600 placeholder:text-gray-500" type="text" placeholder="Your email..."/>
                     
-                    <button type="submit" id="submit" class="ig-btn text-sm btn-md bg-surface-950 text-surface-100 dark:bg-secondary-700 hover:bg-primary-600 hover:text-surface-300 dark:hover:text-secondary-100 dark:text-surface-100 dark:hover:bg-secondary-400">Get Started</button>
+                    <button type="submit" id="submit" class="ig-btn text-sm font-medium btn-md bg-surface-950 text-surface-100 dark:bg-secondary-700 hover:bg-primary-600 hover:text-surface-300 dark:hover:text-secondary-100 dark:text-surface-100 dark:hover:bg-secondary-400">Get Started</button>
                 </div>
             </form>
         </div>
