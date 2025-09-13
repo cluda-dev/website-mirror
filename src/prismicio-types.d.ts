@@ -621,9 +621,128 @@ export type ProductFeaturesSliceDefault = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *ProductFeatures → GridLeft → Primary*
+ */
+export interface ProductFeaturesSliceGridLeftPrimary {
+	/**
+	 * Title field in *ProductFeatures → GridLeft → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.gridLeft.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *ProductFeatures → GridLeft → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.gridLeft.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+
+	/**
+	 * Description field in *ProductFeatures → GridLeft → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.gridLeft.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * Featured Image field in *ProductFeatures → GridLeft → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.gridLeft.primary.featured_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	featured_image: prismic.ImageField<never>;
+}
+
+/**
+ * GridLeft variation for ProductFeatures Slice
+ *
+ * - **API ID**: `gridLeft`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProductFeaturesSliceGridLeft = prismic.SharedSliceVariation<
+	'gridLeft',
+	Simplify<ProductFeaturesSliceGridLeftPrimary>,
+	never
+>;
+
+/**
+ * Primary content in *ProductFeatures → GridRight → Primary*
+ */
+export interface ProductFeaturesSliceGridRightPrimary {
+	/**
+	 * Title field in *ProductFeatures → GridRight → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.gridRight.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *ProductFeatures → GridRight → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.gridRight.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+
+	/**
+	 * Description field in *ProductFeatures → GridRight → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.gridRight.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * Featured Image field in *ProductFeatures → GridRight → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.gridRight.primary.featured_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	featured_image: prismic.ImageField<never>;
+}
+
+/**
+ * GridRight variation for ProductFeatures Slice
+ *
+ * - **API ID**: `gridRight`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProductFeaturesSliceGridRight = prismic.SharedSliceVariation<
+	'gridRight',
+	Simplify<ProductFeaturesSliceGridRightPrimary>,
+	never
+>;
+
+/**
  * Slice variation for *ProductFeatures*
  */
-type ProductFeaturesSliceVariation = ProductFeaturesSliceDefault;
+type ProductFeaturesSliceVariation =
+	| ProductFeaturesSliceDefault
+	| ProductFeaturesSliceGridLeft
+	| ProductFeaturesSliceGridRight;
 
 /**
  * ProductFeatures Shared Slice
@@ -854,8 +973,12 @@ declare module '@prismicio/client' {
 			LogosGridSliceLogosXl,
 			ProductFeaturesSlice,
 			ProductFeaturesSliceDefaultPrimary,
+			ProductFeaturesSliceGridLeftPrimary,
+			ProductFeaturesSliceGridRightPrimary,
 			ProductFeaturesSliceVariation,
 			ProductFeaturesSliceDefault,
+			ProductFeaturesSliceGridLeft,
+			ProductFeaturesSliceGridRight,
 			RichTextSlice,
 			RichTextSliceDefaultPrimary,
 			RichTextSliceVariation,
