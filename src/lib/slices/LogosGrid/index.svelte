@@ -1,0 +1,35 @@
+<script lang="ts">
+	import { isFilled, type Content } from '@prismicio/client';
+	import type { SliceComponentProps } from '@prismicio/svelte';
+
+	type Props = SliceComponentProps<Content.LogosGridSlice>;
+
+	const { slice }: Props = $props();
+</script>
+
+<section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
+	<div class="w-full max-w-7xl mx-auto min-h-[25dvh]">
+		<!-- Text -->
+		{#if isFilled.keyText(slice.primary.title)}
+			<div class="pb-12 px-4 md:px-0 text-center text-balance">
+				<h2 class="h2">{slice.primary.title}</h2>
+				{#if isFilled.keyText(slice.primary.subtitle)}
+				<h4 class="h4 my-4">{slice.primary.subtitle}</h4>
+				{/if}
+			</div>
+		{/if}
+
+		<!-- Logos -->
+		<div class="max-w-4xl mx-auto grid grid-cols-3 md:grid-cols-4 gap-2 lg:grid-cols-6 pb-6 md:pt-2">
+			<!-- {@render squareBoxes()} -->
+
+			{#each slice.primary.logos as item, i}
+				{#if isFilled.image(item.logo)}
+					<div class="flex justify-center items-center p-4 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-300">
+						<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="max-h-18 object-contain cursor-pointer" />
+					</div>
+				{/if}
+			{/each}
+		</div>
+	</div>
+</section>

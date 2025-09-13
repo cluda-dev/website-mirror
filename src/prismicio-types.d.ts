@@ -156,6 +156,8 @@ export type MainNavDocument<Lang extends string = string> = prismic.PrismicDocum
 >;
 
 type PageDocumentDataSlicesSlice =
+	| LogosGridSlice
+	| GetStartedSlice
 	| TestimonialsSlice
 	| ProductFeaturesSlice
 	| HeroSlice
@@ -237,6 +239,78 @@ export type PageDocument<Lang extends string = string> = prismic.PrismicDocument
 export type AllDocumentTypes = FooterDocument | MainNavDocument | PageDocument;
 
 /**
+ * Primary content in *GetStarted → Default → Primary*
+ */
+export interface GetStartedSliceDefaultPrimary {
+	/**
+	 * Title field in *GetStarted → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: get_started.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *GetStarted → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: get_started.default.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+
+	/**
+	 * Description field in *GetStarted → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: get_started.default.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * CTA Label field in *GetStarted → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: get_started.default.primary.cta_label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	cta_label: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for GetStarted Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type GetStartedSliceDefault = prismic.SharedSliceVariation<
+	'default',
+	Simplify<GetStartedSliceDefaultPrimary>,
+	never
+>;
+
+/**
+ * Slice variation for *GetStarted*
+ */
+type GetStartedSliceVariation = GetStartedSliceDefault;
+
+/**
+ * GetStarted Shared Slice
+ *
+ * - **API ID**: `get_started`
+ * - **Description**: GetStarted
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type GetStartedSlice = prismic.SharedSlice<'get_started', GetStartedSliceVariation>;
+
+/**
  * Primary content in *Hero → Default → Primary*
  */
 export interface HeroSliceDefaultPrimary {
@@ -287,6 +361,103 @@ type HeroSliceVariation = HeroSliceDefault;
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type HeroSlice = prismic.SharedSlice<'hero', HeroSliceVariation>;
+
+/**
+ * Item in *LogosGrid → Default → Primary → Logos*
+ */
+export interface LogosGridSliceDefaultPrimaryLogosItem {
+	/**
+	 * Company field in *LogosGrid → Default → Primary → Logos*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.default.primary.logos[].company
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	company: prismic.KeyTextField;
+
+	/**
+	 * Logo field in *LogosGrid → Default → Primary → Logos*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.default.primary.logos[].logo
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	logo: prismic.ImageField<never>;
+
+	/**
+	 * Logo Link field in *LogosGrid → Default → Primary → Logos*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.default.primary.logos[].logo_link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	logo_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Primary content in *LogosGrid → Default → Primary*
+ */
+export interface LogosGridSliceDefaultPrimary {
+	/**
+	 * Title field in *LogosGrid → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *LogosGrid → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.default.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+
+	/**
+	 * Logos field in *LogosGrid → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: logos_grid.default.primary.logos[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	logos: prismic.GroupField<Simplify<LogosGridSliceDefaultPrimaryLogosItem>>;
+}
+
+/**
+ * Default variation for LogosGrid Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LogosGridSliceDefault = prismic.SharedSliceVariation<
+	'default',
+	Simplify<LogosGridSliceDefaultPrimary>,
+	never
+>;
+
+/**
+ * Slice variation for *LogosGrid*
+ */
+type LogosGridSliceVariation = LogosGridSliceDefault;
+
+/**
+ * LogosGrid Shared Slice
+ *
+ * - **API ID**: `logos_grid`
+ * - **Description**: LogosGrid
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type LogosGridSlice = prismic.SharedSlice<'logos_grid', LogosGridSliceVariation>;
 
 /**
  * Primary content in *ProductFeatures → Default → Primary*
@@ -562,10 +733,19 @@ declare module '@prismicio/client' {
 			PageDocumentData,
 			PageDocumentDataSlicesSlice,
 			AllDocumentTypes,
+			GetStartedSlice,
+			GetStartedSliceDefaultPrimary,
+			GetStartedSliceVariation,
+			GetStartedSliceDefault,
 			HeroSlice,
 			HeroSliceDefaultPrimary,
 			HeroSliceVariation,
 			HeroSliceDefault,
+			LogosGridSlice,
+			LogosGridSliceDefaultPrimaryLogosItem,
+			LogosGridSliceDefaultPrimary,
+			LogosGridSliceVariation,
+			LogosGridSliceDefault,
 			ProductFeaturesSlice,
 			ProductFeaturesSliceDefaultPrimary,
 			ProductFeaturesSliceVariation,
