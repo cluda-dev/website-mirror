@@ -58,7 +58,7 @@
 
 {#if slice.variation === 'logosXl'}
 	<section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full max-w-7xl mx-auto min-h-[25dvh]">
+	<div class="w-full max-w-7xl mx-auto min-h-fit">
 		<!-- Text -->
 		{#if isFilled.keyText(slice.primary.title)}
 			<div class="py-8 px-4 md:px-0 text-center text-balance">
@@ -75,13 +75,11 @@
 		{/if}
 
 		<!-- Logos -->
-		<div class="max-w-4xl mx-auto -mt-8 grid grid-cols-2 gap-1 pb-6 px-6">
-			<!-- {@render squareBoxes()} -->
-
+		<div class="max-w-3xl h-fit mx-auto -mt-8 grid grid-cols-2 gap-1 pb-0 px-6">
 			{#each slice.primary.logos as item, i}
 				{#if isFilled.image(item.logo)}
-					<div class="flex justify-center items-center px-4 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-300">
-						<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="max-h-64 object-contain cursor-pointer" />
+					<div class="flex justify-center items-center grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-300">
+						<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="h-full max-h-64 object-contain cursor-pointer" />
 					</div>
 				{/if}
 			{/each}
