@@ -9,9 +9,9 @@
 
 {#if slice.variation === 'gridLeft'}
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="mx-8">
+	<div class="mx-8 my-12">
 		<div class="w-full max-w-7xl mx-auto min-h-fit overflow-clip bg-black rounded-xl">
-			<div class="grid grid-cols-2 gap-2">
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-2 min-h-[25em] ">
 				<div class="text-left text-balance content-center justify-center p-10">
 					<div class="text-surface-500">
 						{#if isFilled.keyText(slice.primary.title)}
@@ -26,7 +26,7 @@
 						</div>
 						{/if}
 						
-						<button class="btn-sm mx-4 my-4 md:m-0 py-2 px-4 font-medium text-surface-100 border-1 rounded-lg uppercase hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-200">
+						<button class="btn-sm md:mx-4 my-4 md:m-0 py-2 px-4 font-medium text-surface-100 border-1 rounded-lg uppercase hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-200">
 							See Feature
 						</button>
 					</div>
@@ -42,7 +42,7 @@
 </section>
 {:else if slice.variation === 'gridRight'}
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="mx-8">
+	<div class="mx-8 my-12">
 		<div class="w-full max-w-7xl mx-auto min-h-fit overflow-clip bg-black rounded-xl">
 			<div class="grid grid-cols-2 gap-2">
 				{#if isFilled.image(slice.primary.featured_image)}
