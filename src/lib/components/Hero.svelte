@@ -5,7 +5,7 @@
     let {slice} = $props();
 </script>
 
-<div class="hero-wrapper w-full max-w-7xl mx-auto bg-primary-500">
+<div class="hero-wrapper w-full max-w-7xl mx-auto bg-primary-500 mb-6 lg:mb-12">
     <div class="noisy min-h-full h-[110dvh] lg:h-[60em] relative flex justify-center items-center flex-row overflow-hidden">
         <!-- svg noise filter -->
         <svg style="display: none;">

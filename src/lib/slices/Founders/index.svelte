@@ -9,12 +9,12 @@
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
 	<div class="w-full max-w-7xl mx-auto h-fit pb-12">
-		<div class="py-8 px-4 md:px-0 text-center text-balance">
+		<div class="pt-12 pb-4 px-4 md:px-0 text-center text-balance">
 			{#if isFilled.keyText(slice.primary.title)}
 				<h2 class="h2">{slice.primary.title}</h2>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
-				<h4 class="h4 my-4">{slice.primary.subtitle}</h4>
+				<div class="h4 my-4 tracking-wider">{slice.primary.subtitle}</div>
 			{/if}
 			{#if isFilled.richText(slice.primary.description)}
 			<div class="my-4 max-w-[80ch] text-balance mx-auto">

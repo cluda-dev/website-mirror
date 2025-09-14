@@ -95,7 +95,7 @@
 			{/if}
 
 			{#if isFilled.image(slice.primary.featured_image)}
-			<div class="preview mt-4 md:px-8 lg:px-0">
+			<div class="preview mt-8 md:px-8 lg:px-0">
 				<PrismicImage field={slice.primary.featured_image} class="rounded-xl object-cover" />
 			</div>
 			{/if}
