@@ -10,7 +10,7 @@
 </script>
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="green_gradient w-full max-w-7xl mx-auto min-h-full h-[70dvh] lg:min-h-[20em] pt-30 md:pt-20 grid content-center">
+	<div class="green_gradient w-full mx-auto min-h-[36em] h-[70dvh] lg:h-[40em] pt-30 md:pt-20 grid content-center">
 		{#if isFilled.keyText(slice.primary.cta_label)}
 
 			<button class="flex justify-end gap-1 min-w-fit max-w-0.5 bg-black hover:bg-primary-600 text-surface-500 text-sm px-6 py-1 rounded-full mx-auto">
