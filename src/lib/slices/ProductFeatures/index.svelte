@@ -23,7 +23,7 @@
 {/snippet}
 
 {#snippet btn()}
-	<button class="flex btn-sm my-4 py-2 pl-4 font-medium text-surface-100 border-1 rounded-lg uppercase hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-200">
+	<button class="flex btn-sm mt-6 py-2 md:px-4 font-medium text-surface-100 border-1 rounded-lg hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-200">
 		See Feature
 		<div class="icon ml-4 self-center">
 			<ArrowRight size={18} />
@@ -63,12 +63,14 @@
 					<PrismicImage field={slice.primary.featured_image} class="h-full object-cover md:rounded-l-xl" />
 				</div>
 				{/if}
-				<div class="text-right text-balance content-center justify-center p-10">
-					<div class="text-surface-500">
+				<div class="text-balance content-center justify-center p-10">
+					<div class="md:text-right text-surface-500">
 						<!-- Text -->
 						{@render textContent()}
-						<!-- Button -->
-						{@render btn()}
+						<div class="md:place-self-end">
+							<!-- Button -->
+							{@render btn()}
+						</div>
 					</div>
 				</div>
 				
