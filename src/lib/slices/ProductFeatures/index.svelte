@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { ArrowRight } from '@lucide/svelte';
 	import { isFilled, type Content } from '@prismicio/client';
 	import { PrismicImage, PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
 
@@ -22,8 +23,11 @@
 {/snippet}
 
 {#snippet btn()}
-	<button class="btn-sm my-4 py-2 px-4 font-medium text-surface-100 border-1 rounded-lg uppercase hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-200">
+	<button class="flex btn-sm my-4 py-2 pl-4 font-medium text-surface-100 border-1 rounded-lg uppercase hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-200">
 		See Feature
+		<div class="icon ml-4 self-center">
+			<ArrowRight size={18} />
+		</div>
 	</button>
 {/snippet}
 
