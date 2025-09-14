@@ -57,6 +57,70 @@ type ContentRelationshipFieldWithData<
 	>;
 }[Exclude<TCustomType[number], string>['id']];
 
+type BlogPostDocumentDataSlicesSlice = ImageBlockSlice | PostContentSlice | RichTextSlice;
+
+/**
+ * Content for Blog Post documents
+ */
+interface BlogPostDocumentData {
+	/**
+	 * Slice Zone field in *Blog Post*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: blog_post.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<BlogPostDocumentDataSlicesSlice> /**
+	 * Meta Title field in *Blog Post*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: blog_post.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */;
+	meta_title: prismic.KeyTextField;
+
+	/**
+	 * Meta Description field in *Blog Post*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: blog_post.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+
+	/**
+	 * Meta Image field in *Blog Post*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: blog_post.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Blog Post document from Prismic
+ *
+ * - **API ID**: `blog_post`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type BlogPostDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<
+	Simplify<BlogPostDocumentData>,
+	'blog_post',
+	Lang
+>;
+
 /**
  * Content for Footer documents
  */
@@ -237,7 +301,7 @@ export type PageDocument<Lang extends string = string> = prismic.PrismicDocument
 	Lang
 >;
 
-export type AllDocumentTypes = FooterDocument | MainNavDocument | PageDocument;
+export type AllDocumentTypes = BlogPostDocument | FooterDocument | MainNavDocument | PageDocument;
 
 /**
  * Item in *Founders → Default → Primary → Founders*
@@ -479,6 +543,68 @@ type HeroSliceVariation = HeroSliceDefault;
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type HeroSlice = prismic.SharedSlice<'hero', HeroSliceVariation>;
+
+/**
+ * Primary content in *ImageBlock → Default → Primary*
+ */
+export interface ImageBlockSliceDefaultPrimary {
+	/**
+	 * Title field in *ImageBlock → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: image_block.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Featured Image field in *ImageBlock → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: image_block.default.primary.featured_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	featured_image: prismic.ImageField<never>;
+
+	/**
+	 * Cta field in *ImageBlock → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: image_block.default.primary.cta
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	cta: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Default variation for ImageBlock Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ImageBlockSliceDefault = prismic.SharedSliceVariation<
+	'default',
+	Simplify<ImageBlockSliceDefaultPrimary>,
+	never
+>;
+
+/**
+ * Slice variation for *ImageBlock*
+ */
+type ImageBlockSliceVariation = ImageBlockSliceDefault;
+
+/**
+ * ImageBlock Shared Slice
+ *
+ * - **API ID**: `image_block`
+ * - **Description**: ImageBlock
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ImageBlockSlice = prismic.SharedSlice<'image_block', ImageBlockSliceVariation>;
 
 /**
  * Item in *LogosGrid → Default → Primary → Logos*
@@ -775,6 +901,103 @@ type LogosGridSliceVariation =
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type LogosGridSlice = prismic.SharedSlice<'logos_grid', LogosGridSliceVariation>;
+
+/**
+ * Item in *PostContent → Default → Primary → Author*
+ */
+export interface PostContentSliceDefaultPrimaryAuthorItem {
+	/**
+	 * Name field in *PostContent → Default → Primary → Author*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.default.primary.author[].name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+
+	/**
+	 * Avatar field in *PostContent → Default → Primary → Author*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.default.primary.author[].avatar
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	avatar: prismic.ImageField<never>;
+}
+
+/**
+ * Primary content in *PostContent → Default → Primary*
+ */
+export interface PostContentSliceDefaultPrimary {
+	/**
+	 * Title field in *PostContent → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Featured Image field in *PostContent → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.default.primary.featured_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	featured_image: prismic.ImageField<never>;
+
+	/**
+	 * Content field in *PostContent → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.default.primary.content
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	content: prismic.RichTextField;
+
+	/**
+	 * Author field in *PostContent → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.default.primary.author[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	author: prismic.GroupField<Simplify<PostContentSliceDefaultPrimaryAuthorItem>>;
+}
+
+/**
+ * Default variation for PostContent Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PostContentSliceDefault = prismic.SharedSliceVariation<
+	'default',
+	Simplify<PostContentSliceDefaultPrimary>,
+	never
+>;
+
+/**
+ * Slice variation for *PostContent*
+ */
+type PostContentSliceVariation = PostContentSliceDefault;
+
+/**
+ * PostContent Shared Slice
+ *
+ * - **API ID**: `post_content`
+ * - **Description**: PostContent
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PostContentSlice = prismic.SharedSlice<'post_content', PostContentSliceVariation>;
 
 /**
  * Primary content in *ProductFeatures → Default → Primary*
@@ -1160,6 +1383,9 @@ declare module '@prismicio/client' {
 
 	namespace Content {
 		export type {
+			BlogPostDocument,
+			BlogPostDocumentData,
+			BlogPostDocumentDataSlicesSlice,
 			FooterDocument,
 			FooterDocumentData,
 			MainNavDocument,
@@ -1182,6 +1408,10 @@ declare module '@prismicio/client' {
 			HeroSliceDefaultPrimary,
 			HeroSliceVariation,
 			HeroSliceDefault,
+			ImageBlockSlice,
+			ImageBlockSliceDefaultPrimary,
+			ImageBlockSliceVariation,
+			ImageBlockSliceDefault,
 			LogosGridSlice,
 			LogosGridSliceDefaultPrimaryLogosItem,
 			LogosGridSliceDefaultPrimary,
@@ -1193,6 +1423,11 @@ declare module '@prismicio/client' {
 			LogosGridSliceDefault,
 			LogosGridSliceLogosXl,
 			LogosGridSliceLogosSlider,
+			PostContentSlice,
+			PostContentSliceDefaultPrimaryAuthorItem,
+			PostContentSliceDefaultPrimary,
+			PostContentSliceVariation,
+			PostContentSliceDefault,
 			ProductFeaturesSlice,
 			ProductFeaturesSliceDefaultPrimary,
 			ProductFeaturesSliceGridLeftPrimary,

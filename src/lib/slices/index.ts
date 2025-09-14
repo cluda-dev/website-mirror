@@ -3,7 +3,9 @@
 import Founders from './Founders/index.svelte';
 import GetStarted from './GetStarted/index.svelte';
 import Hero from './Hero/index.svelte';
+import ImageBlock from './ImageBlock/index.svelte';
 import LogosGrid from './LogosGrid/index.svelte';
+import PostContent from './PostContent/index.svelte';
 import ProductFeatures from './ProductFeatures/index.svelte';
 import RichText from './RichText/index.svelte';
 import Testimonials from './Testimonials/index.svelte';
@@ -12,7 +14,9 @@ export const components = {
 	founders: Founders,
 	get_started: GetStarted,
 	hero: Hero,
+	image_block: ImageBlock,
 	logos_grid: LogosGrid,
+	post_content: PostContent,
 	product_features: ProductFeatures,
 	rich_text: RichText,
 	testimonials: Testimonials

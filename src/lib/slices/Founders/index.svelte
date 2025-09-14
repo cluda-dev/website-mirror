@@ -11,7 +11,7 @@
 	<div class="w-full max-w-7xl mx-auto h-fit pb-12">
 		<div class="pt-12 pb-4 px-4 md:px-0 text-center text-balance">
 			{#if isFilled.keyText(slice.primary.title)}
-				<h2 class="h2">{slice.primary.title}</h2>
+				<h2 class="h1 lg:h2">{slice.primary.title}</h2>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
 				<div class="h4 my-4 tracking-wider">{slice.primary.subtitle}</div>
@@ -30,7 +30,7 @@
 					<PrismicImage field={founder.avatar} class="mx-auto mb-4 w-full h-fit rounded-md" />
 				{/if}
 				{#if isFilled.keyText(founder.name) }
-					<div class="h4 text-surface-50">{founder.name}</div>
+					<div class="h3 lg:h4 text-surface-50">{founder.name}</div>
 				{/if}
 				{#if isFilled.keyText(founder.position) }
 					<div class="h6 text-sm text-primary-300">{founder.position}</div>
