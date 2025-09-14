@@ -47,8 +47,8 @@
 		{#each slice.primary.logos as item, i}
 			{#if isFilled.image(item.logo)}
 				<SplideSlide>
-					<div class="flex justify-center items-center p-4 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-300">
-						<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="max-h-18 object-contain cursor-pointer" />
+					<div class="flex justify-center items-center px-6 pb-4 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-300">
+						<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="max-h-24 object-contain cursor-pointer" />
 					</div>
 				</SplideSlide>
 			{/if}
