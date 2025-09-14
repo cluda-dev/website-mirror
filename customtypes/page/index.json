@@ -27,6 +27,9 @@
 				"fieldset": "Slice Zone",
 				"config": {
 					"choices": {
+						"founders": {
+							"type": "SharedSlice"
+						},
 						"logos_grid": {
 							"type": "SharedSlice"
 						},

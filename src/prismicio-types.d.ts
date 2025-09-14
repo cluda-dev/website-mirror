@@ -156,6 +156,7 @@ export type MainNavDocument<Lang extends string = string> = prismic.PrismicDocum
 >;
 
 type PageDocumentDataSlicesSlice =
+	| FoundersSlice
 	| LogosGridSlice
 	| GetStartedSlice
 	| TestimonialsSlice
@@ -237,6 +238,123 @@ export type PageDocument<Lang extends string = string> = prismic.PrismicDocument
 >;
 
 export type AllDocumentTypes = FooterDocument | MainNavDocument | PageDocument;
+
+/**
+ * Item in *Founders → Default → Primary → Founders*
+ */
+export interface FoundersSliceDefaultPrimaryFoundersItem {
+	/**
+	 * Name field in *Founders → Default → Primary → Founders*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: founders.default.primary.founders[].name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+
+	/**
+	 * Position field in *Founders → Default → Primary → Founders*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: founders.default.primary.founders[].position
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	position: prismic.KeyTextField;
+
+	/**
+	 * Avatar field in *Founders → Default → Primary → Founders*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: founders.default.primary.founders[].avatar
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	avatar: prismic.ImageField<never>;
+
+	/**
+	 * Quote field in *Founders → Default → Primary → Founders*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: founders.default.primary.founders[].quote
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	quote: prismic.RichTextField;
+}
+
+/**
+ * Primary content in *Founders → Default → Primary*
+ */
+export interface FoundersSliceDefaultPrimary {
+	/**
+	 * Title field in *Founders → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: founders.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *Founders → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: founders.default.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+
+	/**
+	 * Description field in *Founders → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: founders.default.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * Founders field in *Founders → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: founders.default.primary.founders[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	founders: prismic.GroupField<Simplify<FoundersSliceDefaultPrimaryFoundersItem>>;
+}
+
+/**
+ * Default variation for Founders Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FoundersSliceDefault = prismic.SharedSliceVariation<
+	'default',
+	Simplify<FoundersSliceDefaultPrimary>,
+	never
+>;
+
+/**
+ * Slice variation for *Founders*
+ */
+type FoundersSliceVariation = FoundersSliceDefault;
+
+/**
+ * Founders Shared Slice
+ *
+ * - **API ID**: `founders`
+ * - **Description**: Founders
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FoundersSlice = prismic.SharedSlice<'founders', FoundersSliceVariation>;
 
 /**
  * Primary content in *GetStarted → Default → Primary*
@@ -1051,6 +1169,11 @@ declare module '@prismicio/client' {
 			PageDocumentData,
 			PageDocumentDataSlicesSlice,
 			AllDocumentTypes,
+			FoundersSlice,
+			FoundersSliceDefaultPrimaryFoundersItem,
+			FoundersSliceDefaultPrimary,
+			FoundersSliceVariation,
+			FoundersSliceDefault,
 			GetStartedSlice,
 			GetStartedSliceDefaultPrimary,
 			GetStartedSliceVariation,
