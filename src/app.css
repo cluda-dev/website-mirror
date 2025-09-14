@@ -9,6 +9,8 @@
 @source '../node_modules/@skeletonlabs/skeleton-svelte/dist';
 @plugin "@tailwindcss/typography";
 
+@plugin 'flowbite/plugin';
+
 @custom-variant dark (&:where([data-mode=dark], [data-mode=dark] *));
 /* @custom-variant dark (&:where(.dark, .dark *)); */
 
@@ -19,6 +21,16 @@
 	--font-medium-it: 'Satoshi-MediumItalic', sans-serif;
 	--font-bold: 'Satoshi-Bold', sans-serif;
 	--font-bold-it: 'Satoshi-BoldItalic', sans-serif;
+}
+
+@source "../node_modules/flowbite-svelte/dist";
+@source "../node_modules/flowbite-svelte-icons/dist";
+
+@layer base {
+	/* disable chrome cancel button */
+	input[type='search']::-webkit-search-cancel-button {
+		display: none;
+	}
 }
 
 html {

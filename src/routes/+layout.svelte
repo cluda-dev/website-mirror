@@ -7,6 +7,9 @@
 	import NavBar from '$lib/components/NavBar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 
+	import { Toaster } from '@skeletonlabs/skeleton-svelte';
+  	import { toaster } from '../toaster-svelte';
+
 	let { children, data } = $props();
 </script>
 
@@ -24,6 +27,7 @@
 	{/if}
 </svelte:head>
 
+<Toaster {toaster}></Toaster>
 <NavBar navigation={data.navigation} />
 {#key data.url }
 <main>

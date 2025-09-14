@@ -2,7 +2,7 @@
 	import { ArrowRight } from '@lucide/svelte';
 	import { isFilled, type Content } from '@prismicio/client';
 	import { PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
-	import EmailInput from './EmailInput.svelte';
+	import EmailInput from '$lib/components/EmailInput.svelte';
 
 	type Props = SliceComponentProps<Content.GetStartedSlice>;
 
