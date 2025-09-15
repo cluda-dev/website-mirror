@@ -10,7 +10,7 @@
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
 	<div class="w-full min-h-[100dvh] grid items-center place-content-center px-4 py-12">
-		<div class="w-full max-w-7xl mx-auto min-h-fit overflow-clip bg-surface-100 rounded-xl">
+		<div class="w-full max-w-7xl mx-auto min-h-fit overflow-clip bg-surface-100 dark:bg-black rounded-xl">
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-2 min-h-[25em]">
 				{#if isFilled.image(slice.primary.featured_image)}
 				<div class="preview content-center justify-center">
