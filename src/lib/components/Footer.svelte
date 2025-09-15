@@ -35,11 +35,11 @@
             {#each footer.data.social_media as item}         
                 <PrismicLink field={item.social_link}>
                     {#if item.icon === 'Linkedin' }
-                        <Linkedin class="cursor-pointer hover:text-primary-500 transition-colors duration-200" />
+                        <Linkedin class="cursor-pointer hover:text-primary-500 transition-colors duration-200" aria-label="Linkedin" />
                     {:else if item.icon === 'Youtube' }
-                        <Youtube class="cursor-pointer hover:text-primary-500 transition-colors duration-200" />
+                        <Youtube class="cursor-pointer hover:text-primary-500 transition-colors duration-200" aria-label="Youtube" />
                     {:else}
-                    <BotMessageSquare class="cursor-pointer hover:text-primary-500 transition-colors duration-200" />
+                    <BotMessageSquare class="cursor-pointer hover:text-primary-500 transition-colors duration-200" aria-label="SocialBot" />
                     {/if}
                 </PrismicLink>
             {/each}
