@@ -159,15 +159,26 @@ export type BlogPostDocument<Lang extends string = string> = prismic.PrismicDocu
  */
 interface FooterDocumentData {
 	/**
-	 * Copyright field in *Footer*
+	 * Title field in *Footer*
 	 *
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: footer.copyright
+	 * - **API ID Path**: footer.title
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
-	copyright: prismic.KeyTextField;
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *Footer*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: footer.subtitle
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	subtitle: prismic.RichTextField;
 
 	/**
 	 * Cta field in *Footer*
@@ -179,6 +190,17 @@ interface FooterDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/link
 	 */
 	cta: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+
+	/**
+	 * Copyright field in *Footer*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: footer.copyright
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	copyright: prismic.KeyTextField;
 }
 
 /**
@@ -1192,6 +1214,31 @@ export interface PostContentSliceDefaultPrimaryAuthorItem {
 }
 
 /**
+ * Item in *PostContent → Special Post → Primary → Author*
+ */
+export interface PostContentSliceSpecialPostPrimaryAuthorItem {
+	/**
+	 * Name field in *PostContent → Special Post → Primary → Author*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.specialPost.primary.author[].name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+
+	/**
+	 * Avatar field in *PostContent → Special Post → Primary → Author*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.specialPost.primary.author[].avatar
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	avatar: prismic.ImageField<never>;
+}
+
+/**
  * Primary content in *PostContent → Default → Primary*
  */
 export interface PostContentSliceDefaultPrimary {
@@ -1250,9 +1297,67 @@ export type PostContentSliceDefault = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *PostContent → Special Post → Primary*
+ */
+export interface PostContentSliceSpecialPostPrimary {
+	/**
+	 * Title field in *PostContent → Special Post → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.specialPost.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Featured Image field in *PostContent → Special Post → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.specialPost.primary.featured_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	featured_image: prismic.ImageField<never>;
+
+	/**
+	 * Content field in *PostContent → Special Post → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.specialPost.primary.content
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	content: prismic.RichTextField;
+
+	/**
+	 * Author field in *PostContent → Special Post → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.specialPost.primary.author[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	author: prismic.GroupField<Simplify<PostContentSliceSpecialPostPrimaryAuthorItem>>;
+}
+
+/**
+ * Special Post variation for PostContent Slice
+ *
+ * - **API ID**: `specialPost`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PostContentSliceSpecialPost = prismic.SharedSliceVariation<
+	'specialPost',
+	Simplify<PostContentSliceSpecialPostPrimary>,
+	never
+>;
+
+/**
  * Slice variation for *PostContent*
  */
-type PostContentSliceVariation = PostContentSliceDefault;
+type PostContentSliceVariation = PostContentSliceDefault | PostContentSliceSpecialPost;
 
 /**
  * PostContent Shared Slice
@@ -1712,8 +1817,11 @@ declare module '@prismicio/client' {
 			PostContentSlice,
 			PostContentSliceDefaultPrimaryAuthorItem,
 			PostContentSliceDefaultPrimary,
+			PostContentSliceSpecialPostPrimaryAuthorItem,
+			PostContentSliceSpecialPostPrimary,
 			PostContentSliceVariation,
 			PostContentSliceDefault,
+			PostContentSliceSpecialPost,
 			ProductFeaturesSlice,
 			ProductFeaturesSliceDefaultPrimary,
 			ProductFeaturesSliceGridLeftPrimary,
