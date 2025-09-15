@@ -78,6 +78,30 @@
 		</div>
 	</div>
 </section>
+{:else if slice.variation === 'dark'}
+<section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
+	<div class="w-full h-fit py-4 bg-black/75">
+		<div class="py-8 max-w-7xl mx-auto px-4 md:px-0 text-center text-balance">
+			{#if isFilled.keyText(slice.primary.title)}
+				<h2 class="h2 text-surface-50">{slice.primary.title}</h2>
+			{/if}
+			{#if isFilled.keyText(slice.primary.subtitle)}
+				<h4 class="h4 my-4 text-surface-300">{slice.primary.subtitle}</h4>
+			{/if}
+			{#if isFilled.richText(slice.primary.description)}
+			<div class="my-4 lg:mb-8 max-w-[80ch] text-surface-500 text-balance mx-auto">
+				<PrismicRichText field={slice.primary.description} />
+			</div>
+			{/if}
+
+			{#if isFilled.image(slice.primary.featured_image)}
+			<div class="preview mt-8 md:px-8 lg:px-0">
+				<PrismicImage field={slice.primary.featured_image} class="rounded-xl object-cover" />
+			</div>
+			{/if}
+		</div>
+	</div>
+</section>
 {:else}
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
 	<div class="w-full max-w-7xl mx-auto h-fit">

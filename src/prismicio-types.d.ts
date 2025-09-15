@@ -155,6 +155,31 @@ export type BlogPostDocument<Lang extends string = string> = prismic.PrismicDocu
 >;
 
 /**
+ * Item in *Footer → Social Media*
+ */
+export interface FooterDocumentDataSocialMediaItem {
+	/**
+	 * Icon field in *Footer → Social Media*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: footer.social_media[].icon
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	icon: prismic.KeyTextField;
+
+	/**
+	 * Social Link field in *Footer → Social Media*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: footer.social_media[].social_link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	social_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
  * Content for Footer documents
  */
 interface FooterDocumentData {
@@ -201,6 +226,17 @@ interface FooterDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	copyright: prismic.KeyTextField;
+
+	/**
+	 * Social Media field in *Footer*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: footer.social_media[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	social_media: prismic.GroupField<Simplify<FooterDocumentDataSocialMediaItem>>;
 }
 
 /**
@@ -1543,12 +1579,71 @@ export type ProductFeaturesSliceGridRight = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *ProductFeatures → Dark → Primary*
+ */
+export interface ProductFeaturesSliceDarkPrimary {
+	/**
+	 * Title field in *ProductFeatures → Dark → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.dark.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *ProductFeatures → Dark → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.dark.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+
+	/**
+	 * Description field in *ProductFeatures → Dark → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.dark.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * Featured Image field in *ProductFeatures → Dark → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.dark.primary.featured_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	featured_image: prismic.ImageField<never>;
+}
+
+/**
+ * Dark variation for ProductFeatures Slice
+ *
+ * - **API ID**: `dark`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProductFeaturesSliceDark = prismic.SharedSliceVariation<
+	'dark',
+	Simplify<ProductFeaturesSliceDarkPrimary>,
+	never
+>;
+
+/**
  * Slice variation for *ProductFeatures*
  */
 type ProductFeaturesSliceVariation =
 	| ProductFeaturesSliceDefault
 	| ProductFeaturesSliceGridLeft
-	| ProductFeaturesSliceGridRight;
+	| ProductFeaturesSliceGridRight
+	| ProductFeaturesSliceDark;
 
 /**
  * ProductFeatures Shared Slice
@@ -1768,6 +1863,7 @@ declare module '@prismicio/client' {
 			BlogPostDocumentDataSlicesSlice,
 			FooterDocument,
 			FooterDocumentData,
+			FooterDocumentDataSocialMediaItem,
 			MainNavDocument,
 			MainNavDocumentData,
 			MainNavDocumentDataNavItemItem,
@@ -1826,10 +1922,12 @@ declare module '@prismicio/client' {
 			ProductFeaturesSliceDefaultPrimary,
 			ProductFeaturesSliceGridLeftPrimary,
 			ProductFeaturesSliceGridRightPrimary,
+			ProductFeaturesSliceDarkPrimary,
 			ProductFeaturesSliceVariation,
 			ProductFeaturesSliceDefault,
 			ProductFeaturesSliceGridLeft,
 			ProductFeaturesSliceGridRight,
+			ProductFeaturesSliceDark,
 			RichTextSlice,
 			RichTextSliceDefaultPrimary,
 			RichTextSliceVariation,

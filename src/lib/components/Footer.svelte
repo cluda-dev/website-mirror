@@ -2,6 +2,7 @@
     import { isFilled, type Content} from '@prismicio/client';
 	import ApiInput from './ApiInput.svelte';
 	import { PrismicLink, PrismicRichText } from '@prismicio/svelte';
+	import { BotMessageSquare, Linkedin, Youtube } from '@lucide/svelte';
 
     const { footer } = $props<{ navigation: Content.FooterDocument }>();
 </script>
@@ -26,7 +27,22 @@
         </div>
         <hr class="max-w-7xl text-black/30 mx-auto mt-12" />
     </div>
-    <div class="copyright pb-3 text-center text-xs text-surface-500">
-        &copy; {new Date().getFullYear()} {footer.data.copyright}
+    <div class="w-full max-w-7xl flex gap-2 justify-between px-8 pb-3 mx-auto text-xs text-surface-500">
+        <div class="copyright">
+            &copy; {new Date().getFullYear()} {footer.data.copyright}
+        </div>
+        <div class="social flex gap-4 content-center">
+            {#each footer.data.social_media as item}         
+                <PrismicLink field={item.social_link}>
+                    {#if item.icon === 'Linkedin' }
+                        <Linkedin class="cursor-pointer hover:text-primary-500 transition-colors duration-200" />
+                    {:else if item.icon === 'Youtube' }
+                        <Youtube class="cursor-pointer hover:text-primary-500 transition-colors duration-200" />
+                    {:else}
+                    <BotMessageSquare class="cursor-pointer hover:text-primary-500 transition-colors duration-200" />
+                    {/if}
+                </PrismicLink>
+            {/each}
+        </div>
     </div>
 </div>

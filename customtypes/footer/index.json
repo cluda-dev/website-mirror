@@ -39,6 +39,33 @@
 					"label": "Copyright",
 					"placeholder": ""
 				}
+			},
+			"social_media": {
+				"type": "Group",
+				"config": {
+					"label": "Social Media",
+					"repeat": true,
+					"fields": {
+						"icon": {
+							"type": "Text",
+							"config": {
+								"label": "Icon",
+								"placeholder": ""
+							}
+						},
+						"social_link": {
+							"type": "Link",
+							"config": {
+								"label": "Social Link",
+								"placeholder": "",
+								"select": null,
+								"allowTargetBlank": true,
+								"allowText": true,
+								"repeat": false
+							}
+						}
+					}
+				}
 			}
 		}
 	}
