@@ -3,6 +3,7 @@
 	import ApiInput from './ApiInput.svelte';
 	import { PrismicLink, PrismicRichText } from '@prismicio/svelte';
 	import { BotMessageSquare, Linkedin, Youtube } from '@lucide/svelte';
+	import LogoFull from './LogoFull.svelte';
 
     const { footer } = $props<{ navigation: Content.FooterDocument }>();
 </script>
@@ -11,6 +12,9 @@
 <div class="w-full grid grid-cols-1 bg-black/85 py-6">
     <div class="get-started py-8 px-4 md:px-0 text-balance">
         <div class="text-center font-display text-xs text-surface-100 dark:text-surface-400">
+            <div class="flex justify-center scale-150 lg:scale-200">
+                <LogoFull color={'fill-primary-500'} />
+            </div>
             <h2 class="h2 py-4 max-w-[20ch] md:max-w-fit mx-auto">{footer.data.title}</h2>
             <div class="text-sm my-4 lg:mb-8 max-w-[80ch] text-balance mx-auto">
                 <PrismicRichText field={footer.data.subtitle} />
@@ -28,7 +32,7 @@
         <hr class="max-w-7xl text-black/30 mx-auto mt-12" />
     </div>
     <div class="w-full max-w-7xl flex gap-2 justify-between px-8 pb-3 mx-auto text-xs text-surface-500">
-        <div class="copyright">
+        <div class="copyright content-center">
             &copy; {new Date().getFullYear()} {footer.data.copyright}
         </div>
         <div class="social flex gap-4 content-center">

@@ -3,6 +3,7 @@
 	import { isFilled, type Content } from '@prismicio/client';
 	import { PrismicLink, PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
 	import ApiInput from '$lib/components/ApiInput.svelte';
+	import LogoFull from '$lib/components/LogoFull.svelte';
 
 	type Props = SliceComponentProps<Content.GetStartedSlice>;
 
@@ -10,7 +11,12 @@
 </script>
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="green_gradient w-full mx-auto min-h-[36em] h-[70dvh] lg:h-[40em] pt-30 md:pt-20 grid content-center">
+	<div class="green_gradient w-full mx-auto min-h-[340m] h-[70dvh] pt-30 md:pt-20 grid place-content-center content-center">
+
+		<div class="inline-flex justify-center pt-6 lg:pt-10 mb-12 lg:mb-16 scale-200 lg:scale-[220%]">
+			<LogoFull color={'fill-primary-500'} />
+		</div>
+
 		{#if isFilled.keyText(slice.primary.cta_label)}
 
 			<button class="flex justify-end gap-1 min-w-fit max-w-0.5 bg-black hover:bg-primary-600 text-surface-500 text-sm px-6 py-1 rounded-full mx-auto">
@@ -23,19 +29,21 @@
 			</button>
 
 		{/if}
+
 		<div class="pt-8 px-4 md:px-0 text-center text-black">
 			{#if isFilled.keyText(slice.primary.title)}
 				<h2 class="h1 md:h2 text-balance">{slice.primary.title}</h2>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
-				<h4 class="h4 my-4">{slice.primary.subtitle}</h4>
+				<div class="h4 my-4">{slice.primary.subtitle}</div>
 			{/if}
 			{#if isFilled.richText(slice.primary.description)}
-			<div class="my-4 lg:mb-8 px-4 md:max-w-[32em] text-pretty mx-auto text-black/50">
+			<div class="my-4 lg:mb-8 px-4 md:max-w-[32em] text-pretty mx-auto font-display tracking-wider text-black/75">
 				<PrismicRichText field={slice.primary.description} />
 			</div>
 			{/if}
 		</div>
+
 		<div class="px-4 md:px-0 mx-auto">
 			{#if isFilled.link(slice.primary.cta)}
 				<div class="inline-flex min-w-fit bg-primary-600 lg:bg-black hover:bg-primary-500 text-surface-500 text-md rounded-full mx-auto">
@@ -55,7 +63,7 @@
         --clr-primary: #3aac74;
         --clr-secondary: #ede9e4;
 
-        --cl-gradient: linear-gradient(1deg,rgba(237, 233, 228, 0.015) 0%, rgba(58, 172, 116, 0.25) 80%, rgba(5, 5, 5, 0.85) 100%);
+        --cl-gradient: linear-gradient(0deg,rgba(237, 233, 228, 0.015) 0%, rgba(237, 233, 228, 0.15) 55%, rgba(58, 172, 116, 0.15) 68%, rgba(58, 172, 116, 0.35) 78%, rgba(58, 172, 116, 0.5) 85%, rgba(58, 172, 116, 0.75) 95%, rgba(5, 5, 5, 0.85) 100%);
 
         background-color: var(--clr-secondary);
         background: var(--cl-gradient);
