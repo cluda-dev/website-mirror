@@ -22,7 +22,6 @@
 		"@splidejs/svelte-splide": "^0.2.9",
 		"@sveltejs/adapter-netlify": "^5.2.3",
 		"@tailwindcss/vite": "^4.1.13",
-		"axios": "^1.12.2",
 		"tailwindcss": "^4.1.13"
 	},
 	"devDependencies": {

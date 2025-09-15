@@ -56,7 +56,7 @@
              <div class="flex items-center justify-between">
                 <a href="/" aria-label="Home">
                     <div class="items-center ml-0 mt-1 xl:m-0 px-2 py-4 md:p-0">
-                        <Logo />
+                        <Logo color={'fill-surface-50'} />
                     </div>
                 </a>
                 <div class="flex items-center justify-between pe-4">

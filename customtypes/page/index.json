@@ -27,6 +27,12 @@
 				"fieldset": "Slice Zone",
 				"config": {
 					"choices": {
+						"image_block": {
+							"type": "SharedSlice"
+						},
+						"broker_registration": {
+							"type": "SharedSlice"
+						},
 						"content_list": {
 							"type": "SharedSlice"
 						},

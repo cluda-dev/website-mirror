@@ -253,6 +253,8 @@ export type MainNavDocument<Lang extends string = string> = prismic.PrismicDocum
 >;
 
 type PageDocumentDataSlicesSlice =
+	| ImageBlockSlice
+	| BrokerRegistrationSlice
 	| ContentListSlice
 	| FoundersSlice
 	| LogosGridSlice
@@ -405,6 +407,61 @@ export type AllDocumentTypes =
 	| MainNavDocument
 	| PageDocument
 	| ProjectsDocument;
+
+/**
+ * Primary content in *BrokerRegistration → Default → Primary*
+ */
+export interface BrokerRegistrationSliceDefaultPrimary {
+	/**
+	 * Featured Image field in *BrokerRegistration → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: broker_registration.default.primary.featured_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	featured_image: prismic.ImageField<never>;
+
+	/**
+	 * Title field in *BrokerRegistration → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: broker_registration.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for BrokerRegistration Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type BrokerRegistrationSliceDefault = prismic.SharedSliceVariation<
+	'default',
+	Simplify<BrokerRegistrationSliceDefaultPrimary>,
+	never
+>;
+
+/**
+ * Slice variation for *BrokerRegistration*
+ */
+type BrokerRegistrationSliceVariation = BrokerRegistrationSliceDefault;
+
+/**
+ * BrokerRegistration Shared Slice
+ *
+ * - **API ID**: `broker_registration`
+ * - **Description**: BrokerRegistration
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type BrokerRegistrationSlice = prismic.SharedSlice<
+	'broker_registration',
+	BrokerRegistrationSliceVariation
+>;
 
 /**
  * Primary content in *ContentList → Default → Primary*
@@ -1584,6 +1641,10 @@ declare module '@prismicio/client' {
 			ProjectsDocumentData,
 			ProjectsDocumentDataSlicesSlice,
 			AllDocumentTypes,
+			BrokerRegistrationSlice,
+			BrokerRegistrationSliceDefaultPrimary,
+			BrokerRegistrationSliceVariation,
+			BrokerRegistrationSliceDefault,
 			ContentListSlice,
 			ContentListSliceDefaultPrimary,
 			ContentListSliceVariation,

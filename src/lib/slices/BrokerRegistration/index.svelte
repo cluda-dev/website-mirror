@@ -1,0 +1,29 @@
+<script lang="ts">
+	import { isFilled, type Content } from '@prismicio/client';
+	import { PrismicImage, type SliceComponentProps } from '@prismicio/svelte';
+	import ApiReg from './ApiReg.svelte';
+
+	type Props = SliceComponentProps<Content.BrokerRegistrationSlice>;
+
+	const { slice }: Props = $props();
+</script>
+
+<section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
+	<div class="mx-4 lg:mx-8 mt-40 lg:mt-30 mb-12">
+		<div class="w-full max-w-7xl mx-auto min-h-fit overflow-clip bg-surface-100 rounded-xl">
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-2 min-h-[25em]">
+				{#if isFilled.image(slice.primary.featured_image)}
+				<div class="preview content-center justify-center">
+					<PrismicImage field={slice.primary.featured_image} class="h-full object-cover md:rounded-l-xl" />
+				</div>
+				{/if}
+				<div class="text-balance content-center justify-center p-10">
+					<div class="text-surface-500">
+						<ApiReg />
+					</div>
+				</div>
+				
+			</div>
+		</div>
+	</div>
+</section>
