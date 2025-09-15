@@ -27,12 +27,12 @@
 	{/if}
 </svelte:head>
 
-<Toaster {toaster}></Toaster>
-<NavBar navigation={data.navigation} />
 {#key data.url }
-<main>
-	{@render children()}
-</main>
-<Footer footer={data.footer} />
+	<Toaster {toaster}></Toaster>
+	<NavBar navigation={data.navigation} />
+	<main>
+		{@render children()}
+	</main>
+	<Footer footer={data.footer} />
 {/key}
 <PrismicPreview {repositoryName} />

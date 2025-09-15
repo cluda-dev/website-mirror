@@ -9,7 +9,7 @@
 
 	let items = $state(initialItems);
 
-	console.log(items);
+	// console.log(items);
 </script>
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
