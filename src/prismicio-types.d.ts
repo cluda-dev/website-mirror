@@ -1470,6 +1470,17 @@ export interface RichTextSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	content: prismic.RichTextField;
+
+	/**
+	 * Blog Post field in *RichText → Default → Primary*
+	 *
+	 * - **Field Type**: Boolean
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: false
+	 * - **API ID Path**: rich_text.default.primary.blog_post
+	 * - **Documentation**: https://prismic.io/docs/fields/boolean
+	 */
+	blog_post: prismic.BooleanField;
 }
 
 /**
