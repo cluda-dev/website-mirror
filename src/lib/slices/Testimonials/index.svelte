@@ -64,7 +64,7 @@
 				<h2 class="h2">{slice.primary.title}</h2>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
-				<h4 class="h4 my-4">{slice.primary.subtitle}</h4>
+				<div class="h4 my-4">{slice.primary.subtitle}</div>
 			{/if}
 			{#if isFilled.richText(slice.primary.description)}
 			<div class="my-4 lg:mb-8">

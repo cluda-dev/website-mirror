@@ -38,8 +38,8 @@
 		</div>
 		<div class="px-4 md:px-0 mx-auto">
 			{#if isFilled.link(slice.primary.cta)}
-				<div class="inline-flex min-w-fit bg-primary-600 lg:bg-black hover:bg-primary-500 text-surface-500 text-md px-7 py-1 rounded-full mx-auto">
-					<PrismicLink field={slice.primary.cta} />
+				<div class="inline-flex min-w-fit bg-primary-600 lg:bg-black hover:bg-primary-500 text-surface-500 text-md rounded-full mx-auto">
+					<PrismicLink field={slice.primary.cta} class="flex justify-center px-7 py-1" />
 				</div>
 			{:else}
                 <ApiInput />
