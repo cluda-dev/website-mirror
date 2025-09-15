@@ -64,7 +64,7 @@
 			<div class="py-8 px-4 md:px-0 text-center text-balance">
 				<h2 class="h2">{slice.primary.title}</h2>
 				{#if isFilled.keyText(slice.primary.subtitle)}
-				<h4 class="h4 my-4">{slice.primary.subtitle}</h4>
+				<div class="h4 my-4">{slice.primary.subtitle}</div>
 				{/if}
 			</div>
 		{/if}
@@ -97,7 +97,7 @@
 			<div class="pb-12 px-4 md:px-0 text-center text-balance">
 				<h2 class="h2">{slice.primary.title}</h2>
 				{#if isFilled.keyText(slice.primary.subtitle)}
-				<h4 class="h4 my-4">{slice.primary.subtitle}</h4>
+				<div class="h4 my-4">{slice.primary.subtitle}</div>
 				{/if}
 				{#if isFilled.richText(slice.primary.description)}
 				<div class="my-4 lg:mb-8 px-4 md:max-w-[32em] text-pretty mx-auto">
@@ -133,7 +133,7 @@
 			<div class="pb-12 px-4 md:px-0 text-center text-balance">
 				<h2 class="h2">{slice.primary.title}</h2>
 				{#if isFilled.keyText(slice.primary.subtitle)}
-				<h4 class="h4 my-4">{slice.primary.subtitle}</h4>
+				<div class="h4 my-4">{slice.primary.subtitle}</div>
 				{/if}
 				{#if isFilled.richText(slice.primary.description)}
 				<div class="my-4 lg:mb-8 px-4 md:max-w-[32em] text-pretty mx-auto">

@@ -13,7 +13,7 @@
 		<h2 class="h2">{slice.primary.title}</h2>
 	{/if}
 	{#if isFilled.keyText(slice.primary.subtitle)}
-		<h4 class="h4 my-4">{slice.primary.subtitle}</h4>
+		<div class="h4 my-4">{slice.primary.subtitle}</div>
 	{/if}
 	{#if isFilled.richText(slice.primary.description)}
 	<div class="my-4 lg:mb-8 max-w-[80ch] text-balance mx-auto">
@@ -86,7 +86,7 @@
 				<h2 class="h2 text-surface-50">{slice.primary.title}</h2>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
-				<h4 class="h4 my-4 text-surface-300">{slice.primary.subtitle}</h4>
+				<div class="h4 my-4 text-surface-300">{slice.primary.subtitle}</div>
 			{/if}
 			{#if isFilled.richText(slice.primary.description)}
 			<div class="my-4 lg:mb-8 max-w-[80ch] text-surface-500 text-balance mx-auto">
@@ -96,7 +96,7 @@
 
 			{#if isFilled.image(slice.primary.featured_image)}
 			<div class="preview mt-8 md:px-8 lg:px-0">
-				<PrismicImage field={slice.primary.featured_image} class="rounded-xl object-cover" loading="lazy" />
+				<PrismicImage field={slice.primary.featured_image} class="rounded-xl object-cover" />
 			</div>
 			{/if}
 		</div>
@@ -110,7 +110,7 @@
 				<h2 class="h2">{slice.primary.title}</h2>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
-				<h4 class="h4 my-4">{slice.primary.subtitle}</h4>
+				<div class="h4 my-4">{slice.primary.subtitle}</div>
 			{/if}
 			{#if isFilled.richText(slice.primary.description)}
 			<div class="my-4 lg:mb-8 max-w-[80ch] text-balance mx-auto">
