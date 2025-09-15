@@ -64,6 +64,39 @@ type BlogPostDocumentDataSlicesSlice = ImageBlockSlice | PostContentSlice | Rich
  */
 interface BlogPostDocumentData {
 	/**
+	 * Title field in *Blog Post*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: blog_post.title
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * View More Text field in *Blog Post*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: blog_post.view_more_text
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	view_more_text: prismic.KeyTextField;
+
+	/**
+	 * Thumbnail field in *Blog Post*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: blog_post.thumbnail
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	thumbnail: prismic.ImageField<never>;
+
+	/**
 	 * Slice Zone field in *Blog Post*
 	 *
 	 * - **Field Type**: Slice Zone
@@ -220,6 +253,7 @@ export type MainNavDocument<Lang extends string = string> = prismic.PrismicDocum
 >;
 
 type PageDocumentDataSlicesSlice =
+	| ContentListSlice
 	| FoundersSlice
 	| LogosGridSlice
 	| GetStartedSlice
@@ -301,7 +335,159 @@ export type PageDocument<Lang extends string = string> = prismic.PrismicDocument
 	Lang
 >;
 
-export type AllDocumentTypes = BlogPostDocument | FooterDocument | MainNavDocument | PageDocument;
+type ProjectsDocumentDataSlicesSlice = never;
+
+/**
+ * Content for Projects documents
+ */
+interface ProjectsDocumentData {
+	/**
+	 * Slice Zone field in *Projects*
+	 *
+	 * - **Field Type**: Slice Zone
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: projects.slices[]
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/slices
+	 */
+	slices: prismic.SliceZone<ProjectsDocumentDataSlicesSlice> /**
+	 * Meta Title field in *Projects*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A title of the page used for social media and search engines
+	 * - **API ID Path**: projects.meta_title
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */;
+	meta_title: prismic.KeyTextField;
+
+	/**
+	 * Meta Description field in *Projects*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: A brief summary of the page
+	 * - **API ID Path**: projects.meta_description
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	meta_description: prismic.KeyTextField;
+
+	/**
+	 * Meta Image field in *Projects*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: projects.meta_image
+	 * - **Tab**: SEO & Metadata
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Projects document from Prismic
+ *
+ * - **API ID**: `projects`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type ProjectsDocument<Lang extends string = string> = prismic.PrismicDocumentWithUID<
+	Simplify<ProjectsDocumentData>,
+	'projects',
+	Lang
+>;
+
+export type AllDocumentTypes =
+	| BlogPostDocument
+	| FooterDocument
+	| MainNavDocument
+	| PageDocument
+	| ProjectsDocument;
+
+/**
+ * Primary content in *ContentList → Default → Primary*
+ */
+export interface ContentListSliceDefaultPrimary {
+	/**
+	 * Content Type field in *ContentList → Default → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: Blog Post
+	 * - **API ID Path**: content_list.default.primary.content_type
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	content_type: prismic.SelectField<'Blog Post' | 'Projects', 'filled'>;
+
+	/**
+	 * Title field in *ContentList → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: content_list.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Featured Image field in *ContentList → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: content_list.default.primary.featured_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	featured_image: prismic.ImageField<never>;
+
+	/**
+	 * Content field in *ContentList → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: content_list.default.primary.content
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	content: prismic.RichTextField;
+
+	/**
+	 * View More Text field in *ContentList → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: content_list.default.primary.view_more_text
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	view_more_text: prismic.KeyTextField;
+}
+
+/**
+ * Default variation for ContentList Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ContentListSliceDefault = prismic.SharedSliceVariation<
+	'default',
+	Simplify<ContentListSliceDefaultPrimary>,
+	never
+>;
+
+/**
+ * Slice variation for *ContentList*
+ */
+type ContentListSliceVariation = ContentListSliceDefault;
+
+/**
+ * ContentList Shared Slice
+ *
+ * - **API ID**: `content_list`
+ * - **Description**: ContentList
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ContentListSlice = prismic.SharedSlice<'content_list', ContentListSliceVariation>;
 
 /**
  * Item in *Founders → Default → Primary → Founders*
@@ -1394,7 +1580,14 @@ declare module '@prismicio/client' {
 			PageDocument,
 			PageDocumentData,
 			PageDocumentDataSlicesSlice,
+			ProjectsDocument,
+			ProjectsDocumentData,
+			ProjectsDocumentDataSlicesSlice,
 			AllDocumentTypes,
+			ContentListSlice,
+			ContentListSliceDefaultPrimary,
+			ContentListSliceVariation,
+			ContentListSliceDefault,
 			FoundersSlice,
 			FoundersSliceDefaultPrimaryFoundersItem,
 			FoundersSliceDefaultPrimary,

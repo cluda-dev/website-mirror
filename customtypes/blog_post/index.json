@@ -12,6 +12,28 @@
 					"label": "UID"
 				}
 			},
+			"title": {
+				"type": "Text",
+				"config": {
+					"label": "Title",
+					"placeholder": ""
+				}
+			},
+			"view_more_text": {
+				"type": "Text",
+				"config": {
+					"label": "View More Text",
+					"placeholder": ""
+				}
+			},
+			"thumbnail": {
+				"type": "Image",
+				"config": {
+					"label": "Thumbnail",
+					"constraint": {},
+					"thumbnails": []
+				}
+			},
 			"slices": {
 				"type": "Slices",
 				"fieldset": "Slice Zone",
