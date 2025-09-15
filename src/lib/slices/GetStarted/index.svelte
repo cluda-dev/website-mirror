@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ArrowRight } from '@lucide/svelte';
 	import { isFilled, type Content } from '@prismicio/client';
-	import { PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
+	import { PrismicLink, PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
 	import ApiInput from '$lib/components/ApiInput.svelte';
 
 	type Props = SliceComponentProps<Content.GetStartedSlice>;
@@ -37,7 +37,14 @@
 			{/if}
 		</div>
 		<div class="px-4 md:px-0 mx-auto">
-			<ApiInput />
+			<!-- <ApiInput /> -->
+
+			{#if isFilled.link(slice.primary.cta)}
+				<div class="flex justify-center content-center items-center gap-1 min-w-fit max-w-0.5 bg-primary-600 lg:bg-black hover:bg-primary-500 text-surface-500 text-md px-7 py-1 rounded-full mx-auto">
+					<PrismicLink field={slice.primary.cta} />
+				</div>
+			{/if}
+
 		</div>
 
 	</div>

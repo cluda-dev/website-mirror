@@ -12,6 +12,17 @@
 					"label": "Copyright",
 					"placeholder": ""
 				}
+			},
+			"cta": {
+				"type": "Link",
+				"config": {
+					"label": "Cta",
+					"placeholder": "",
+					"select": null,
+					"allowTargetBlank": true,
+					"allowText": true,
+					"repeat": false
+				}
 			}
 		}
 	}

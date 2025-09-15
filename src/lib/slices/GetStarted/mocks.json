@@ -28,6 +28,15 @@
 				"__TYPE__": "FieldContent",
 				"value": "pitch",
 				"type": "Text"
+			},
+			"cta": {
+				"__TYPE__": "LinkContent",
+				"key": "19f281cf-1a71-4e59-8632-859c3fdf2381",
+				"value": {
+					"__TYPE__": "ExternalLink",
+					"url": "https://slicemachine.dev",
+					"text": "rapidly"
+				}
 			}
 		},
 		"items": []

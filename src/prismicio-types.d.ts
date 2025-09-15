@@ -168,6 +168,17 @@ interface FooterDocumentData {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	copyright: prismic.KeyTextField;
+
+	/**
+	 * Cta field in *Footer*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: footer.cta
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	cta: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 }
 
 /**
@@ -706,6 +717,16 @@ export interface GetStartedSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	cta_label: prismic.KeyTextField;
+
+	/**
+	 * CTA field in *GetStarted → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: get_started.default.primary.cta
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	cta: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 }
 
 /**
