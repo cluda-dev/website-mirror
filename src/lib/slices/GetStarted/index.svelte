@@ -37,12 +37,12 @@
 			{/if}
 		</div>
 		<div class="px-4 md:px-0 mx-auto">
-			<!-- <ApiInput /> -->
-
 			{#if isFilled.link(slice.primary.cta)}
 				<div class="flex justify-center content-center items-center gap-1 min-w-fit max-w-0.5 bg-primary-600 lg:bg-black hover:bg-primary-500 text-surface-500 text-md px-7 py-1 rounded-full mx-auto">
 					<PrismicLink field={slice.primary.cta} />
 				</div>
+			{:else}
+                <ApiInput />
 			{/if}
 
 		</div>

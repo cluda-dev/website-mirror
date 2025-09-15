@@ -14,11 +14,12 @@
             <p class="text-sm my-4 lg:mb-8 max-w-[80ch] text-balance mx-auto">Top brokerages use Policy Review Agent to win clients faster and clear renewals on time. Join them today.</p>
         </div>
         <div class="pt-2 px-6 md:px-0 place-self-center text-left">
-            <!-- <ApiInput /> -->
              {#if isFilled.link(footer.data.cta)}
 				<div class="flex justify-center content-center items-center gap-1 min-w-fit max-w-0.5 bg-primary-600 lg:bg-black hover:bg-primary-500 text-surface-500 text-md px-7 py-1 rounded-full mx-auto">
 					<PrismicLink field={footer.data.cta} />
 				</div>
+            {:else}
+                <ApiInput />
 			{/if}
         </div>
         <hr class="max-w-7xl text-black/30 mx-auto mt-12" />
