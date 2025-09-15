@@ -2,7 +2,6 @@
 	import type { Content } from '@prismicio/client';
 	import { PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
 	import Label from './Label.svelte';
-	import ApiInput from '$lib/components/ApiInput.svelte';
 
 	type Props = SliceComponentProps<Content.RichTextSlice>;
 
@@ -31,8 +30,6 @@
 			</div>
 
 		</div>
-
-		<ApiInput />
 	</div>
 </section>
 

@@ -2,7 +2,7 @@
 	import { ArrowRight } from '@lucide/svelte';
 	import { isFilled, type Content } from '@prismicio/client';
 	import { PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
-	import EmailInput from '$lib/components/EmailInput.svelte';
+	import ApiInput from '$lib/components/ApiInput.svelte';
 
 	type Props = SliceComponentProps<Content.GetStartedSlice>;
 
@@ -37,7 +37,7 @@
 			{/if}
 		</div>
 		<div class="px-4 md:px-0 mx-auto">
-			<EmailInput />
+			<ApiInput />
 		</div>
 
 	</div>
