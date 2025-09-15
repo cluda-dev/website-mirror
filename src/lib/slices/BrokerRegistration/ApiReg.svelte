@@ -93,7 +93,7 @@
        Broker Registration
     </p>
     <p class="mb-4 text-primary-400 dark:text-primary-500 italic">- Get lifetime membership!</p>
-    <p class="mb-6 text-sm text-surface-900 dark:text-surface-400 font-display tracking-wider">Unlimited access to insurance-trained <em>multi-agent</em> AI delivers clause-level accuracy with <strong>zero hallucinations</strong>.</p>
+    <p class="mb-6 text-sm lg:text-base text-surface-900 dark:text-surface-400 font-display tracking-wider">Unlimited access to insurance-trained <em>multi-agent</em> AI delivers clause-level accuracy with <strong>zero hallucinations</strong>.</p>
 
    
 
