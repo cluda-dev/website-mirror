@@ -36,7 +36,7 @@
 	<div class="w-full max-w-7xl mx-auto h-fit">
 		<div class="py-8 px-4 md:px-0 text-center text-balance text-black">
 			{#if isFilled.keyText(slice.primary.title)}
-				<h2 class="h1 lg:h2">{slice.primary.title}</h2>
+				<div class="h1">{slice.primary.title}</div>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
 				<div class="h4 my-4">{slice.primary.subtitle}</div>

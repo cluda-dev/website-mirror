@@ -62,7 +62,7 @@
 		<!-- Text -->
 		{#if isFilled.richText(slice.primary.title)}
 			<div class="py-8 px-4 md:px-0 text-center text-balance">
-				<div class="h1 lg:h2"><PrismicRichText field={slice.primary.title} /></div>
+				<div class="h1"><PrismicRichText field={slice.primary.title} /></div>
 				{#if isFilled.keyText(slice.primary.subtitle)}
 				<div class="h4 my-4">{slice.primary.subtitle}</div>
 				{/if}
