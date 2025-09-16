@@ -32,13 +32,13 @@
 
 		<div class="pt-8 px-4 md:px-0 text-center text-black">
 			{#if isFilled.keyText(slice.primary.title)}
-				<h2 class="h1 md:h2 text-balance">{slice.primary.title}</h2>
+				<h2 class="h1 text-balance">{slice.primary.title}</h2>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
 				<div class="h4 my-4">{slice.primary.subtitle}</div>
 			{/if}
 			{#if isFilled.richText(slice.primary.description)}
-			<div class="my-4 lg:mb-8 px-4 md:max-w-[32em] text-pretty mx-auto font-display tracking-wider text-black/75">
+			<div class="my-4 lg:mb-8 px-4 md:max-w-[32em] text-pretty mx-auto font-display tracking-wider text-black">
 				<PrismicRichText field={slice.primary.description} />
 			</div>
 			{/if}

@@ -80,7 +80,7 @@
 </section>
 {:else if slice.variation === 'dark'}
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full h-fit py-4 bg-black/75">
+	<div class="w-full h-fit py-4 bg-black/85">
 		<div class="py-8 max-w-7xl mx-auto px-4 md:px-0 text-center text-balance">
 			{#if isFilled.keyText(slice.primary.title)}
 				<h2 class="h1 lg:text-4xl text-surface-50">{slice.primary.title}</h2>
