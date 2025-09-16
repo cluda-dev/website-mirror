@@ -83,7 +83,7 @@
 	<div class="w-full h-fit py-4 bg-black/75">
 		<div class="py-8 max-w-7xl mx-auto px-4 md:px-0 text-center text-balance">
 			{#if isFilled.keyText(slice.primary.title)}
-				<h2 class="h1 lg:h2 text-surface-50">{slice.primary.title}</h2>
+				<h2 class="h1 lg:text-4xl text-surface-50">{slice.primary.title}</h2>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
 				<div class="h4 my-4 text-surface-300">{slice.primary.subtitle}</div>
