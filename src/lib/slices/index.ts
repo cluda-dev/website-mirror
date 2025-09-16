@@ -2,6 +2,7 @@
 
 import BrokerRegistration from './BrokerRegistration/index.svelte';
 import ContentList from './ContentList/index.svelte';
+import FeaturedVideo from './FeaturedVideo/index.svelte';
 import Founders from './Founders/index.svelte';
 import GetStarted from './GetStarted/index.svelte';
 import Hero from './Hero/index.svelte';
@@ -15,6 +16,7 @@ import Testimonials from './Testimonials/index.svelte';
 export const components = {
 	broker_registration: BrokerRegistration,
 	content_list: ContentList,
+	featured_video: FeaturedVideo,
 	founders: Founders,
 	get_started: GetStarted,
 	hero: Hero,

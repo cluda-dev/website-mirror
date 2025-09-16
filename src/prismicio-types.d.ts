@@ -322,6 +322,7 @@ export type MainNavDocument<Lang extends string = string> = prismic.PrismicDocum
 >;
 
 type PageDocumentDataSlicesSlice =
+	| FeaturedVideoSlice
 	| ImageBlockSlice
 	| BrokerRegistrationSlice
 	| ContentListSlice
@@ -624,6 +625,88 @@ type ContentListSliceVariation = ContentListSliceDefault;
  * - **Documentation**: https://prismic.io/docs/slices
  */
 export type ContentListSlice = prismic.SharedSlice<'content_list', ContentListSliceVariation>;
+
+/**
+ * Primary content in *FeaturedVideo → Default → Primary*
+ */
+export interface FeaturedVideoSliceDefaultPrimary {
+	/**
+	 * Title field in *FeaturedVideo → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: featured_video.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *FeaturedVideo → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: featured_video.default.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+
+	/**
+	 * Description field in *FeaturedVideo → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: featured_video.default.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * Video field in *FeaturedVideo → Default → Primary*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: featured_video.default.primary.video
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	video: prismic.LinkToMediaField<prismic.FieldState, never>;
+
+	/**
+	 * Video Poster field in *FeaturedVideo → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: featured_video.default.primary.video_poster
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	video_poster: prismic.ImageField<never>;
+}
+
+/**
+ * Default variation for FeaturedVideo Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FeaturedVideoSliceDefault = prismic.SharedSliceVariation<
+	'default',
+	Simplify<FeaturedVideoSliceDefaultPrimary>,
+	never
+>;
+
+/**
+ * Slice variation for *FeaturedVideo*
+ */
+type FeaturedVideoSliceVariation = FeaturedVideoSliceDefault;
+
+/**
+ * FeaturedVideo Shared Slice
+ *
+ * - **API ID**: `featured_video`
+ * - **Description**: FeaturedVideo
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type FeaturedVideoSlice = prismic.SharedSlice<'featured_video', FeaturedVideoSliceVariation>;
 
 /**
  * Item in *Founders → Default → Primary → Founders*
@@ -1892,6 +1975,10 @@ declare module '@prismicio/client' {
 			ContentListSliceDefaultPrimary,
 			ContentListSliceVariation,
 			ContentListSliceDefault,
+			FeaturedVideoSlice,
+			FeaturedVideoSliceDefaultPrimary,
+			FeaturedVideoSliceVariation,
+			FeaturedVideoSliceDefault,
 			FoundersSlice,
 			FoundersSliceDefaultPrimaryFoundersItem,
 			FoundersSliceDefaultPrimary,
