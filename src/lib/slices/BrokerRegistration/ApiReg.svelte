@@ -84,16 +84,16 @@
     }
 </script>
 
-<div class="w-full max-w-md mx-auto text-surface-900">
-    <div class="mb-2 inline-flex items-center h3 lg:h4 font-display text-surface-900 dark:text-surface-400 -my-6">
+<div class="w-full max-w-md mx-auto text-black">
+    <div class="mb-2 inline-flex items-center h3 lg:h4 font-display text-black dark:text-surface-400 -my-6">
         <span class="scale-75 -ml-8 -mr-4"> <Logo color={'fill-primary-500'} /></span>Get Started with Cluda
     </div>
 
-    <p class="text-xl text-surface-900 dark:text-surface-400 font-medium">
+    <p class="text-xl text-black dark:text-surface-400 font-medium">
        Broker Registration
     </p>
     <p class="mb-4 text-primary-400 dark:text-primary-500 italic">- Get lifetime membership!</p>
-    <p class="mb-6 text-base text-surface-900 dark:text-surface-400 font-display tracking-wider">Unlimited access to insurance-trained <em>multi-agent</em> AI delivers clause-level accuracy with <strong>zero hallucinations</strong>.</p>
+    <p class="mb-6 text-base text-black dark:text-surface-400 font-display tracking-wider">Unlimited access to insurance-trained <em>multi-agent</em> AI delivers clause-level accuracy with <strong>zero hallucinations</strong>.</p>
 
    
 
@@ -133,19 +133,19 @@
     {/if}
 
     <form class="space-y-4 text-gray-500 tracking-wide" onsubmit={handleSubmit}>
-        <Label class="text-surface-800">
+        <Label class="text-black/75">
             <span class="font-medium">Work Email</span>
             <Input name="email" class="mt-2 placeholder:font-display placeholder:text-gray-400" required placeholder="Personal emails (gmail, yahoo) not allowed" bind:value={formData.email} />
         </Label>
-        <Label class="text-surface-800">
+        <Label class="text-black/75">
             <span class="font-medium">First Name</span>
             <Input name="fisrt_name" class="mt-2 placeholder:font-display placeholder:text-gray-400" required placeholder="Enter your First Name" bind:value="{formData.fname}" />
         </Label>
-        <Label class="text-surface-800">
+        <Label class="text-black/75">
             <span class="font-medium">Last Name</span>
             <Input name="last_name" class="mt-2 placeholder:font-display placeholder:text-gray-400" required placeholder="Enter your Last Name" bind:value="{formData.lname}" />
         </Label>
-        <Label class="text-surface-800">
+        <Label class="text-black/75">
             <span class="font-medium">Company</span>
             <Input name="company_name" class="mt-2 placeholder:font-display placeholder:text-gray-400" required placeholder="Enter your Company Name" bind:value="{formData.company_name}" />
         </Label>
