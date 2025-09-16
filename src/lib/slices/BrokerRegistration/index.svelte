@@ -15,7 +15,7 @@
 			<div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-2 items-center">
 				{#if isFilled.image(slice.primary.featured_image)}
 					<div class="preview content-center justify-center">
-						<PrismicImage field={slice.primary.featured_image} class="w-full h-full lg:h-[100dvh] object-cover object-left-top bg-black" />
+						<PrismicImage field={slice.primary.featured_image} class="w-full h-full xl:h-[100dvh] object-cover object-left-top bg-black" />
 					</div>
 
 					<!-- Temp TEASER PREVIEW -->
