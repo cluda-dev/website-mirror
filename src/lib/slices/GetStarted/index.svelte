@@ -32,7 +32,7 @@
 
 		<div class="pt-8 px-4 md:px-0 mb-4 text-center text-black">
 			{#if isFilled.richText(slice.primary.title)}
-				<h2 class="h1 text-balance"><PrismicRichText field={slice.primary.title} /></h2>
+				<div class="h1 text-5xl xl:text-6xl text-balance pb-2"><PrismicRichText field={slice.primary.title} /></div>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
 				<div class="h4 my-4">{slice.primary.subtitle}</div>
