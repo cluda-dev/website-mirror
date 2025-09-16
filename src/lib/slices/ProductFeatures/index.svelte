@@ -105,7 +105,7 @@
 {:else}
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
 	<div class="w-full max-w-7xl mx-auto h-fit">
-		<div class="py-8 px-4 md:px-0 text-center text-balance">
+		<div class="py-8 px-4 md:px-0 text-center text-balance text-black">
 			{#if isFilled.keyText(slice.primary.title)}
 				<h2 class="h1 lg:h2">{slice.primary.title}</h2>
 			{/if}
