@@ -1191,12 +1191,12 @@ export interface LogosGridSliceLogosXlPrimary {
 	/**
 	 * Title field in *LogosGrid → Logos XL → Primary*
 	 *
-	 * - **Field Type**: Text
+	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: logos_grid.logosXl.primary.title
-	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
-	title: prismic.KeyTextField;
+	title: prismic.RichTextField;
 
 	/**
 	 * Subtitle field in *LogosGrid → Logos XL → Primary*
@@ -1504,12 +1504,12 @@ export interface ProductFeaturesSliceDefaultPrimary {
 	/**
 	 * Title field in *ProductFeatures → Default → Primary*
 	 *
-	 * - **Field Type**: Text
+	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: product_features.default.primary.title
-	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
-	title: prismic.KeyTextField;
+	title: prismic.RichTextField;
 
 	/**
 	 * Subtitle field in *ProductFeatures → Default → Primary*
@@ -1562,12 +1562,12 @@ export interface ProductFeaturesSliceGridLeftPrimary {
 	/**
 	 * Title field in *ProductFeatures → GridLeft → Primary*
 	 *
-	 * - **Field Type**: Text
+	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: product_features.gridLeft.primary.title
-	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
-	title: prismic.KeyTextField;
+	title: prismic.RichTextField;
 
 	/**
 	 * Subtitle field in *ProductFeatures → GridLeft → Primary*
@@ -1618,16 +1618,6 @@ export type ProductFeaturesSliceGridLeft = prismic.SharedSliceVariation<
  */
 export interface ProductFeaturesSliceGridRightPrimary {
 	/**
-	 * Title field in *ProductFeatures → GridRight → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: product_features.gridRight.primary.title
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	title: prismic.KeyTextField;
-
-	/**
 	 * Subtitle field in *ProductFeatures → GridRight → Primary*
 	 *
 	 * - **Field Type**: Text
@@ -1656,6 +1646,16 @@ export interface ProductFeaturesSliceGridRightPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
 	featured_image: prismic.ImageField<never>;
+
+	/**
+	 * Title field in *ProductFeatures → GridRight → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.gridRight.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
 }
 
 /**
@@ -1678,12 +1678,12 @@ export interface ProductFeaturesSliceDarkPrimary {
 	/**
 	 * Title field in *ProductFeatures → Dark → Primary*
 	 *
-	 * - **Field Type**: Text
+	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: product_features.dark.primary.title
-	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
-	title: prismic.KeyTextField;
+	title: prismic.RichTextField;
 
 	/**
 	 * Subtitle field in *ProductFeatures → Dark → Primary*

@@ -87,11 +87,6 @@
 		"__TYPE__": "SharedSliceContent",
 		"variation": "logosXl",
 		"primary": {
-			"title": {
-				"__TYPE__": "FieldContent",
-				"value": "pound",
-				"type": "Text"
-			},
 			"subtitle": {
 				"__TYPE__": "FieldContent",
 				"value": "depend",
@@ -161,6 +156,17 @@
 								}
 							]
 						]
+					}
+				]
+			},
+			"title": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Est nisi nisi sint proident mollit sint qui. Adipisicing magna anim do eu magna. Excepteur est elit Lorem excepteur incididunt eiusmod occaecat eiusmod Lorem aliquip adipisicing ipsum duis sunt."
+						}
 					}
 				]
 			}

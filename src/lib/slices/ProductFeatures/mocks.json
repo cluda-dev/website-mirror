@@ -3,11 +3,6 @@
 		"__TYPE__": "SharedSliceContent",
 		"variation": "default",
 		"primary": {
-			"title": {
-				"__TYPE__": "FieldContent",
-				"value": "cry",
-				"type": "Text"
-			},
 			"subtitle": {
 				"__TYPE__": "FieldContent",
 				"value": "upper",
@@ -46,6 +41,17 @@
 				"credits": null,
 				"__TYPE__": "ImageContent",
 				"thumbnails": {}
+			},
+			"title": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Adipisicing minim ullamco mollit deserunt enim anim. Laborum reprehenderit adipisicing sint ea velit laborum eu dolor cupidatat fugiat duis mollit culpa. Do ex esse quis enim excepteur occaecat nulla sunt."
+						}
+					}
+				]
 			}
 		},
 		"items": []
@@ -54,11 +60,6 @@
 		"__TYPE__": "SharedSliceContent",
 		"variation": "gridLeft",
 		"primary": {
-			"title": {
-				"__TYPE__": "FieldContent",
-				"value": "friend",
-				"type": "Text"
-			},
 			"subtitle": {
 				"__TYPE__": "FieldContent",
 				"value": "feature",
@@ -97,6 +98,17 @@
 				"credits": null,
 				"__TYPE__": "ImageContent",
 				"thumbnails": {}
+			},
+			"title": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Duis adipisicing laborum nisi. Commodo dolor est culpa eu."
+						}
+					}
+				]
 			}
 		},
 		"items": [
@@ -110,11 +122,6 @@
 		"__TYPE__": "SharedSliceContent",
 		"variation": "gridRight",
 		"primary": {
-			"title": {
-				"__TYPE__": "FieldContent",
-				"value": "personal",
-				"type": "Text"
-			},
 			"subtitle": {
 				"__TYPE__": "FieldContent",
 				"value": "zebra",
@@ -153,6 +160,17 @@
 				"credits": null,
 				"__TYPE__": "ImageContent",
 				"thumbnails": {}
+			},
+			"title": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Labore ea tempor eu officia consectetur in."
+						}
+					}
+				]
 			}
 		},
 		"items": [
@@ -166,11 +184,6 @@
 		"__TYPE__": "SharedSliceContent",
 		"variation": "dark",
 		"primary": {
-			"title": {
-				"__TYPE__": "FieldContent",
-				"value": "wind",
-				"type": "Text"
-			},
 			"subtitle": {
 				"__TYPE__": "FieldContent",
 				"value": "win",
@@ -209,6 +222,17 @@
 				"credits": null,
 				"__TYPE__": "ImageContent",
 				"thumbnails": {}
+			},
+			"title": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "In et ut ad veniam aliqua Lorem ea nisi."
+						}
+					}
+				]
 			}
 		},
 		"items": [

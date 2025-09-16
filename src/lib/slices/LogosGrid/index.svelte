@@ -60,9 +60,9 @@
 	<section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
 	<div class="w-full max-w-7xl mx-auto min-h-fit py-6 mb-6 text-black">
 		<!-- Text -->
-		{#if isFilled.keyText(slice.primary.title)}
+		{#if isFilled.richText(slice.primary.title)}
 			<div class="py-8 px-4 md:px-0 text-center text-balance">
-				<h2 class="h1 lg:h2">{slice.primary.title}</h2>
+				<div class="h1 lg:h2"><PrismicRichText field={slice.primary.title} /></div>
 				{#if isFilled.keyText(slice.primary.subtitle)}
 				<div class="h4 my-4">{slice.primary.subtitle}</div>
 				{/if}
