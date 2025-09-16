@@ -11,7 +11,7 @@
 </script>
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="green_gradient w-full mx-auto min-h-[43em] h-[70dvh] pt-30 md:pt-20 grid place-content-center content-center">
+	<div class="green_gradient w-full mx-auto min-h-[36em] h-[65dvh] pt-30 md:pt-20 grid place-content-center content-center">
 
 		<!-- <div class="inline-flex justify-center pt-6 lg:pt-10 mb-2">
 			<LogoFull color={'fill-primary-500'} size={'w-60 lg:w-72'} />
@@ -30,9 +30,9 @@
 
 		{/if}
 
-		<div class="pt-8 px-4 md:px-0 text-center text-black">
-			{#if isFilled.keyText(slice.primary.title)}
-				<h2 class="h1 text-balance">{slice.primary.title}</h2>
+		<div class="pt-8 px-4 md:px-0 mb-4 text-center text-black">
+			{#if isFilled.richText(slice.primary.title)}
+				<h2 class="h1 text-balance"><PrismicRichText field={slice.primary.title} /></h2>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
 				<div class="h4 my-4">{slice.primary.subtitle}</div>

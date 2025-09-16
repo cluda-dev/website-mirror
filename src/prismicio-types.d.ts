@@ -749,12 +749,12 @@ export interface GetStartedSliceDefaultPrimary {
 	/**
 	 * Title field in *GetStarted → Default → Primary*
 	 *
-	 * - **Field Type**: Text
+	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: get_started.default.primary.title
-	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
-	title: prismic.KeyTextField;
+	title: prismic.RichTextField;
 
 	/**
 	 * Subtitle field in *GetStarted → Default → Primary*

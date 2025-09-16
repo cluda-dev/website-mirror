@@ -3,11 +3,6 @@
 		"__TYPE__": "SharedSliceContent",
 		"variation": "default",
 		"primary": {
-			"title": {
-				"__TYPE__": "FieldContent",
-				"value": "magic",
-				"type": "Text"
-			},
 			"subtitle": {
 				"__TYPE__": "FieldContent",
 				"value": "complex",
@@ -19,7 +14,7 @@
 					{
 						"type": "paragraph",
 						"content": {
-							"text": "Do nisi anim commodo irure commodo elit quis mollit consequat laboris tempor enim ad minim in."
+							"text": "Exercitation id aliquip et. Dolore ipsum consequat eiusmod magna eu tempor aliqua in exercitation incididunt nisi duis reprehenderit in adipisicing."
 						}
 					}
 				]
@@ -30,13 +25,24 @@
 				"type": "Text"
 			},
 			"cta": {
-				"__TYPE__": "LinkContent",
 				"key": "19f281cf-1a71-4e59-8632-859c3fdf2381",
+				"__TYPE__": "LinkContent",
 				"value": {
 					"__TYPE__": "ExternalLink",
 					"url": "https://slicemachine.dev",
 					"text": "rapidly"
 				}
+			},
+			"title": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Nisi minim culpa sunt."
+						}
+					}
+				]
 			}
 		},
 		"items": []
