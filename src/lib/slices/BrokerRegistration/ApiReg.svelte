@@ -84,7 +84,7 @@
     }
 </script>
 
-<div class="w-full max-w-md mx-auto text-black">
+<div class="w-full h-full max-w-md mx-auto text-black">
     <div class="mb-2 inline-flex items-center h3 lg:h4 font-display text-black dark:text-surface-400 -my-6">
         <span class="scale-75 -ml-8 -mr-4"> <Logo color={'fill-primary-500'} /></span>Get Started with Cluda
     </div>
