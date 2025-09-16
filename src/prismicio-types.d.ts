@@ -500,6 +500,16 @@ export interface BrokerRegistrationSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	title: prismic.KeyTextField;
+
+	/**
+	 * Slogan field in *BrokerRegistration → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: broker_registration.default.primary.slogan
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	slogan: prismic.RichTextField;
 }
 
 /**

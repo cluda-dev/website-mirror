@@ -84,8 +84,8 @@
     }
 </script>
 
-<div class="w-full max-w-md mx-auto">
-    <div class="mb-2 inline-flex items-center h4 font-display text-surface-900 dark:text-surface-400 -my-6">
+<div class="w-full max-w-md mx-auto text-surface-900">
+    <div class="mb-2 inline-flex items-center h3 lg:h4 font-display text-surface-900 dark:text-surface-400 -my-6">
         <span class="scale-75 -ml-8 -mr-4"> <Logo color={'fill-primary-500'} /></span>Get Started with Cluda
     </div>
 
@@ -93,7 +93,7 @@
        Broker Registration
     </p>
     <p class="mb-4 text-primary-400 dark:text-primary-500 italic">- Get lifetime membership!</p>
-    <p class="mb-6 text-sm lg:text-base text-surface-900 dark:text-surface-400 font-display tracking-wider">Unlimited access to insurance-trained <em>multi-agent</em> AI delivers clause-level accuracy with <strong>zero hallucinations</strong>.</p>
+    <p class="mb-6 text-base text-surface-900 dark:text-surface-400 font-display tracking-wider">Unlimited access to insurance-trained <em>multi-agent</em> AI delivers clause-level accuracy with <strong>zero hallucinations</strong>.</p>
 
    
 

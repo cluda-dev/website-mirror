@@ -22,6 +22,7 @@
 		"@splidejs/svelte-splide": "^0.2.9",
 		"@sveltejs/adapter-netlify": "^5.2.3",
 		"@tailwindcss/vite": "^4.1.13",
+		"gsap": "^3.13.0",
 		"tailwindcss": "^4.1.13"
 	},
 	"devDependencies": {

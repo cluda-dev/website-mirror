@@ -26,6 +26,15 @@
             "label": "Title",
             "placeholder": ""
           }
+        },
+        "slogan": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Slogan",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,strong,em"
+          }
         }
       },
       "items": {}

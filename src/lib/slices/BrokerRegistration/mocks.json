@@ -30,6 +30,17 @@
 				"__TYPE__": "FieldContent",
 				"value": "lose",
 				"type": "Text"
+			},
+			"slogan": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Et aliquip fugiat elit cupidatat reprehenderit do ea anim quis nisi voluptate."
+						}
+					}
+				]
 			}
 		},
 		"items": []
