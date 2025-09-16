@@ -1618,6 +1618,16 @@ export type ProductFeaturesSliceGridLeft = prismic.SharedSliceVariation<
  */
 export interface ProductFeaturesSliceGridRightPrimary {
 	/**
+	 * Title field in *ProductFeatures → GridRight → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.gridRight.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+
+	/**
 	 * Subtitle field in *ProductFeatures → GridRight → Primary*
 	 *
 	 * - **Field Type**: Text
@@ -1646,16 +1656,6 @@ export interface ProductFeaturesSliceGridRightPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
 	featured_image: prismic.ImageField<never>;
-
-	/**
-	 * Title field in *ProductFeatures → GridRight → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: product_features.gridRight.primary.title
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	title: prismic.RichTextField;
 }
 
 /**

@@ -83,7 +83,7 @@
 	<div class="w-full h-fit py-4 bg-black/85">
 		<div class="py-8 max-w-7xl mx-auto px-4 md:px-0 text-center text-balance">
 			{#if isFilled.richText(slice.primary.title)}
-				<div class="h1 lg:h2 text-surface-50"><PrismicRichText field={slice.primary.title} /></div>
+				<div class="h1 text-surface-50"><PrismicRichText field={slice.primary.title} /></div>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
 				<div class="h4 my-4 text-surface-300">{slice.primary.subtitle}</div>
@@ -107,7 +107,7 @@
 	<div class="w-full max-w-7xl mx-auto h-fit">
 		<div class="py-8 px-4 md:px-0 text-center text-balance text-black">
 			{#if isFilled.richText(slice.primary.title)}
-			<div class="h1 lg:h2"><PrismicRichText field={slice.primary.title} /></div>
+			<div class="h1"><PrismicRichText field={slice.primary.title} /></div>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
 				<div class="h4 my-4">{slice.primary.subtitle}</div>
