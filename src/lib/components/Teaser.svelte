@@ -8,179 +8,179 @@
     let {slogan} = $props()
 
     if (typeof window !== "undefined") {
-            document.fonts.ready.then(() => {
-            // === GSAP PLUGINS ===
-	gsap.registerPlugin(MotionPathPlugin, SplitText);
+		document.fonts.ready.then(() => {
+		// === GSAP PLUGINS ===
+		gsap.registerPlugin(MotionPathPlugin, SplitText);
 
-	// === ELEMENTS ===
-	const c = document.querySelector('#teaser_c') as SVGPathElement;
-	const line = document.querySelector('#teaser_line');
-	const dot = document.querySelector('#teaser_dot');
-	const slogan = document.querySelector('.slogan');
-	const noisyEl = document.querySelector('.teaser-wrapper');
+		// === ELEMENTS ===
+		const c = document.querySelector('#teaser_c') as SVGPathElement;
+		const line = document.querySelector('#teaser_line');
+		const dot = document.querySelector('#teaser_dot');
+		const slogan = document.querySelector('.slogan');
+		const noisyEl = document.querySelector('.teaser-wrapper');
 
-	// === HELPERS ===
-	const length = c.getTotalLength();
-	let showing = true;
+		// === HELPERS ===
+		const length = c.getTotalLength();
+		let showing = true;
 
-	function resetShapes() {
-		gsap.set(c, {
-			stroke: '#ede9e4',
-			fill: 'none',
-			opacity: 1,
-			strokeDasharray: length,
-			strokeDashoffset: length,
+		function resetShapes() {
+			gsap.set(c, {
+				stroke: '#ede9e4',
+				fill: 'none',
+				opacity: 1,
+				strokeDasharray: length,
+				strokeDashoffset: length,
+			});
+			gsap.set([line, dot], { opacity: 0, x: 0, y: 0 });
+		}
+
+		function disableClicks() {
+			if (noisyEl) {
+				noisyEl.removeEventListener('click', handleClick);
+				noisyEl.style.cursor = 'default';
+			}
+		}
+
+		function enableClicks() {
+			if (noisyEl) {
+				noisyEl.addEventListener('click', handleClick);
+				noisyEl.style.cursor = 'pointer';
+			}
+		}
+
+		function awaitToRestart() {
+			setTimeout(() => {
+				showing = !showing;
+				resetShapes();
+				tlIn.restart();
+			}, 2000);
+		}
+
+		function showSlogan() {
+			if (slogan) {
+				slogan.style.opacity = 1;
+			}
+		}
+
+		// === INTRO ANIMATION ===
+		const tlIn = gsap.timeline({
+			defaults: { ease: 'power1.inOut' },
+			paused: true,
 		});
-		gsap.set([line, dot], { opacity: 0, x: 0, y: 0 });
-	}
 
-	function disableClicks() {
-		if (noisyEl) {
-			noisyEl.removeEventListener('click', handleClick);
-			noisyEl.style.cursor = 'default';
-		}
-	}
-
-	function enableClicks() {
-		if (noisyEl) {
-			noisyEl.addEventListener('click', handleClick);
-			noisyEl.style.cursor = 'pointer';
-		}
-	}
-
-	function awaitToRestart() {
-		setTimeout(() => {
-			showing = !showing;
-			resetShapes();
-			tlIn.restart();
-		}, 2000);
-	}
-
-	function showSlogan() {
-		if (slogan) {
-			slogan.style.opacity = 1;
-		}
-	}
-
-	// === INTRO ANIMATION ===
-	const tlIn = gsap.timeline({
-		defaults: { ease: 'power1.inOut' },
-		paused: true,
-	});
-
-	tlIn
-    // Reveal "c"
-    .to(c, { strokeDashoffset: 0, duration: 1 })
-    .to(c, { fill: '#ede9e4' }, '-=0.5')
-    // Slide in line
-    .fromTo(
-        line,
-        { x: -100, width: 0, opacity: 0 },
-        { x: 0, width: 283, opacity: 1, duration: 0.5, ease: 'back.out(1.7)' }
-    )
-    // Drop in dot
-    .fromTo(
-        dot,
-        { y: -300, opacity: 0 },
-        {
-            y: 0,
-            opacity: 1,
-            duration: 0.75,
-            ease: 'bounce.out',
-            onComplete: () => {
-                tlSlogan.restart();
-                showSlogan();
-            },
-        }
-    );
-
-	// === EXIT ANIMATION ===
-	const tlOut = gsap.timeline({
-		paused: true,
-		defaults: { ease: 'power1.inOut' },
-	});
-
-	const lineBottom =
-		line ? parseFloat(line.getAttribute('y') ?? '0') + parseFloat(line.getAttribute('height') ?? '0') : 0;
-	const dotBottom =
-		dot ? parseFloat(dot.getAttribute('y') ?? '0') + parseFloat(dot.getAttribute('height') ?? '0') : 0;
-	const verticalDistance = dotBottom - lineBottom;
-
-	tlOut
-		.to(c, { opacity: 0, duration: 0.5 }) // Fade out C
-		.to(
+		tlIn
+		// Reveal "c"
+		.to(c, { strokeDashoffset: 0, duration: 1 })
+		.to(c, { fill: '#ede9e4' }, '-=0.5')
+		// Slide in line
+		.fromTo(
 			line,
-			{ y: `+=${verticalDistance}`, duration: 0.25, ease: 'circ.out' },
-			'-=0.25'
+			{ x: -100, width: 0, opacity: 0 },
+			{ x: 0, width: 283, opacity: 1, duration: 0.5, ease: 'back.out(1.7)' }
 		)
-		.to(line, {
-			x: 520,
-			width: 0,
-			opacity: 0,
-			duration: 0.5,
-			ease: 'power3.in',
-		}) // Slide out line
-		.to(dot, {
-				x: 100,
-				opacity: 0,
-				duration: 0.35,
-				ease: 'power3.in',
-				onComplete: () => tlSloganOut.play(),
-			},
-			'-=0.2'
+		// Drop in dot
+		.fromTo(
+			dot,
+			{ y: -300, opacity: 0 },
+			{
+				y: 0,
+				opacity: 1,
+				duration: 0.75,
+				ease: 'bounce.out',
+				onComplete: () => {
+					tlSlogan.restart();
+					showSlogan();
+				},
+			}
 		);
 
-	// === TEXT ANIMATIONS ===
-	const tlSlogan = gsap.timeline({ paused: true });
-	const tlSloganOut = gsap.timeline({ paused: true });
-	const sloganSplit = new SplitText(slogan, { type: 'words,chars' });
-	const { words } = sloganSplit;
+		// === EXIT ANIMATION ===
+		const tlOut = gsap.timeline({
+			paused: true,
+			defaults: { ease: 'power1.inOut' },
+		});
 
-	tlSlogan.from(words, {
-		duration: 1,
-		x: -100,
-		autoAlpha: 0,
-		stagger: 0.05,
-		ease: 'power4.out',
-		onComplete: () => {
-			tlSloganOut.pause(0);
-			enableClicks();
-		},
-		onReverseComplete: () => { tlSlogan.pause(0); },
-	});
+		const lineBottom =
+			line ? parseFloat(line.getAttribute('y') ?? '0') + parseFloat(line.getAttribute('height') ?? '0') : 0;
+		const dotBottom =
+			dot ? parseFloat(dot.getAttribute('y') ?? '0') + parseFloat(dot.getAttribute('height') ?? '0') : 0;
+		const verticalDistance = dotBottom - lineBottom;
 
-	tlSloganOut.to(words, {
-		opacity: 0,
-		x: 50,
-		autoAlpha: 0,
-		stagger: 0.08,
-		duration: 0.8,
-		ease: 'power4.out',
-		onComplete: () => {
-			tlSloganOut.revert();
-			tlSlogan.pause(0);
-			awaitToRestart();
+		tlOut
+			.to(c, { opacity: 0, duration: 0.5 }) // Fade out C
+			.to(
+				line,
+				{ y: `+=${verticalDistance}`, duration: 0.25, ease: 'circ.out' },
+				'-=0.25'
+			)
+			.to(line, {
+				x: 520,
+				width: 0,
+				opacity: 0,
+				duration: 0.5,
+				ease: 'power3.in',
+			}) // Slide out line
+			.to(dot, {
+					x: 100,
+					opacity: 0,
+					duration: 0.35,
+					ease: 'power3.in',
+					onComplete: () => tlSloganOut.play(),
+				},
+				'-=0.2'
+			);
+
+		// === TEXT ANIMATIONS ===
+		const tlSlogan = gsap.timeline({ paused: true });
+		const tlSloganOut = gsap.timeline({ paused: true });
+		const sloganSplit = new SplitText(slogan, { type: 'words,chars' });
+		const { words } = sloganSplit;
+
+		tlSlogan.from(words, {
+			duration: 1,
+			x: -100,
+			autoAlpha: 0,
+			stagger: 0.05,
+			ease: 'power4.out',
+			onComplete: () => {
+				tlSloganOut.pause(0);
+				enableClicks();
+			},
+			onReverseComplete: () => { tlSlogan.pause(0); },
+		});
+
+		tlSloganOut.to(words, {
+			opacity: 0,
+			x: 50,
+			autoAlpha: 0,
+			stagger: 0.08,
+			duration: 0.8,
+			ease: 'power4.out',
+			onComplete: () => {
+				tlSloganOut.revert();
+				tlSlogan.pause(0);
+				awaitToRestart();
+				disableClicks();
+			},
+			onReverseComplete: () => { tlSloganOut.pause(0); },
+		});
+
+		// === INTERACTION ===
+		function handleClick() {
+			if (showing) {
+				tlOut.restart();
+			} else {
+				resetShapes();
+				tlIn.restart();
+			}
+			showing = !showing;
 			disableClicks();
-		},
-		onReverseComplete: () => { tlSloganOut.pause(0); },
-	});
-
-	// === INTERACTION ===
-	function handleClick() {
-		if (showing) {
-			tlOut.restart();
-		} else {
-			resetShapes();
-			tlIn.restart();
 		}
-		showing = !showing;
-		disableClicks();
-	}
 
-	// === START ===
-	resetShapes();
-	tlIn.play();
-});
+		// === START ===
+		resetShapes();
+		tlIn.play();
+	});
     }
 
     

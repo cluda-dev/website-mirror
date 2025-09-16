@@ -4,6 +4,8 @@
 	import { Splide, SplideSlide, type Options } from '@splidejs/svelte-splide';
 	import '@splidejs/svelte-splide/css';
 
+	import gsap from "gsap";
+
 	type Props = SliceComponentProps<Content.LogosGridSlice>;
 
 	const { slice }: Props = $props();
@@ -39,6 +41,13 @@
 		pagination: false,
 		autoHeight: true
 	};
+	// GSAP Animations
+	if (typeof window !== "undefined") {
+		const logoSlider = document.querySelector('#logoSlider');
+		const tlLogoSlider = gsap.timeline({ paused: false });
+		tlLogoSlider.from(logoSlider, {y:30, autoAlpha: 0, delay: 1.5});
+	}
+
 </script>
 
 <!-- Logo Slider -->
@@ -91,7 +100,7 @@
 </section>
 {:else if slice.variation === 'logosSlider'}
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full max-w-5xl mx-auto min-h-fit">
+	<div id="logoSlider" class="w-full max-w-5xl mx-auto min-h-fit">
 		<!-- Text -->
 		{#if isFilled.keyText(slice.primary.title)}
 			<div class="pb-12 px-4 md:px-0 text-center text-balance">

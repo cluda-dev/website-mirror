@@ -3,11 +3,65 @@
 	import { isFilled, type Content } from '@prismicio/client';
 	import { PrismicLink, PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
 	import ApiInput from '$lib/components/ApiInput.svelte';
-	import LogoFull from '$lib/components/LogoFull.svelte';
+
+	import gsap from "gsap";
+	import SplitText from "gsap/dist/SplitText";
 
 	type Props = SliceComponentProps<Content.GetStartedSlice>;
 
 	const { slice }: Props = $props();
+
+	// GSAP Animations
+	if (typeof window !== "undefined") {
+		document.fonts.ready.then(() => {
+		// === GSAP PLUGINS ===
+		gsap.registerPlugin(SplitText);
+		const headline = document.querySelector('#headline');
+		const description = document.querySelector('#description');
+		const cta = document.querySelector('#cta');
+
+		// === TEXT ANIMATIONS ===
+		const tlHeadline = gsap.timeline({ paused: true });
+		const headlineSplit = new SplitText(headline, { type: 'words, chars' });
+
+		const tlDescription = gsap.timeline({ paused: true });
+		const descriptionSplit = new SplitText(description, { type: 'words' });
+
+		const tlCTA = gsap.timeline({ paused: true });
+
+
+		tlHeadline.from(headlineSplit.words, {
+			duration: 1,
+			y: gsap.utils.random(-100, 100),
+			delay: 1,
+			autoAlpha: 0,
+			stagger: 0.05,
+			ease: 'power4.out',
+			onComplete: () => {
+				tlDescription.play();
+			},
+			onReverseComplete: () => { tlHeadline.pause(0); },
+		});
+
+		tlDescription.from(descriptionSplit.words, {
+			duration: 1,
+			autoAlpha: 0,
+			stagger: 0.125,
+			ease: 'power4.out',
+			onComplete: () => {
+				tlCTA.play();
+			},
+			onReverseComplete: () => { tlDescription.pause(0); },
+		});
+
+		tlCTA.from(cta, {y:30, autoAlpha: 0, ease: 'circ.out',
+			onReverseComplete: () => { tlCTA.pause(0); },})
+
+		tlHeadline.play();
+
+
+		})
+	};
 </script>
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
@@ -32,19 +86,19 @@
 
 		<div class="pt-8 px-4 md:px-0 mb-4 text-center text-black">
 			{#if isFilled.richText(slice.primary.title)}
-				<div class="h1 text-5xl xl:text-6xl text-balance pb-2"><PrismicRichText field={slice.primary.title} /></div>
+				<div id="headline" class="h1 text-5xl xl:text-6xl text-balance pb-2"><PrismicRichText field={slice.primary.title} /></div>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
-				<div class="h4 my-4">{slice.primary.subtitle}</div>
+				<div id="subtitle" class="h4 my-4">{slice.primary.subtitle}</div>
 			{/if}
 			{#if isFilled.richText(slice.primary.description)}
-			<div class="my-4 lg:mb-8 px-4 md:max-w-[32em] text-lg text-pretty mx-auto font-display tracking-wide text-black">
+			<div id="description" class="my-4 lg:mb-8 px-4 md:max-w-[32em] text-lg text-pretty mx-auto font-display tracking-wide text-black">
 				<PrismicRichText field={slice.primary.description} />
 			</div>
 			{/if}
 		</div>
 
-		<div class="px-4 mx-auto">
+		<div id="cta" class="px-4 mx-auto">
 			{#if isFilled.link(slice.primary.cta)}
 				<div class="inline-flex min-w-fit bg-primary-600 lg:bg-black hover:bg-primary-500 text-surface-500 text-md rounded-full mx-auto">
 					<PrismicLink field={slice.primary.cta} class="flex justify-center px-7 py-1" />
