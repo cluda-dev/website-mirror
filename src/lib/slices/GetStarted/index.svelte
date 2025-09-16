@@ -11,11 +11,11 @@
 </script>
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="green_gradient w-full mx-auto min-h-[45em] h-[70dvh] pt-30 md:pt-20 grid place-content-center content-center">
+	<div class="green_gradient w-full mx-auto min-h-[43em] h-[70dvh] pt-30 md:pt-20 grid place-content-center content-center">
 
-		<div class="inline-flex justify-center pt-6 lg:pt-10 mb-2">
+		<!-- <div class="inline-flex justify-center pt-6 lg:pt-10 mb-2">
 			<LogoFull color={'fill-primary-500'} size={'w-60 lg:w-72'} />
-		</div>
+		</div> -->
 
 		{#if isFilled.keyText(slice.primary.cta_label)}
 
@@ -38,13 +38,13 @@
 				<div class="h4 my-4">{slice.primary.subtitle}</div>
 			{/if}
 			{#if isFilled.richText(slice.primary.description)}
-			<div class="my-4 lg:mb-8 px-4 md:max-w-[32em] text-pretty mx-auto font-display tracking-wider text-black">
+			<div class="my-4 lg:mb-8 px-4 md:max-w-[32em] text-lg text-pretty mx-auto font-display tracking-wider text-black">
 				<PrismicRichText field={slice.primary.description} />
 			</div>
 			{/if}
 		</div>
 
-		<div class="px-4 md:px-0 mx-auto">
+		<div class="px-4 mx-auto">
 			{#if isFilled.link(slice.primary.cta)}
 				<div class="inline-flex min-w-fit bg-primary-600 lg:bg-black hover:bg-primary-500 text-surface-500 text-md rounded-full mx-auto">
 					<PrismicLink field={slice.primary.cta} class="flex justify-center px-7 py-1" />

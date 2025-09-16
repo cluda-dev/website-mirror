@@ -2,8 +2,8 @@
     import { type Content} from '@prismicio/client';
 	import { PrismicLink } from '@prismicio/svelte';
 	import { onDestroy, onMount } from "svelte";
-	import Logo from "./Logo.svelte";
 	import NavCta from './NavCta.svelte';
+	import LogoFull from './LogoFull.svelte';
 
     const { navigation } = $props<{ navigation: Content.MainNavDocument }>();
 
@@ -56,7 +56,7 @@
              <div class="flex items-center justify-between">
                 <a href="/" aria-label="Home">
                     <div class="items-center ml-0 mt-1 xl:m-0 px-2 py-4 md:p-0">
-                        <Logo color={'fill-surface-50'} />
+                        <LogoFull color={'fill-surface-50 hover:fill-primary-600 transition-colors duration-200'} size={'w-28'} />
                     </div>
                 </a>
                 <div class="flex items-center justify-between pe-4">
