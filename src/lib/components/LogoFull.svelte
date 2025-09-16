@@ -1,12 +1,12 @@
 
 <script>
-    let {color} = $props();
+    let {color, size} = $props();
     let fill = $derived(color);
 </script>
 
 <div class="group" aria-label="Cluda logo">
 
-        <div class="w-28 my-2">
+        <div class="{`${size} my-2`}">
             <svg id="logo_cluda" version="1.1" viewBox="0 0 2000 1200" class="{`${fill} dark:${fill}`}">
                 <g>
                     <path id="c" class="st0" d="M430.26,459.48c70.23,0,122.73,41.59,137.73,103.64h-32.05c-13.64-48.41-57.27-75.68-105.69-75.68-72.96,0-124.77,55.91-124.77,144.55s47.73,142.5,120.69,142.5c52.5,0,96.14-30,111.14-74.32h32.05c-17.73,62.05-73.64,102.96-143.19,102.96-90,0-151.37-68.18-151.37-170.46s61.37-173.19,155.46-173.19Z"/>

@@ -11,10 +11,10 @@
 </script>
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="green_gradient w-full mx-auto min-h-[40em] h-[70dvh] pt-30 md:pt-20 grid place-content-center content-center">
+	<div class="green_gradient w-full mx-auto min-h-[45em] h-[70dvh] pt-30 md:pt-20 grid place-content-center content-center">
 
-		<div class="inline-flex justify-center pt-6 lg:pt-10 mb-12 lg:mb-16 scale-200 lg:scale-[220%]">
-			<LogoFull color={'fill-primary-500'} />
+		<div class="inline-flex justify-center pt-6 lg:pt-10 mb-2">
+			<LogoFull color={'fill-primary-500'} size={'w-60 lg:w-72'} />
 		</div>
 
 		{#if isFilled.keyText(slice.primary.cta_label)}

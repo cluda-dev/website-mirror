@@ -12,8 +12,8 @@
 <div class="w-full grid grid-cols-1 bg-black/85 py-6">
     <div class="get-started py-8 px-4 md:px-0 text-balance">
         <div class="text-center font-display text-xs text-surface-100 dark:text-surface-400">
-            <div class="flex justify-center scale-150 lg:scale-200">
-                <LogoFull color={'fill-primary-500'} />
+            <div class="w-full flex justify-center">
+                <LogoFull color={'fill-primary-500'} size={'w-42 lg:w-48'} />
             </div>
             <h2 class="h2 py-4 max-w-[20ch] md:max-w-fit mx-auto">{footer.data.title}</h2>
             <div class="text-sm my-4 lg:mb-8 max-w-[80ch] text-balance mx-auto">
