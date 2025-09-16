@@ -58,11 +58,11 @@
 
 {#if slice.variation === 'logosXl'}
 	<section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full max-w-7xl mx-auto min-h-fit py-6 mb-6 text-black">
+	<div class="w-full mx-auto min-h-[40em] py-12 text-black logo-xl-wrapper">
 		<!-- Text -->
 		{#if isFilled.richText(slice.primary.title)}
 			<div class="py-8 px-4 md:px-0 text-center text-balance">
-				<div class="h1"><PrismicRichText field={slice.primary.title} /></div>
+				<div class="h1 prose-em:font-semibold"><PrismicRichText field={slice.primary.title} /></div>
 				{#if isFilled.keyText(slice.primary.subtitle)}
 				<div class="h4 my-4">{slice.primary.subtitle}</div>
 				{/if}
@@ -82,7 +82,7 @@
 
 		<div class="-mt-2 pb-8 px-4 md:px-0 text-center text-balance">
 			{#if isFilled.richText(slice.primary.description)}
-			<div class="my-4 lg:mb-0 px-4 md:max-w-[32em] text-pretty mx-auto">
+			<div class="my-4 lg:mb-0 px-4 md:max-w-[65ch] text-black/75 text-pretty mx-auto">
 				<PrismicRichText field={slice.primary.description} />
 			</div>
 			{/if}
@@ -158,3 +158,22 @@
 	</div>
 </section>
 {/if}
+
+<style>
+	.logo-xl-wrapper {
+        --clr-primary: var(--body-background-color);
+        --clr-secondary: rgba(237, 233, 228, 0.25);
+		--clr-tertiary: #ede9e4;
+
+        --cl-gradient: linear-gradient(
+            0deg,
+            var(--clr-tertiary) 0%,
+            var(--clr-tertiary) 65%,
+			var(--clr-secondary) 95%,
+            var(--clr-primary) 100%
+        );
+
+        background-color: var(--clr-secondary);
+        background: var(--cl-gradient);
+    }
+</style>
