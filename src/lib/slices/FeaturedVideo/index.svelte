@@ -22,7 +22,7 @@
 					}
 				}
 			});
-		}, { threshold: 0.5 }); // Adjust threshold as needed (0.5 means 50% of video visible)
+		}, { threshold: 0.75 }); // Adjust threshold as needed (0.5 means 50% of video visible)
 
 		observer.observe(video);
 
@@ -49,7 +49,7 @@
 
 			{#if isFilled.linkToMedia(slice.primary.video)}
 				<div class="preview mt-8 md:px-8 lg:px-0">
-					<video id="meetCluda" playsInline muted loop class="rounded-xl">
+					<video id="meetCluda" playsInline muted loop poster={(slice.primary.video_poster.url)} class="rounded-xl">
 						<source src={slice.primary.video.url} type="video/mp4" />
 					</video>
 				</div>
