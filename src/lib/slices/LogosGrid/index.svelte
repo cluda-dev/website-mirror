@@ -9,7 +9,7 @@
 	const { slice }: Props = $props();
 
 	// Slider Props
-	let dNum = 7;
+	let dNum = 6;
 	let mNum = 3;
 	let duration = 5000;
 	let move = 2;
@@ -49,7 +49,7 @@
 			{#if isFilled.image(item.logo)}
 				<SplideSlide>
 					<div class="flex justify-center items-center px-6 pb-4 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-300">
-						<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="max-h-24 object-contain cursor-pointer" />
+						<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="max-h-48 object-contain cursor-pointer" />
 					</div>
 				</SplideSlide>
 			{/if}
