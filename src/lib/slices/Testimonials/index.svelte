@@ -10,7 +10,7 @@
 	const { slice }: Props = $props();
 
 	// Slider Props
-	let dNum = 2;
+	let dNum = 3;
 	let mNum = 1;
 	let duration = 6000;
 	let move = 1;
@@ -22,7 +22,7 @@
 		type: 'loop',
 		perPage: dNum,
 		perMove: move,
-		gap: '0.25rem',
+		gap: '0.125rem',
 		arrows: false,
 		pagination: true,
 		autoHeight: true
@@ -58,8 +58,8 @@
 {/snippet}
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full max-w-7xl mx-auto mb-10">
-		<div class="py-12 px-4 md:px-0 text-center text-balance text-black">
+	<div class="w-full h-full mx-auto pb-12 bg-white">
+		<div class="pt-12 pb-6 px-0 text-center text-balance text-black">
 			{#if isFilled.keyText(slice.primary.title)}
 				<div class="h1">{slice.primary.title}</div>
 			{/if}
@@ -73,7 +73,7 @@
 			{/if}
 		</div>
 
-		<div class="quotes px-4">
+		<div class="quote max-w-7xl mx-auto px-4 lg:px-0">
 
 			<div class="hidden lg:block">
 				{@render slider(mainOptions)}
