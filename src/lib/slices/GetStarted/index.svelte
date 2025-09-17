@@ -24,7 +24,7 @@
 			const description = document.querySelector('#description') as HTMLElement | null;
 			const cta = document.querySelector('#cta') as HTMLElement | null;
 
-			gsap.set([headline, description], { opacity: 0 });
+			gsap.set([headline, description, cta], { autoAlpha: 0 });
 	
 			// === TEXT ANIMATIONS ===
 			const tlHeadline = gsap.timeline({ paused: true });
@@ -36,8 +36,7 @@
 			const tlCTA = gsap.timeline({ paused: true });
 	
 			
-			gsap.to(headline, {opacity:1, duration: 0.2});
-
+			gsap.to(headline, {autoAlpha:1, duration: 0.2});
 			tlHeadline.fromTo(
 			headlineSplit.words,
 			{ autoAlpha: 0, y: gsap.utils.random(-100, 100) },
@@ -54,7 +53,7 @@
 			);
 
 	
-			gsap.set(tlDescription.words, { autoAlpha: 0 });
+			gsap.set(tlDescription.words, { autoAlpha: 0, duration: 0.3 });
 			tlDescription.fromTo(descriptionSplit.words, 
 			{autoAlpha: 0, y: gsap.utils.random(-100, 100)}, 
 			{autoAlpha: 1, y: 0, duration: 1, stagger: 0.05, ease: 'power4.out', onComplete: () => {
@@ -65,7 +64,9 @@
 			});
 	
 			tlCTA.fromTo(cta, {y:30, autoAlpha:0}, {y:0, autoAlpha: 1, duration:1, ease: 'circ.out', onComplete: () => {
-					tlCTA.revert();},
+					// tlCTA.revert();
+					console.log('Complete!')
+					},
 				onReverseComplete: () => { tlCTA.pause(0); },})
 	
 			tlHeadline.play();
@@ -135,6 +136,10 @@
         background-color: var(--clr-secondary);
         background: var(--cl-gradient);
     }
+
+	#headline, #description, #cta {
+		opacity: 0;
+	}
 
 
 </style>
