@@ -31,14 +31,17 @@
 	
 			const tlCTA = gsap.timeline({ paused: true });
 	
-			gsap.set(headlineSplit.words, { autoAlpha: 0 });
+			gsap.set([headline, description], { opacity: 0 });
+			gsap.to(headline, {opacity:1, duration: 0.2});
+
 			tlHeadline.fromTo(
 			headlineSplit.words,
-			{ y: gsap.utils.random(-100, 100) },
+			{ autoAlpha: 0, y: gsap.utils.random(-100, 100) },
 			{ autoAlpha: 1, y: 0, duration: 1, stagger: 0.05, ease: "power4.out",
 				onComplete: () => {
 				//   tlHeadline.revert();
 				tlDescription.play();
+				gsap.to(description, {autoAlpha:1, duration: 0.3})
 				},
 				onReverseComplete: () => {
 				tlHeadline.pause(0);
