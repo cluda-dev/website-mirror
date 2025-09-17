@@ -91,8 +91,10 @@
                 class={`text-center md:text-left flex-col space-y-1 md:flex md:space-y-0 md:flex-row md:items-center md:space-x-6 lg:space-x-10 md:mt-0 py-1 bg-white/50 ${showMenu ? 'flex' : 'hidden'}`}
                 >
 
+                <hr class="text-gray-200">
+
                     {#each navigation.data.nav_item as item, index }
-                        <PrismicLink class="font-medium text-primary-500 dark:text-surface-100 hover:text-primary-300 md:hover:text-primary-500 py-4 px-2 transition-all duration-250 ease-in-out" field={item.link} aria-label={item.link} onclick={showMenu? toggleNavbar : undefined}>{item.label}</PrismicLink>
+                        <PrismicLink class="font-medium text-primary-500 md:text-gray-500 dark:text-surface-100 hover:text-primary-300 md:hover:text-primary-500 py-4 px-2 transition-all duration-250 ease-in-out" field={item.link} aria-label={item.link} onclick={showMenu? toggleNavbar : undefined}>{item.label}</PrismicLink>
                     {/each}
 
                     <span class="mb-2 md:mb-0">
