@@ -122,4 +122,8 @@
         background-color: var(--clr-secondary);
         background: var(--cl-gradient);
     }
+
+	#headline, #subtitle, #description {
+		opacity: 0;
+	}
 </style>

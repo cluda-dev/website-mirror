@@ -115,15 +115,6 @@
 		<div class="block md:hidden">
 			{@render slider(mobileOptions )}
 		</div>
-		<!-- <div class="max-w-4xl mx-auto grid grid-cols-3 md:grid-cols-4 gap-2 lg:grid-cols-6 pb-6">
-			{#each slice.primary.logos as item, i}
-				{#if isFilled.image(item.logo)}
-					<div class="flex justify-center items-center p-4 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-300">
-						<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="max-h-18 object-contain cursor-pointer" />
-					</div>
-				{/if}
-			{/each}
-		</div> -->
 	</div>
 </section>
 {:else}
