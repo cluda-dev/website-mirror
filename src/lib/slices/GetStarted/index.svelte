@@ -38,6 +38,7 @@
 			stagger: 0.05,
 			ease: 'power4.out',
 			onComplete: () => {
+				tlHeadline.revert();
 				tlDescription.play();
 			},
 			onReverseComplete: () => { tlHeadline.pause(0); },
@@ -49,6 +50,7 @@
 			stagger: 0.125,
 			ease: 'power4.out',
 			onComplete: () => {
+				tlDescription.revert();
 				tlCTA.play();
 			},
 			onReverseComplete: () => { tlDescription.pause(0); },
