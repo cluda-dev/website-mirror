@@ -16,9 +16,9 @@
 		document.fonts.ready.then(() => {
 		// === GSAP PLUGINS ===
 		gsap.registerPlugin(SplitText);
-		const headline = document.querySelector('#headline');
-		const description = document.querySelector('#description');
-		const cta = document.querySelector('#cta');
+		const headline = document.querySelector('#headline') as HTMLElement | null;
+		const description = document.querySelector('#description') as HTMLElement | null;
+		const cta = document.querySelector('#cta') as HTMLElement | null;
 
 		// === TEXT ANIMATIONS ===
 		const tlHeadline = gsap.timeline({ paused: true });
@@ -29,32 +29,50 @@
 
 		const tlCTA = gsap.timeline({ paused: true });
 
-
-		tlHeadline.from(headlineSplit.words, {
-			duration: 1,
-			y: gsap.utils.random(-100, 100),
-			delay: 1,
-			autoAlpha: 0,
-			stagger: 0.05,
-			ease: 'power4.out',
-			onComplete: () => {
+		tlHeadline.fromTo(headlineSplit.words, 
+		{opacity: 0, y: gsap.utils.random(-100, 100)}, 
+		{opacity: 1, y: 0, duration: 1, stagger: 0.05, ease: 'power4.out', onComplete: () => {
 				tlHeadline.revert();
 				tlDescription.play();
 			},
 			onReverseComplete: () => { tlHeadline.pause(0); },
 		});
+	
 
-		tlDescription.from(descriptionSplit.words, {
-			duration: 1,
-			autoAlpha: 0,
-			stagger: 0.125,
-			ease: 'power4.out',
-			onComplete: () => {
+		// tlHeadline.from(headlineSplit.words, {
+		// 	duration: 1,
+		// 	y: gsap.utils.random(-100, 100),
+		// 	delay: 1,
+		// 	autoAlpha: 0,
+		// 	stagger: 0.05,
+		// 	ease: 'power4.out',
+		// 	onComplete: () => {
+		// 		tlHeadline.revert();
+		// 		tlDescription.play();
+		// 	},
+		// 	onReverseComplete: () => { tlHeadline.pause(0); },
+		// });
+
+		tlDescription.fromTo(descriptionSplit.words, 
+		{opacity: 0, y: gsap.utils.random(-100, 100)}, 
+		{opacity: 1, y: 0, duration: 1, stagger: 0.05, ease: 'power4.out', onComplete: () => {
 				tlDescription.revert();
 				tlCTA.play();
 			},
 			onReverseComplete: () => { tlDescription.pause(0); },
 		});
+		
+		// tlDescription.from(descriptionSplit.words, {
+		// 	duration: 1,
+		// 	autoAlpha: 0,
+		// 	stagger: 0.125,
+		// 	ease: 'power4.out',
+		// 	onComplete: () => {
+		// 		tlDescription.revert();
+		// 		tlCTA.play();
+		// 	},
+		// 	onReverseComplete: () => { tlDescription.pause(0); },
+		// });
 
 		tlCTA.from(cta, {y:30, autoAlpha: 0, ease: 'circ.out',
 			onReverseComplete: () => { tlCTA.pause(0); },})
@@ -88,7 +106,7 @@
 
 		<div class="pt-8 px-4 md:px-0 mb-4 text-center text-black">
 			{#if isFilled.richText(slice.primary.title)}
-				<div id="headline" class="h1 text-5xl xl:text-6xl text-balance pb-2"><PrismicRichText field={slice.primary.title} /></div>
+				<div id="headline" class="h1 text-5xl xl:text-6xl text-balance pb-2 prose-em:font-display-it"><PrismicRichText field={slice.primary.title} /></div>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
 				<div id="subtitle" class="h4 my-4">{slice.primary.subtitle}</div>
