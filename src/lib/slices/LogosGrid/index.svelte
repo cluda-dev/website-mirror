@@ -152,7 +152,7 @@
 {/if}
 
 <style>
-	.logo-xl-wrapper {
+	/* .logo-xl-wrapper {
         --clr-primary: var(--body-background-color);
         --clr-secondary: rgba(237, 233, 228, 0.25);
 		--clr-tertiary: #ede9e4;
@@ -167,7 +167,7 @@
 
         background-color: var(--clr-secondary);
         background: var(--cl-gradient);
-    }
+    } */
 	@keyframes fadeIn {
 		0% {
 			opacity: 0;

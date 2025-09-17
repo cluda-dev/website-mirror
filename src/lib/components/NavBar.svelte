@@ -50,13 +50,13 @@
 </script>
 
 <header>
-    <div class={`w-full fixed top-0 left-0 z-50 transition-all duration-500 ease-in-out ${showNav ? 'bg-transparent -translate-y-60' : 'bg-surface-900/20 backdrop-blur-sm'}`}>
+    <div class={`w-full fixed top-0 left-0 z-50 transition-all duration-500 ease-in-out ${showNav ? 'bg-transparent -translate-y-60' : 'bg-white backdrop-blur-sm'}`}>
         <nav class="w-full max-w-screen-xl min-h-20 mx-auto md:flex md:justify-between md:items-center md:px-6">
             <!-- NavBar content -->
              <div class="flex items-center justify-between">
                 <a href="/" aria-label="Home">
                     <div class="items-center ml-0 mt-1 xl:m-0 px-2 py-4 md:p-0">
-                        <LogoFull color={'fill-surface-50 hover:fill-primary-600 transition-colors duration-200'} size={'w-28'} />
+                        <LogoFull color={'fill-primary-500 hover:fill-primary-600 transition-colors duration-200'} size={'w-28'} />
                     </div>
                 </a>
                 <div class="flex items-center justify-between pe-4">
@@ -73,7 +73,7 @@
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke-width="1.5"
-                            stroke="currentColor"
+                            stroke="gray"
                             class="w-6 h-6"
                             >
                             <path
@@ -88,14 +88,16 @@
             </div>
 
                 <div
-                class={`uppercase text-center md:text-left flex-col space-y-1 md:flex md:space-y-0 md:flex-row md:items-center md:space-x-6 lg:space-x-10 md:mt-0 bg-surface-700/50 dark:bg-secondary-600 md:bg-transparent md:dark:bg-transparent py-1 ${showMenu ? 'flex' : 'hidden'}`}
+                class={`text-center md:text-left flex-col space-y-1 md:flex md:space-y-0 md:flex-row md:items-center md:space-x-6 lg:space-x-10 md:mt-0 py-1 bg-white/50 ${showMenu ? 'flex' : 'hidden'}`}
                 >
 
                     {#each navigation.data.nav_item as item, index }
-                        <PrismicLink class="font-medium text-surface-50 dark:text-surface-100 hover:text-white md:hover:text-primary-500 py-4 px-2 transition-all duration-250 ease-in-out hover:bg-primary-500 dark:hover:bg-surface-800 md:hover:bg-transparent md:dark:hover:bg-transparent" field={item.link} aria-label={item.link} onclick={showMenu? toggleNavbar : undefined}>{item.label}</PrismicLink>
+                        <PrismicLink class="font-medium text-primary-500 dark:text-surface-100 hover:text-primary-300 md:hover:text-primary-500 py-4 px-2 transition-all duration-250 ease-in-out" field={item.link} aria-label={item.link} onclick={showMenu? toggleNavbar : undefined}>{item.label}</PrismicLink>
                     {/each}
 
-                    <NavCta data={navigation.data.cta} />
+                    <span class="mb-2 md:mb-0">
+                        <NavCta data={navigation.data.cta} />
+                    </span>
                     
                 </div>
 

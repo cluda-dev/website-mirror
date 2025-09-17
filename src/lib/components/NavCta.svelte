@@ -4,6 +4,6 @@
   let {data} = $props();
   
 </script>
-<button class="m-4 md:m-0 text-center font-medium text-surface-100 border-1 rounded-lg uppercase hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-200">
-    <PrismicLink field={data} class="flex justify-center py-2 px-4" />
+<button class="inline-flex px-6 py-1 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-50 hover:text-white text-md rounded-full mx-auto">
+    <PrismicLink field={data} class="flex justify-center" />
 </button>

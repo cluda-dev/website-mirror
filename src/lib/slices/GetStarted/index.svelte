@@ -100,7 +100,7 @@
 
 		<div class="pt-8 px-4 md:px-0 mb-4 text-center text-black">
 			{#if isFilled.richText(slice.primary.title)}
-				<div id="headline" class="h1 text-5xl xl:text-6xl text-balance pb-2 prose-em:font-display-it"><PrismicRichText field={slice.primary.title} /></div>
+				<div id="headline" class="h1 text-5xl xl:text-6xl text-balance pb-2 prose-em:font-display-it in-prose-em:font-display-it in-prose-strong:font-medium prose-strong:font-medium prose-p:font-display"><PrismicRichText field={slice.primary.title} /></div>
 			{/if}
 			{#if isFilled.keyText(slice.primary.subtitle)}
 				<div id="subtitle" class="h4 my-4">{slice.primary.subtitle}</div>

@@ -23,12 +23,12 @@
 {/snippet}
 
 {#snippet btn()}
-	<button class="flex btn-sm mt-6 py-2 md:px-4 font-medium text-surface-100 border-1 rounded-lg hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-200">
-		See Feature
+	<div class="btn btn-sm mt-6 py-2 md:px-4 font-medium text-surface-100 border-1 rounded-full hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-200">
+		Get Started
 		<div class="icon ml-4 self-center">
 			<ArrowRight size={18} />
 		</div>
-	</button>
+	</div>
 {/snippet}
 
 {#if slice.variation === 'gridLeft'}
@@ -41,7 +41,12 @@
 						<!-- Text -->
 						{@render textContent()}
 						<!-- Button -->
-						{@render btn()}
+						<a href="/get-started" target="_self">
+							<!-- {@render btn()} -->
+							 <div class="inline-flex px-8 py-1 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-500 text-md rounded-full mx-auto">
+								Get Started
+							 </div>
+						</a>
 					</div>
 				</div>
 				{#if isFilled.image(slice.primary.featured_image)}
@@ -69,7 +74,12 @@
 						{@render textContent()}
 						<div class="md:place-self-end">
 							<!-- Button -->
-							{@render btn()}
+							<a href="/get-started" target="_self">
+								<!-- {@render btn()} -->
+								<div class="inline-flex px-8 py-1 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-500 text-md rounded-full mx-auto">
+									Get Started
+								</div>
+							</a>
 						</div>
 					</div>
 				</div>
