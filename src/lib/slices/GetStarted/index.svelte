@@ -74,7 +74,8 @@
 		// 	onReverseComplete: () => { tlDescription.pause(0); },
 		// });
 
-		tlCTA.from(cta, {y:30, autoAlpha: 0, ease: 'circ.out',
+		tlCTA.fromTo(cta, {y:30, opacity:0}, {y:0, opacity: 1, ease: 'circ.out', onComplete: () => {
+				tlCTA.revert();},
 			onReverseComplete: () => { tlCTA.pause(0); },})
 
 		tlHeadline.play();
