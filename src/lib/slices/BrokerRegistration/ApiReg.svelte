@@ -160,6 +160,8 @@
     </form>
     {/if}
 
+    <p class="font-display tracking-wide text-sm text-center text-black mt-2">Already have an account? <a href="https://app.aluda.ai/login" class="ml-1 text-primary-500 hover:text-primary-600 hover:underline">Sign In</a></p>
+
 </div>
 
     
