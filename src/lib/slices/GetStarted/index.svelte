@@ -30,51 +30,24 @@
 		const tlCTA = gsap.timeline({ paused: true });
 
 		tlHeadline.fromTo(headlineSplit.words, 
-		{opacity: 0, y: gsap.utils.random(-100, 100)}, 
-		{opacity: 1, y: 0, duration: 1, stagger: 0.05, ease: 'power4.out', onComplete: () => {
+		{autoAlpha: 0, y: gsap.utils.random(-100, 100)}, 
+		{autoAlpha: 1, y: 0, duration: 1, stagger: 0.05, ease: 'power4.out', onComplete: () => {
 				tlHeadline.revert();
 				tlDescription.play();
 			},
 			onReverseComplete: () => { tlHeadline.pause(0); },
 		});
-	
-
-		// tlHeadline.from(headlineSplit.words, {
-		// 	duration: 1,
-		// 	y: gsap.utils.random(-100, 100),
-		// 	delay: 1,
-		// 	autoAlpha: 0,
-		// 	stagger: 0.05,
-		// 	ease: 'power4.out',
-		// 	onComplete: () => {
-		// 		tlHeadline.revert();
-		// 		tlDescription.play();
-		// 	},
-		// 	onReverseComplete: () => { tlHeadline.pause(0); },
-		// });
 
 		tlDescription.fromTo(descriptionSplit.words, 
-		{opacity: 0, y: gsap.utils.random(-100, 100)}, 
-		{opacity: 1, y: 0, duration: 1, stagger: 0.05, ease: 'power4.out', onComplete: () => {
+		{autoAlpha: 0, y: gsap.utils.random(-100, 100)}, 
+		{autoAlpha: 1, y: 0, duration: 1, stagger: 0.05, ease: 'power4.out', onComplete: () => {
 				tlDescription.revert();
 				tlCTA.play();
 			},
 			onReverseComplete: () => { tlDescription.pause(0); },
 		});
-		
-		// tlDescription.from(descriptionSplit.words, {
-		// 	duration: 1,
-		// 	autoAlpha: 0,
-		// 	stagger: 0.125,
-		// 	ease: 'power4.out',
-		// 	onComplete: () => {
-		// 		tlDescription.revert();
-		// 		tlCTA.play();
-		// 	},
-		// 	onReverseComplete: () => { tlDescription.pause(0); },
-		// });
 
-		tlCTA.fromTo(cta, {y:30, opacity:0}, {y:0, opacity: 1, ease: 'circ.out', onComplete: () => {
+		tlCTA.fromTo(cta, {y:30, autoAlpha:0}, {y:0, autoAlpha: 1, duration:1, ease: 'circ.out', onComplete: () => {
 				tlCTA.revert();},
 			onReverseComplete: () => { tlCTA.pause(0); },})
 
@@ -143,4 +116,6 @@
         background-color: var(--clr-secondary);
         background: var(--cl-gradient);
     }
+
+
 </style>
