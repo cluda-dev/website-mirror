@@ -8,7 +8,6 @@
     const { footer } = $props<{ navigation: Content.FooterDocument }>();
 </script>
 
-
 <div class="w-full grid grid-cols-1 bg-black/85 py-6">
     <div class="get-started py-8 px-4 md:px-0 text-balance">
         <div class="text-center font-display text-xs text-surface-100 dark:text-surface-400">

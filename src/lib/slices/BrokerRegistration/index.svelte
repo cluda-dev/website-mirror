@@ -10,12 +10,12 @@
 </script>
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full min-h-[100dvh] h-full flex grow">
-		<div class="w-full h-fit mx-auto overflow-clip bg-surface-100 dark:bg-black">
-			<div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-2 items-center">
+	<div class="w-full max-w-7xl h-[100dvh] grid mx-auto">
+		<div class="w-full mx-auto overflow-clip bg-surface-100 dark:bg-black place-self-center lg:rounded-xl">
+			<div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-2 items-center content-center justify-center">
 				{#if isFilled.image(slice.primary.featured_image)}
 					<div class="preview content-center justify-center">
-						<PrismicImage field={slice.primary.featured_image} class="w-full h-full xl:h-[100dvh] object-cover object-left-top bg-black" />
+						<PrismicImage field={slice.primary.featured_image} class="w-full h-full object-cover bg-black" />
 					</div>
 
 					<!-- Temp TEASER PREVIEW -->

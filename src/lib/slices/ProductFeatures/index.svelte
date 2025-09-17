@@ -41,7 +41,7 @@
 						<!-- Text -->
 						{@render textContent()}
 						<!-- Button -->
-						<a href="/get-started" target="_self">
+						<a href="https://app.cluda.ai/signup" target="_self">
 							<!-- {@render btn()} -->
 							 <div class="inline-flex px-8 py-1 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-500 text-md rounded-full mx-auto">
 								Get Started
@@ -74,7 +74,7 @@
 						{@render textContent()}
 						<div class="md:place-self-end">
 							<!-- Button -->
-							<a href="/get-started" target="_self">
+							<a href="https://app.cluda.ai/signup" target="_self">
 								<!-- {@render btn()} -->
 								<div class="inline-flex px-8 py-1 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-500 text-md rounded-full mx-auto">
 									Get Started
