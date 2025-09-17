@@ -18,9 +18,13 @@
 			document.fonts.ready.then(() => {
 			// === GSAP PLUGINS ===
 			gsap.registerPlugin(SplitText);
+
+			// ELEMENTS
 			const headline = document.querySelector('#headline') as HTMLElement | null;
 			const description = document.querySelector('#description') as HTMLElement | null;
 			const cta = document.querySelector('#cta') as HTMLElement | null;
+
+			gsap.set([headline, description], { opacity: 0 });
 	
 			// === TEXT ANIMATIONS ===
 			const tlHeadline = gsap.timeline({ paused: true });
@@ -31,7 +35,7 @@
 	
 			const tlCTA = gsap.timeline({ paused: true });
 	
-			gsap.set([headline, description], { opacity: 0 });
+			
 			gsap.to(headline, {opacity:1, duration: 0.2});
 
 			tlHeadline.fromTo(

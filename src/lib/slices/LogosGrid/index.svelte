@@ -180,7 +180,7 @@
 		opacity: 0; 
 		animation-name: fadeIn; 
 		animation-duration: 1s; 
-		animation-delay: 5.5s; 
+		animation-delay: 4.5s; 
 		animation-fill-mode: forwards;
 		transition-timing-function: ease-out;
 	}
