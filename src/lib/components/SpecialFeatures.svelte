@@ -36,8 +36,8 @@
         const masterTimeline = gsap.timeline({
             scrollTrigger: {
                 trigger: '.scroll-container',
-                pin: true, // Fixa o container na tela
-                scrub: 1, // Suaviza a animação
+                pin: true, 
+                scrub: 1, 
                 start: 'top top',
                 end: `+=${items.length * window.innerHeight}`,
                 onUpdate: self => {
@@ -76,20 +76,20 @@
     });
 </script>
 
-<div class="overflow-hidden relative w-full py-12">
-    <div class="scroll-container w-full h-fit max-h-screen my-4">
-        <div class="max-w-7xl mx-auto text-center md:-mb-24">
-            <div class="h1 text-5xl text-black sticky mt-40 md:mt-32 -mb-32 md:-mb-40">{currentItem.title}</div>
-        </div>
+<div class="w-full py-12">
+    <div class="max-w-7xl mx-auto text-center md:-mb-24">
+        <div class="h1 text-4xl text-black sticky mt-12 -mb-6">Special Features</div>
+    </div>
+    <div class="scroll-container w-full h-fit max-h-screen py-4 my-4 lg:py-0">
         <article class="w-full min-h-screen flex items-center justify-center">
             <div class="mx-4 lg:mx-8 w-full max-w-7xl">
                 <div class="w-full mx-auto min-h-fit overflow-clip bg-black rounded-xl">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 min-h-[25em] ">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 min-h-[35em] ">
                         <div bind:this={contentElement} class="text-left text-balance content-center justify-center p-10">
                             <div class="text-surface-500">
-                                <div class="h1 lg:h2">{currentItem.title}</div>
+                                <div class="h2">{currentItem.title}</div>
                                 <!-- <div class="h4 my-4">{currentItem.subtitle}</div> -->
-                                <div class="my-4 lg:mb-8 max-w-[80ch] text-balance mx-auto">{currentItem.description}</div>
+                                <div class="my-4 lg:mb-8 lg:max-w-[80ch] text-sm lg:text-base text-balance mx-auto">{currentItem.description}</div>
                                 <a href="https://app.cluda.ai/signup" target="_self">
                                     <div class="inline-flex px-8 py-1 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-500 text-md rounded-full mx-auto">
                                         {currentItem.buttonText}
@@ -109,9 +109,5 @@
                 </div>
             </div>
         </article>
-
-        <div class="max-w-7xl mx-auto text-center md:-mt-60">
-            <div class="h1 text-5xl text-black mt-20">{currentItem.title}</div>
-        </div>
     </div>
 </div>

@@ -49,7 +49,16 @@
 
 			{#if isFilled.linkToMedia(slice.primary.video)}
 				<div class="preview mt-8 md:px-8 lg:px-0">
-					<video id="meetCluda" playsInline muted loop poster={(slice.primary.video_poster.url)} class="rounded-xl">
+					<video
+						id="meetCluda"
+						oncontextmenu={(e) => e.preventDefault()}
+						playsInline
+						muted
+						loop
+						controlslist="nofullscreen nodownload noremoteplayback noplaybackrate"
+						poster={(slice.primary.video_poster.url)}
+						class="rounded-xl"
+					>
 						<source src={slice.primary.video.url} type="video/mp4" />
 					</video>
 				</div>
