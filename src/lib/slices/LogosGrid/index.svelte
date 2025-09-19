@@ -86,7 +86,7 @@
 				{#if isFilled.image(item.logo)}
 					<div class="flex justify-center items-center grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-300">
 						{#if isFilled.link(item.logo_link)}
-						<PrismicLink field={item.logo_link} class="w-full h-full">
+						<PrismicLink field={item.logo_link}>
 							<span class="sr-only">{item.logo.alt ?? `Logo ${i + 1}`}</span>
 							<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="h-full max-h-60 object-cover cursor-pointer" />
 						</PrismicLink>

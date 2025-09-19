@@ -2,6 +2,7 @@
 	import { CirclePlay } from '@lucide/svelte';
     import { isFilled, type Content } from '@prismicio/client';
     import { PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
+    import gsap from 'gsap';
 
     type Props = SliceComponentProps<Content.FeaturedVideoSlice>;
 
@@ -27,6 +28,15 @@
         }, { threshold: 0.75 }); // Adjust threshold as needed (0.5 means 50% of video visible)
 
         observer.observe(video);
+
+            gsap.to('.video-toggle', {
+                y: -10,
+                repeat: -1,
+                yoyo: true,
+                ease: 'power1.inOut',
+                duration: 1.5,
+                delay: 2,
+            });
 
         return () => {
             observer.disconnect();
@@ -73,7 +83,7 @@
                         <source src={slice.primary.video.url} type="video/mp4" />
                     </video>
 					{#if isButtonVisible}
-					<div class="absolute bottom-0 w-full grid items-center place-content-center">
+					<div class="video-toggle absolute bottom-0 w-full grid items-center place-content-center">
 						<button
 							class="scale-75 md:scale-100 flex mb-6 px-7 py-2 bg-primary-500 text-white rounded-full hover:bg-primary-600 transition-colors duration-300"
 							onclick={toggleControlsAndUnmute}
