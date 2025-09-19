@@ -85,7 +85,7 @@
 					{#if isButtonVisible}
 					<div class="video-toggle absolute bottom-0 w-full grid items-center place-content-center">
 						<button
-							class="scale-75 md:scale-100 flex mb-6 px-7 py-2 bg-primary-500 text-white rounded-full hover:bg-primary-600 transition-colors duration-300"
+							class="scale-75 md:scale-100 flex -mb-4 lg:mb-6 px-7 py-2 bg-primary-500 text-white rounded-full hover:bg-primary-600 transition-colors duration-300"
 							onclick={toggleControlsAndUnmute}
 						>
 							<CirclePlay size="24" class="-ml-2 mr-4" />
