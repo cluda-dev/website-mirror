@@ -4,10 +4,25 @@
 	import { PrismicLink, PrismicRichText } from '@prismicio/svelte';
 	import { BotMessageSquare, Linkedin, Youtube } from '@lucide/svelte';
 	import LogoFull from './LogoFull.svelte';
+	import { A, Button, Checkbox, Input, Label } from 'flowbite-svelte';
+	import Newsletter from './Newsletter.svelte';
 
     const { footer } = $props<{ navigation: Content.FooterDocument }>();
 </script>
 
+<!-- Sign Up -->
+<!-- <div class="w-full grid grid-cols-1 bg-black/90 py-6">
+    <div class="newsletter py-8 px-4 md:px-0 text-balance">
+        <div class="text-center font-display text-surface-100 dark:text-surface-400">
+            <div class="h2 mb-4">
+               <strong>Sign Up</strong> for Cluda news
+            </div>
+            <Newsletter />
+        </div>
+    </div>
+</div> -->
+
+<!-- Get Started -->
 <div class="w-full grid grid-cols-1 bg-black/85 py-6">
     <div class="get-started py-8 px-4 md:px-0 text-balance">
         <div class="text-center font-display text-xs text-surface-100 dark:text-surface-400">
@@ -30,8 +45,18 @@
                 <ApiInput />
 			{/if}
         </div>
-        <hr class="max-w-7xl text-black/30 mx-auto mt-12" />
     </div>
+</div>
+
+<!-- HR -->
+<div class="w-full grid grid-cols-1 bg-black/85 pb-8">
+    <div class="pt-8 px-4 md:px-0 text-balance">
+        <hr class="max-w-7xl text-black/30 mx-auto" />
+    </div>
+</div>
+
+<!-- Copyright -->
+<div class="w-full grid grid-cols-1 bg-black/85 pb-6">
     <div class="w-full max-w-7xl flex gap-2 justify-between px-8 pb-3 mx-auto text-xs text-surface-500">
         <div class="copyright content-center">
             &copy; {new Date().getFullYear()} {footer.data.copyright}

@@ -10,7 +10,7 @@
 </script>
 {#if slice.variation === 'withAccordion'}
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full md:h-full pt-12 pb-20 mt-20 bg-black/75">
+	<div class="w-full md:h-full pt-12 pb-20 bg-black/85">
 		<div class="py-8 px-4 text-balance text-black">
 			<ImageAccordeon data={slice} />
 		</div>

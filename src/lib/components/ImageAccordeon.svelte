@@ -52,7 +52,7 @@
 			{/each}
 		</div>
 
-		<div class="col-span-2 md:col-span-1 min-h-fit">
+		<div class="col-span-2 md:col-span-1">
 			<Accordion flush>
 				{#each accordionData as item, index}
 					{#if index === 0}
