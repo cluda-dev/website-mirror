@@ -161,6 +161,27 @@
 						]
 					}
 				]
+			},
+			"title": {
+				"__TYPE__": "FieldContent",
+				"value": "stand",
+				"type": "Text"
+			},
+			"subtitle": {
+				"__TYPE__": "FieldContent",
+				"value": "remove",
+				"type": "Text"
+			},
+			"description": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Labore eu ad quis nisi incididunt eu commodo Lorem. Labore elit culpa cillum in excepteur aliquip."
+						}
+					}
+				]
 			}
 		},
 		"items": [

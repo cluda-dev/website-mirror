@@ -1927,6 +1927,36 @@ export type SpecialFeaturesSliceDefault = prismic.SharedSliceVariation<
  */
 export interface SpecialFeaturesSliceWithAccordionPrimary {
 	/**
+	 * Title field in *SpecialFeatures → WithAccordion → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.withAccordion.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *SpecialFeatures → WithAccordion → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.withAccordion.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+
+	/**
+	 * Description field in *SpecialFeatures → WithAccordion → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.withAccordion.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
 	 * Feature field in *SpecialFeatures → WithAccordion → Primary*
 	 *
 	 * - **Field Type**: Group
