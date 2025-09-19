@@ -6,11 +6,13 @@
 	import LogoFull from './LogoFull.svelte';
 	import { A, Button, Checkbox, Input, Label } from 'flowbite-svelte';
 	import Newsletter from './Newsletter.svelte';
+	import SignUp from './SignUp.svelte';
 
     const { footer } = $props<{ navigation: Content.FooterDocument }>();
 </script>
 
 <!-- Sign Up -->
+<!-- FORM 1 - ON SCREEN -->
 <!-- <div class="w-full grid grid-cols-1 bg-black/90 py-6">
     <div class="newsletter py-8 px-4 md:px-0 text-balance">
         <div class="text-center font-display text-surface-100 dark:text-surface-400">
@@ -18,6 +20,18 @@
                <strong>Sign Up</strong> for Cluda news
             </div>
             <Newsletter />
+        </div>
+    </div>
+</div> -->
+
+<!-- FORM 2 - DRAWER -->
+<!-- <div class="w-full grid grid-cols-1 bg-black/90 py-6">
+    <div class="newsletter py-8 px-4 md:px-0 text-balance">
+        <div class="grid content-center items-center justify-center text-center font-display text-surface-100 dark:text-surface-400">
+            <div class="h2 mb-4">
+               <strong>Sign Up</strong> for Cluda news
+            </div>
+            <SignUp />
         </div>
     </div>
 </div> -->

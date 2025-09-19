@@ -19,7 +19,7 @@
 				<div class="h4 my-4 text-surface-300">{slice.primary.subtitle}</div>
 			{/if}
 			{#if isFilled.richText(slice.primary.description)}
-			<div class="my-4 max-w-[80ch] text-surface-500 text-balance mx-auto">
+			<div class="my-6 max-w-[75ch] h5 text-surface-500 text-balance mx-auto font-display tracking-wide prose-strong:font-medium">
 				<PrismicRichText field={slice.primary.description} />
 			</div>
 			{/if}

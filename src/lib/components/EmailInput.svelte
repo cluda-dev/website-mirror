@@ -97,13 +97,13 @@
     {/each}
 {/snippet}
 
-<div class="px-6 md:px-0 place-self-end">
+<div class="px-6 md:px-0 place-self-center">
     <form class="space-y-6 text-gray-500">
 
         <div class="mt-4 input-group grid-cols-[auto_1fr_auto] rounded-full">
-            <input class="ig-input bg-white text-sm text-gray-600 placeholder:text-gray-400 focus:rounded-l-full" type="text" placeholder="Your email..." bind:value={emailIn} />
+            <input class="ig-input px-4 bg-white text-sm text-gray-600 placeholder:text-gray-400 focus:rounded-l-full" type="text" placeholder="Your work email..." bind:value={emailIn} />
             
-            <button onclick={() => (open = true)} class="ig-btn text-sm font-medium btn-md bg-black text-surface-100 dark:bg-secondary-700 hover:bg-primary-600 hover:text-surface-300 dark:hover:text-secondary-100 dark:text-surface-100 dark:hover:bg-secondary-400">Get Started</button>
+            <button onclick={() => (open = true)} class="ig-btn px-7 text-md font-medium btn-md bg-primary-500 text-surface-100 dark:bg-secondary-700 hover:bg-primary-600 hover:text-surface-300 transition-colors duration-300">Get Started</button>
         </div>
     </form>
 </div>
