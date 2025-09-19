@@ -40,11 +40,11 @@
 	}
 </script>
 
-<div class="wrapper w-full max-w-7xl mx-auto">
-    <div class="grid grid-cols-2 gap-6 justify-center items-center content-center px-8 py-6 mb-16">
+<div class="wrapper w-full max-w-7xl md:min-h-fit mx-auto">
+    <div class="min-h-[50dvh] grid grid-cols-2 gap-6 justify-center items-center content-center px-8 py-6 mb-16">
 		<div class="w-full h-fit relative accordion">
 			{#each accordionData as item, index}
-				<div class="accordion_images opacity-0 absolute top-0 left-0 w-full h-full p-6 flex justify-center items-center transition duration-300" class:opacity-100={activeAccordion === index}>
+				<div class="accordion_images opacity-0 absolute top-0 left-0 w-full max-w-lg h-full px-6 py-8 flex justify-center items-center transition duration-300" class:opacity-100={activeAccordion === index}>
 
 					<PrismicImage field={item.featured_image} class={`aspect-square object-cover rounded-2xl ${activeAccordion === index ? ' active' : ''}`} />
 
@@ -52,7 +52,7 @@
 			{/each}
 		</div>
 
-		<div class="col-span-2 md:col-span-1">
+		<div class="col-span-2 md:col-span-1 min-h-fit">
 			<Accordion flush>
 				{#each accordionData as item, index}
 					{#if index === 0}
@@ -74,7 +74,7 @@
 							{/snippet}
 							{#if isFilled.richText(item.description)}
 								<div
-									class="my-4 lg:mb-8 pb-6 px-4 max-w-[80ch] text-sm text-surface-100/85 text-balance mx-auto group:border-b-0"
+									class="my-4 lg:mb-8 pb-6 px-4 max-w-[65ch] text-sm text-surface-100/85 text-balance mx-auto group:border-b-0"
 								>
 									<PrismicRichText field={item.description} />
 								</div>
@@ -102,7 +102,7 @@
 							{/snippet}
 							{#if isFilled.richText(item.description)}
 								<div
-									class="my-4 lg:mb-8 pb-6 px-4 max-w-[80ch] text-sm text-surface-100/85 text-balance mx-auto group:border-b-0"
+									class="my-4 lg:mb-8 pb-6 px-4 max-w-[65ch] text-sm text-surface-100/85 text-balance mx-auto group:border-b-0"
 								>
 									<PrismicRichText field={item.description} />
 								</div>
@@ -142,91 +142,5 @@
 			display: none;
 		}
 	}
-	/* .accordion_images img {
-		opacity: 0;
-		transition: 0.3s;
-	}
-	.accordion_images img:not(:first-child) {
-		position: absolute;
-		top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-	}
-	.accordion_images img.active {
-		opacity: 1;
-	}
 
-	.accordion_content {
-		padding: 0 20px;
-		max-height: 0;
-		overflow: hidden;
-		will-change: max-height;
-		transition: all 0.25s ease-out;
-		opacity: 0;
-	}
-
-	.accordion_active .accordion_content {
-        min-height: fit-content;
-		opacity: 1;
-	}
-    @media (max-width: 767px) {
-		.accordion_active .accordion_content {
-            min-height: fit-content;
-            height: 100%;
-			padding-bottom: 320px;
-		    opacity: 1;
-		}
-    } */
 </style>
-
-
-<!-- <div class="flex flex-col md:flex-row md:gap-4">
-	<div class="md:w-1/2">
-		{#each items as item, index}
-			{@const isActive = activeIndex === index}
-			<div
-				class={clsx('accordion bg-black mt-5 overflow-hidden', isActive && 'active')}
-			>
-				<button
-					type="button"
-					class="accordion-intro p-5 cursor-pointer w-full text-left focus:outline-none"
-					aria-expanded={isActive}
-					aria-controls={`accordion-content-${index}`}
-					id={`accordion-header-${index}`}
-					onclick={() => handleClick(index)}
-				>
-					<h4 class="text-white text-2xl font-medium leading-none m-0">
-						{item.data.title[0].text}
-					</h4>
-				</button>
-				<div
-					id={`accordion-content-${index}`}
-					role="region"
-					aria-labelledby={`accordion-header-${index}`}
-					class={clsx(
-						'accordion-content text-white p-5 overflow-hidden will-change-[max-height] transition-[max-height,opacity] duration-250 ease-out opacity-0',
-						isActive && 'pb-5 opacity-100'
-					)}
-					style="max-height: 0;"
-				>
-					<img
-						src={item.data.image_mobile.url}
-						alt={item.data.image_mobile.alt}
-						class="accordion-image md:hidden w-full mb-5"
-					/>
-					<p class="text-gray-200 text-sm leading-none m-0">{item.data.content[0].text}</p>
-				</div>
-			</div>
-		{/each}
-	</div>
-
-	<div class="hidden md:block md:w-1/2 relative">
-		{#each items as item, index}
-			<img
-				src={item.data.image_desktop.url}
-				alt={item.data.image_desktop.alt}
-				class={clsx('absolute top-0 left-0 w-full h-full object-cover transition duration-300', activeIndex === index ? 'opacity-100' : 'opacity-0')}
-			/>
-		{/each}
-	</div>
-</div> -->
