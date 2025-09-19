@@ -116,22 +116,6 @@
 		
 			</Accordion>
 		</div>
-		<!-- <div class="w-full">
-			{#each accordionData as item, index}
-				<div class="accordion w-full my-4 overflow-hidden md:overflow-auto bg-black/85 rounded-xl transition-all duration-200" class:accordion_active={activeAccordion === index}>
-					<button
-					onclick={() => (activeAccordion = activeAccordion === index ? -1 : index)}>
-					<div class="accordion_intro relative p-2 cursor-pointer">
-						<h4 class="h3 text-2xl">{item.title}</h4>
-					</div>
-					<div class="accordion_content">
-						<img src={item.image} class="aspect-square object-cover md:hidden" alt="Accordion" />
-						<p class="font-display p-6">{item.content}</p>
-					</div>
-					</button>
-				</div>
-			{/each}
-		</div>	 -->
 	</div>
 </div>
 

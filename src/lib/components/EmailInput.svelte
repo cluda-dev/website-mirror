@@ -110,7 +110,7 @@
 
 <Drawer bind:open aria-labelledby="drawer-label" placement='right' class="bg-black border-0">
     <h5 id="drawer-label" class="mb-2 inline-flex items-center text-base font-display text-surface-500 dark:text-surface-400 -my-6">
-        <span class="scale-50 -mx-8"> <Logo /></span>Get Started with Cluda
+        <span class="scale-50 -mx-8"> <Logo color={'fill-primary-500 hover:fill-primary-600 transition-colors duration-200'} /></span>Get Started with Cluda
     </h5>
 
     <p class="mb-2 text-left text-md text-surface-500 dark:text-surface-400 font-medium">
