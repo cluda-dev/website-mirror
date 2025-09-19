@@ -50,7 +50,7 @@
 </script>
 
 <header>
-    <div class={`w-full fixed top-0 left-0 z-50 transition-all duration-500 ease-in-out ${showNav ? 'bg-transparent -translate-y-60' : 'bg-white backdrop-blur-sm'}`}>
+    <div class={`w-full fixed top-0 left-0 z-50 transition-all duration-500 ease-in-out shadow-md ${showNav ? 'bg-transparent -translate-y-60' : 'bg-white backdrop-blur-sm'}`}>
         <nav class="w-full max-w-screen-xl min-h-20 mx-auto md:flex md:justify-between md:items-center md:px-6">
             <!-- NavBar content -->
              <div class="flex items-center justify-between">
