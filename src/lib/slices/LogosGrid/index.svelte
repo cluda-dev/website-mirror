@@ -88,10 +88,10 @@
 						{#if isFilled.link(item.logo_link)}
 						<PrismicLink field={item.logo_link}>
 							<span class="sr-only">{item.logo.alt ?? `Logo ${i + 1}`}</span>
-							<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="h-full max-h-60 object-cover cursor-pointer" />
+							<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="h-full max-h-40 lg:max-h-48 object-cover cursor-pointer" />
 						</PrismicLink>
 						{:else}
-							<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="h-full max-h-60 object-cover cursor-pointer" />
+							<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="h-full max-h-40 lg:max-h-48 object-cover cursor-pointer" />
 						{/if}
 					</div>
 				{/if}
