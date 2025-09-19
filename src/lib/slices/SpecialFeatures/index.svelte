@@ -25,7 +25,7 @@
 			{/if}
 		</div>
 
-		<div class="pb-8 px-4 text-balance text-black">
+		<div class="pb-8 px-0 md:px-4 text-balance text-black">
 			<ImageAccordeon data={slice} />
 		</div>
 	</div>
