@@ -27,6 +27,9 @@
 				"fieldset": "Slice Zone",
 				"config": {
 					"choices": {
+						"special_features": {
+							"type": "SharedSlice"
+						},
 						"featured_video": {
 							"type": "SharedSlice"
 						},

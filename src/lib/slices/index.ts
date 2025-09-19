@@ -11,6 +11,7 @@ import LogosGrid from './LogosGrid/index.svelte';
 import PostContent from './PostContent/index.svelte';
 import ProductFeatures from './ProductFeatures/index.svelte';
 import RichText from './RichText/index.svelte';
+import SpecialFeatures from './SpecialFeatures/index.svelte';
 import Testimonials from './Testimonials/index.svelte';
 
 export const components = {
@@ -25,5 +26,6 @@ export const components = {
 	post_content: PostContent,
 	product_features: ProductFeatures,
 	rich_text: RichText,
+	special_features: SpecialFeatures,
 	testimonials: Testimonials
 };

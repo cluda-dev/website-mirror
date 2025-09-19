@@ -322,6 +322,7 @@ export type MainNavDocument<Lang extends string = string> = prismic.PrismicDocum
 >;
 
 type PageDocumentDataSlicesSlice =
+	| SpecialFeaturesSlice
 	| FeaturedVideoSlice
 	| ImageBlockSlice
 	| BrokerRegistrationSlice
@@ -1804,6 +1805,171 @@ type RichTextSliceVariation = RichTextSliceDefault;
 export type RichTextSlice = prismic.SharedSlice<'rich_text', RichTextSliceVariation>;
 
 /**
+ * Item in *SpecialFeatures → Default → Primary → Feature*
+ */
+export interface SpecialFeaturesSliceDefaultPrimaryFeatureItem {
+	/**
+	 * Title field in *SpecialFeatures → Default → Primary → Feature*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.default.primary.feature[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+
+	/**
+	 * Description field in *SpecialFeatures → Default → Primary → Feature*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.default.primary.feature[].description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * Featured Image field in *SpecialFeatures → Default → Primary → Feature*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.default.primary.feature[].featured_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	featured_image: prismic.ImageField<never>;
+
+	/**
+	 * CTA field in *SpecialFeatures → Default → Primary → Feature*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.default.primary.feature[].cta
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	cta: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Item in *SpecialFeatures → WithAccordion → Primary → Feature*
+ */
+export interface SpecialFeaturesSliceWithAccordionPrimaryFeatureItem {
+	/**
+	 * Title field in *SpecialFeatures → WithAccordion → Primary → Feature*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.withAccordion.primary.feature[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+
+	/**
+	 * Description field in *SpecialFeatures → WithAccordion → Primary → Feature*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.withAccordion.primary.feature[].description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * Featured Image field in *SpecialFeatures → WithAccordion → Primary → Feature*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.withAccordion.primary.feature[].featured_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	featured_image: prismic.ImageField<never>;
+
+	/**
+	 * CTA field in *SpecialFeatures → WithAccordion → Primary → Feature*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.withAccordion.primary.feature[].cta
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	cta: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
+ * Primary content in *SpecialFeatures → Default → Primary*
+ */
+export interface SpecialFeaturesSliceDefaultPrimary {
+	/**
+	 * Feature field in *SpecialFeatures → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.default.primary.feature[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	feature: prismic.GroupField<Simplify<SpecialFeaturesSliceDefaultPrimaryFeatureItem>>;
+}
+
+/**
+ * Default variation for SpecialFeatures Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type SpecialFeaturesSliceDefault = prismic.SharedSliceVariation<
+	'default',
+	Simplify<SpecialFeaturesSliceDefaultPrimary>,
+	never
+>;
+
+/**
+ * Primary content in *SpecialFeatures → WithAccordion → Primary*
+ */
+export interface SpecialFeaturesSliceWithAccordionPrimary {
+	/**
+	 * Feature field in *SpecialFeatures → WithAccordion → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.withAccordion.primary.feature[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	feature: prismic.GroupField<Simplify<SpecialFeaturesSliceWithAccordionPrimaryFeatureItem>>;
+}
+
+/**
+ * WithAccordion variation for SpecialFeatures Slice
+ *
+ * - **API ID**: `withAccordion`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type SpecialFeaturesSliceWithAccordion = prismic.SharedSliceVariation<
+	'withAccordion',
+	Simplify<SpecialFeaturesSliceWithAccordionPrimary>,
+	never
+>;
+
+/**
+ * Slice variation for *SpecialFeatures*
+ */
+type SpecialFeaturesSliceVariation =
+	| SpecialFeaturesSliceDefault
+	| SpecialFeaturesSliceWithAccordion;
+
+/**
+ * SpecialFeatures Shared Slice
+ *
+ * - **API ID**: `special_features`
+ * - **Description**: SpecialFeatures
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type SpecialFeaturesSlice = prismic.SharedSlice<
+	'special_features',
+	SpecialFeaturesSliceVariation
+>;
+
+/**
  * Item in *Testimonials → Default → Primary → Quotes*
  */
 export interface TestimonialsSliceDefaultPrimaryQuotesItem {
@@ -1853,6 +2019,61 @@ export interface TestimonialsSliceDefaultPrimaryQuotesItem {
 	 * - **Field Type**: Text
 	 * - **Placeholder**: *None*
 	 * - **API ID Path**: testimonials.default.primary.quotes[].position
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	position: prismic.KeyTextField;
+}
+
+/**
+ * Item in *Testimonials → Single → Primary → Quotes*
+ */
+export interface TestimonialsSliceSinglePrimaryQuotesItem {
+	/**
+	 * Name field in *Testimonials → Single → Primary → Quotes*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: testimonials.single.primary.quotes[].name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+
+	/**
+	 * Quote field in *Testimonials → Single → Primary → Quotes*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: testimonials.single.primary.quotes[].quote
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	quote: prismic.RichTextField;
+
+	/**
+	 * Avatar field in *Testimonials → Single → Primary → Quotes*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: testimonials.single.primary.quotes[].avatar
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	avatar: prismic.ImageField<never>;
+
+	/**
+	 * Company field in *Testimonials → Single → Primary → Quotes*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: testimonials.single.primary.quotes[].company
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	company: prismic.KeyTextField;
+
+	/**
+	 * Position field in *Testimonials → Single → Primary → Quotes*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: testimonials.single.primary.quotes[].position
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	position: prismic.KeyTextField;
@@ -1917,9 +2138,67 @@ export type TestimonialsSliceDefault = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *Testimonials → Single → Primary*
+ */
+export interface TestimonialsSliceSinglePrimary {
+	/**
+	 * Title field in *Testimonials → Single → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: testimonials.single.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *Testimonials → Single → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: testimonials.single.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+
+	/**
+	 * Description field in *Testimonials → Single → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: testimonials.single.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * Quotes field in *Testimonials → Single → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: testimonials.single.primary.quotes[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	quotes: prismic.GroupField<Simplify<TestimonialsSliceSinglePrimaryQuotesItem>>;
+}
+
+/**
+ * Single variation for Testimonials Slice
+ *
+ * - **API ID**: `single`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TestimonialsSliceSingle = prismic.SharedSliceVariation<
+	'single',
+	Simplify<TestimonialsSliceSinglePrimary>,
+	never
+>;
+
+/**
  * Slice variation for *Testimonials*
  */
-type TestimonialsSliceVariation = TestimonialsSliceDefault;
+type TestimonialsSliceVariation = TestimonialsSliceDefault | TestimonialsSliceSingle;
 
 /**
  * Testimonials Shared Slice
@@ -2029,11 +2308,22 @@ declare module '@prismicio/client' {
 			RichTextSliceDefaultPrimary,
 			RichTextSliceVariation,
 			RichTextSliceDefault,
+			SpecialFeaturesSlice,
+			SpecialFeaturesSliceDefaultPrimaryFeatureItem,
+			SpecialFeaturesSliceDefaultPrimary,
+			SpecialFeaturesSliceWithAccordionPrimaryFeatureItem,
+			SpecialFeaturesSliceWithAccordionPrimary,
+			SpecialFeaturesSliceVariation,
+			SpecialFeaturesSliceDefault,
+			SpecialFeaturesSliceWithAccordion,
 			TestimonialsSlice,
 			TestimonialsSliceDefaultPrimaryQuotesItem,
 			TestimonialsSliceDefaultPrimary,
+			TestimonialsSliceSinglePrimaryQuotesItem,
+			TestimonialsSliceSinglePrimary,
 			TestimonialsSliceVariation,
-			TestimonialsSliceDefault
+			TestimonialsSliceDefault,
+			TestimonialsSliceSingle
 		};
 	}
 }
