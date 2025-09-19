@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { isFilled, type Content } from '@prismicio/client';
-	import { PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
+	import { PrismicLink, PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
 	import { Splide, SplideSlide, type Options } from '@splidejs/svelte-splide';
 	import '@splidejs/svelte-splide/css';
 
@@ -48,9 +48,19 @@
 		{#each slice.primary.logos as item, i}
 			{#if isFilled.image(item.logo)}
 				<SplideSlide>
-					<div class="flex justify-center items-center px-6 pb-4 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-300">
-						<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="max-h-48 object-contain cursor-pointer" />
-					</div>
+					{#if isFilled.link(item.logo_link)}
+					<PrismicLink field={item.logo_link} class="w-full h-full">
+						<span class="sr-only">{item.logo.alt ?? `Logo ${i + 1}`}</span>
+						<div class="flex justify-center items-center px-6 pb-4 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-300">
+							<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="max-h-48 object-contain cursor-pointer" />
+						</div>
+					</PrismicLink>
+					{:else}
+						<span class="sr-only">{item.logo.alt ?? `Logo ${i + 1}`}</span>
+						<div class="flex justify-center items-center px-6 pb-4 grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-300">
+							<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="max-h-48 object-contain cursor-pointer" />
+						</div>
+					{/if}
 				</SplideSlide>
 			{/if}
 		{/each}
@@ -75,7 +85,14 @@
 			{#each slice.primary.logos as item, i}
 				{#if isFilled.image(item.logo)}
 					<div class="flex justify-center items-center grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition duration-300">
-						<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="h-full max-h-60 object-cover cursor-pointer" />
+						{#if isFilled.link(item.logo_link)}
+						<PrismicLink field={item.logo_link} class="w-full h-full">
+							<span class="sr-only">{item.logo.alt ?? `Logo ${i + 1}`}</span>
+							<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="h-full max-h-60 object-cover cursor-pointer" />
+						</PrismicLink>
+						{:else}
+							<img src={item.logo.url} alt={item.logo.alt ?? `Logo ${i + 1}`} class="h-full max-h-60 object-cover cursor-pointer" />
+						{/if}
 					</div>
 				{/if}
 			{/each}
