@@ -9,23 +9,21 @@
 
     import { Toaster } from '@skeletonlabs/skeleton-svelte';
     import { toaster } from '../toaster-svelte';
-	import { on } from 'svelte/events';
-	import { onMount } from 'svelte';
 
     let { children, data } = $props();
 
     // Use $derived to create a reactive value that depends on another value ($page.url.pathname)
     let isGetStartedPage = $derived($page.url.pathname.includes('/get-started'));
 
-    onMount(() => {
-        // Any setup code can go here if needed in the future
-        toaster.create({
-            type: 'success',
-            duration: 10000,
-            title: 'Welcome!',
-            description: 'You must Accept Cokies Content.'
-        });
-    });
+    // onMount(() => {
+    //     // Any setup code can go here if needed in the future
+    //     toaster.create({
+    //         type: 'success',
+    //         duration: 10000,
+    //         title: 'Welcome!',
+    //         description: 'You must Accept Cokies Content.'
+    //     });
+    // });
 </script>
 
 <svelte:head>
