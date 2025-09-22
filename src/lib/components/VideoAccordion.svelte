@@ -24,9 +24,9 @@
 
 <div class="wrapper w-full max-w-7xl md:min-h-fit mx-auto">
     <div class="min-h-[50dvh] grid grid-cols-2 gap-6 justify-center items-center content-center px-8 py-6 mb-16">
-		<div class="w-full h-fit relative accordion">
+		<div class="w-full h-fit col-span-2 md:col-span-1">
             {#if isFilled.linkToMedia(data.primary.featured_video)}
-                <video class="\\aspect-video md:aspect-square object-cover md:rounded-r-xl"
+                <video class="aspect-square object-cover rounded-xl"
 							oncontextmenu={(e) => e.preventDefault()}
 							autoplay
 							playsInline
