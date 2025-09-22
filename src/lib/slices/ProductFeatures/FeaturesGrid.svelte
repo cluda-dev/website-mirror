@@ -84,7 +84,7 @@
 		<!-- VIDEO -->
 		{#if isFilled.linkToMedia(data.primary.featured_video)}
 		<div class="feature_preview content-center justify-center">
-			<video class="aspect-video object-cover md:rounded-r-xl"
+			<video class="aspect-video object-cover md:rounded-l-xl"
                         oncontextmenu={(e) => e.preventDefault()}
 						autoplay
                         playsInline
