@@ -7,11 +7,8 @@
 	const { data } = $props();
 
 	const accordionData = data.primary.feature;    
-	const items = accordionData;
 
 	let activeAccordion = $state(0);
-
-    let activeImage = accordionData[0].featured_image;
 
 	$effect(() => {
 		const activeContent = document.querySelector('.accordion.active .accordion-content');
@@ -29,7 +26,7 @@
     <div class="min-h-[50dvh] grid grid-cols-2 gap-6 justify-center items-center content-center px-8 py-6 mb-16">
 		<div class="w-full h-fit relative accordion">
             {#if isFilled.linkToMedia(data.primary.featured_video)}
-                <video class="aspect-square object-cover md:rounded-r-xl"
+                <video class="col-span-1 md:col-span-2 aspect-square object-cover md:rounded-r-xl"
 							oncontextmenu={(e) => e.preventDefault()}
 							autoplay
 							playsInline
