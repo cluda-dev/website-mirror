@@ -61,7 +61,7 @@
 							{/snippet}
 							{#if isFilled.richText(item.description)}
 								<div
-									class="my-4 lg:mb-8 pb-6 px-4 max-w-[65ch] text-sm text-surface-100/85 group:border-b-0 lg:px-8 text-pretty tracking-wide prose-h1:h2 prose-h1:mb-4 prose-h1:text-primary-300 prose-h1:font-medium prose-h1:tracking-wider prose-h1:text-pretty prose-h2:text-2xl prose-h3:text-xl prose-h3:text-gray-900-100 prose-h4:text-lg prose-h5:text-base prose-h6:text-base prose-p:my-4 prose-a:hover:underline prose-a:text-primary-300 hover:prose-a:text-primary-100 prose-ul:text-left prose-ol:text-left prose-ul:ml-4 prose-ul:my-4 prose-ol:my-4 prose-li:my-2 prose-li:list-disc prose-strong:font-semibold prose-em:italic prose-blockquote:border-l-primary-600-400 prose-blockquote:bg-secondary-200/50 dark:prose-blockquote:bg-gray-800/50 prose-blockquote:text-primary-700-300 prose-blockquote:px-4 prose-blockquote:py-2 prose-blockquote:my-6 hover:prose-blockquote:bg-secondary-100/50 dark:hover:prose-blockquote:bg-gray-900/50"
+									class="my-4 lg:mb-8 pb-6 px-4 max-w-[65ch] font-display text-sm text-surface-100/85 group:border-b-0 lg:px-8 text-pretty tracking-wide prose-h1:h2 prose-h1:mb-4 prose-h1:text-primary-300 prose-h1:font-medium prose-h1:tracking-wider prose-h1:text-pretty prose-h2:text-2xl prose-h3:text-xl prose-h3:text-gray-900-100 prose-h4:text-lg prose-h5:text-base prose-h6:text-base prose-p:my-4 prose-a:hover:underline prose-a:text-primary-300 hover:prose-a:text-primary-100 prose-ul:text-left prose-ol:text-left prose-ul:ml-4 prose-ul:my-4 prose-ol:my-4 prose-li:my-2 prose-li:list-disc prose-strong:font-medium prose-em:italic prose-blockquote:border-l-primary-600-400 prose-blockquote:bg-secondary-200/50 dark:prose-blockquote:bg-gray-800/50 prose-blockquote:text-primary-700-300 prose-blockquote:px-4 prose-blockquote:py-2 prose-blockquote:my-6 hover:prose-blockquote:bg-secondary-100/50 dark:hover:prose-blockquote:bg-gray-900/50"
 								>
 									<PrismicRichText field={item.description} />
 								</div>
@@ -91,7 +91,7 @@
 							{/snippet}
 							{#if isFilled.richText(item.description)}
 								<div
-									class="my-4 lg:mb-8 pb-6 px-4 max-w-[65ch] text-sm text-surface-100/85 text-balance mx-auto group:border-b-0"
+									class="my-4 lg:mb-8 pb-6 px-4 max-w-[65ch] font-display text-sm text-surface-100/85 group:border-b-0 lg:px-8 text-pretty tracking-wide prose-h1:h2 prose-h1:mb-4 prose-h1:text-primary-300 prose-h1:font-medium prose-h1:tracking-wider prose-h1:text-pretty prose-h2:text-2xl prose-h3:text-xl prose-h3:text-gray-900-100 prose-h4:text-lg prose-h5:text-base prose-h6:text-base prose-p:my-4 prose-a:hover:underline prose-a:text-primary-300 hover:prose-a:text-primary-100 prose-ul:text-left prose-ol:text-left prose-ul:ml-4 prose-ul:my-4 prose-ol:my-4 prose-li:my-2 prose-li:list-disc prose-strong:font-medium prose-em:italic prose-blockquote:border-l-primary-600-400 prose-blockquote:bg-secondary-200/50 dark:prose-blockquote:bg-gray-800/50 prose-blockquote:text-primary-700-300 prose-blockquote:px-4 prose-blockquote:py-2 prose-blockquote:my-6 hover:prose-blockquote:bg-secondary-100/50 dark:hover:prose-blockquote:bg-gray-900/50"
 								>
 									<PrismicRichText field={item.description} />
 								</div>
