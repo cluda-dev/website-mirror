@@ -109,6 +109,19 @@
 						}
 					}
 				]
+			},
+			"featured_video": {
+				"key": "e00a1484-3feb-4a01-8d77-fb3bdad06969",
+				"__TYPE__": "LinkContent",
+				"value": {
+					"__TYPE__": "FileLink",
+					"id": "mock_Media_link",
+					"kind": "file",
+					"name": "mock_name",
+					"url": "https://source.unsplash.com/daily",
+					"size": "0",
+					"text": "bicycle"
+				}
 			}
 		},
 		"items": [
@@ -171,6 +184,19 @@
 						}
 					}
 				]
+			},
+			"featured_video": {
+				"__TYPE__": "LinkContent",
+				"key": "3732972a-f8ac-4913-baee-b7d8d2d9cf78",
+				"value": {
+					"__TYPE__": "FileLink",
+					"id": "mock_Media_link",
+					"kind": "file",
+					"name": "mock_name",
+					"url": "https://source.unsplash.com/daily",
+					"size": "0",
+					"text": "yet"
+				}
 			}
 		},
 		"items": [

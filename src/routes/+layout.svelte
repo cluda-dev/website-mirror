@@ -9,6 +9,7 @@
 
     import { Toaster } from '@skeletonlabs/skeleton-svelte';
     import { toaster } from '../toaster-svelte';
+	// import CookieConsent from '$lib/components/CookieConsent.svelte';
 
     let { children, data } = $props();
 
@@ -39,6 +40,9 @@
         <meta name="twitter:card" content="summary_large_image" />
     {/if}
 </svelte:head>
+
+<!-- GPDR -->
+<!-- <CookieConsent /> -->
 
 {#key data.url}
     <Toaster {toaster}></Toaster>

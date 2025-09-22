@@ -59,7 +59,7 @@
 
 {#if slice.variation === 'single'}
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full h-full mx-auto pb-12 bg-white">
+	<div class="w-full h-full mx-auto pb-12 bg-surface-100">
 		<div class="pt-12 pb-6 px-0 text-center text-balance text-black">
 			{#if isFilled.keyText(slice.primary.title)}
 				<div class="h1">{slice.primary.title}</div>

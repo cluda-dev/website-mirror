@@ -1599,6 +1599,16 @@ export interface ProductFeaturesSliceGridLeftPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
 	featured_image: prismic.ImageField<never>;
+
+	/**
+	 * Featured Video field in *ProductFeatures → GridLeft → Primary*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.gridLeft.primary.featured_video
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	featured_video: prismic.LinkToMediaField<prismic.FieldState, never>;
 }
 
 /**
@@ -1657,6 +1667,16 @@ export interface ProductFeaturesSliceGridRightPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
 	featured_image: prismic.ImageField<never>;
+
+	/**
+	 * Featured Video field in *ProductFeatures → GridRight → Primary*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.gridRight.primary.featured_video
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	featured_video: prismic.LinkToMediaField<prismic.FieldState, never>;
 }
 
 /**

@@ -88,6 +88,15 @@
             "constraint": {},
             "thumbnails": []
           }
+        },
+        "featured_video": {
+          "type": "Link",
+          "config": {
+            "label": "Featured Video",
+            "placeholder": "",
+            "select": "media",
+            "allowText": true
+          }
         }
       },
       "items": {}
@@ -131,6 +140,15 @@
             "label": "Featured Image",
             "constraint": {},
             "thumbnails": []
+          }
+        },
+        "featured_video": {
+          "type": "Link",
+          "config": {
+            "label": "Featured Video",
+            "placeholder": "",
+            "select": "media",
+            "allowText": true
           }
         }
       },

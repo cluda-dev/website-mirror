@@ -80,7 +80,18 @@
                 </a>
             </div>
         </div>
-        {#if isFilled.image(data.primary.featured_image)}
+
+		<!-- VIDEO -->
+		{#if isFilled.linkToMedia(data.primary.featured_video)}
+		<div class="feature_preview content-center justify-center">
+			<video class="h-full object-cover md:rounded-r-xl" autoplay muted loop playsinline>
+				<source src={data.primary.featured_video.url} type="video/mp4" />
+				Sorry... Your browser does not support the video tag.
+			</video>
+		</div>
+
+		<!-- IMAGE -->
+        {:else}
         <div class="feature_preview content-center justify-center">
             <PrismicImage field={data.primary.featured_image} class="h-full object-cover md:rounded-r-xl" />
         </div>

@@ -26,6 +26,7 @@
 		"tailwindcss": "^4.1.13"
 	},
 	"devDependencies": {
+		"@beyonk/gdpr-cookie-consent-banner": "^16.0.2",
 		"@eslint/compat": "^1.2.9",
 		"@eslint/js": "^9.28.0",
 		"@skeletonlabs/skeleton": "^3.2.0",
