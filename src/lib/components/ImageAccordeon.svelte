@@ -5,22 +5,6 @@
 	import { Accordion, AccordionItem } from "flowbite-svelte";
 	/** @type {any[]} */
 	const { data } = $props();
-	// 	{
-	// 		title: 'Accordion title',
-	// 		content: 'Accordion content',
-	// 		image: 'https://sudip-bhowmick.github.io/images/img/01.jpg'
-	// 	},
-	// 	{
-	// 		title: 'Another title',
-	// 		content: 'Another content',
-	// 		image: 'https://sudip-bhowmick.github.io/images/img/02.jpg'
-	// 	},
-    //     {
-	// 		title: 'Yet other content',
-	// 		content: 'Some text with a few more words to how it the behaviors...',
-	// 		image: 'https://sudip-bhowmick.github.io/images/img/01.jpg'
-	// 	}
-	// ];
 
 	const accordionData = data.primary.feature;    
 	const items = accordionData;

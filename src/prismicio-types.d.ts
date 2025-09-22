@@ -1915,6 +1915,51 @@ export interface SpecialFeaturesSliceWithAccordionPrimaryFeatureItem {
 }
 
 /**
+ * Item in *SpecialFeatures → VideoAccordion → Primary → Feature*
+ */
+export interface SpecialFeaturesSliceVideoAccordionPrimaryFeatureItem {
+	/**
+	 * Title field in *SpecialFeatures → VideoAccordion → Primary → Feature*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.videoAccordion.primary.feature[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+
+	/**
+	 * Description field in *SpecialFeatures → VideoAccordion → Primary → Feature*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.videoAccordion.primary.feature[].description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * Featured Image field in *SpecialFeatures → VideoAccordion → Primary → Feature*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.videoAccordion.primary.feature[].featured_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	featured_image: prismic.ImageField<never>;
+
+	/**
+	 * CTA field in *SpecialFeatures → VideoAccordion → Primary → Feature*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.videoAccordion.primary.feature[].cta
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	cta: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+}
+
+/**
  * Primary content in *SpecialFeatures → Default → Primary*
  */
 export interface SpecialFeaturesSliceDefaultPrimary {
@@ -2001,11 +2046,80 @@ export type SpecialFeaturesSliceWithAccordion = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *SpecialFeatures → VideoAccordion → Primary*
+ */
+export interface SpecialFeaturesSliceVideoAccordionPrimary {
+	/**
+	 * Title field in *SpecialFeatures → VideoAccordion → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.videoAccordion.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *SpecialFeatures → VideoAccordion → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.videoAccordion.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+
+	/**
+	 * Description field in *SpecialFeatures → VideoAccordion → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.videoAccordion.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * Featured Video field in *SpecialFeatures → VideoAccordion → Primary*
+	 *
+	 * - **Field Type**: Link to Media
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.videoAccordion.primary.featured_video
+	 * - **Documentation**: https://prismic.io/docs/fields/link-to-media
+	 */
+	featured_video: prismic.LinkToMediaField<prismic.FieldState, never>;
+
+	/**
+	 * Feature field in *SpecialFeatures → VideoAccordion → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: special_features.videoAccordion.primary.feature[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	feature: prismic.GroupField<Simplify<SpecialFeaturesSliceVideoAccordionPrimaryFeatureItem>>;
+}
+
+/**
+ * VideoAccordion variation for SpecialFeatures Slice
+ *
+ * - **API ID**: `videoAccordion`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type SpecialFeaturesSliceVideoAccordion = prismic.SharedSliceVariation<
+	'videoAccordion',
+	Simplify<SpecialFeaturesSliceVideoAccordionPrimary>,
+	never
+>;
+
+/**
  * Slice variation for *SpecialFeatures*
  */
 type SpecialFeaturesSliceVariation =
 	| SpecialFeaturesSliceDefault
-	| SpecialFeaturesSliceWithAccordion;
+	| SpecialFeaturesSliceWithAccordion
+	| SpecialFeaturesSliceVideoAccordion;
 
 /**
  * SpecialFeatures Shared Slice
@@ -2363,9 +2477,12 @@ declare module '@prismicio/client' {
 			SpecialFeaturesSliceDefaultPrimary,
 			SpecialFeaturesSliceWithAccordionPrimaryFeatureItem,
 			SpecialFeaturesSliceWithAccordionPrimary,
+			SpecialFeaturesSliceVideoAccordionPrimaryFeatureItem,
+			SpecialFeaturesSliceVideoAccordionPrimary,
 			SpecialFeaturesSliceVariation,
 			SpecialFeaturesSliceDefault,
 			SpecialFeaturesSliceWithAccordion,
+			SpecialFeaturesSliceVideoAccordion,
 			TestimonialsSlice,
 			TestimonialsSliceDefaultPrimaryQuotesItem,
 			TestimonialsSliceDefaultPrimary,

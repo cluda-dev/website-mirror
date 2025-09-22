@@ -140,6 +140,95 @@
         }
       },
       "items": {}
+    },
+    {
+      "id": "videoAccordion",
+      "name": "VideoAccordion",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": ""
+          }
+        },
+        "subtitle": {
+          "type": "Text",
+          "config": {
+            "label": "Subtitle",
+            "placeholder": ""
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Description",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "strong,em,hyperlink"
+          }
+        },
+        "featured_video": {
+          "type": "Link",
+          "config": {
+            "label": "Featured Video",
+            "placeholder": "",
+            "select": "media",
+            "allowText": true
+          }
+        },
+        "feature": {
+          "type": "Group",
+          "config": {
+            "label": "Feature",
+            "repeat": true,
+            "fields": {
+              "title": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Title",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "multi": "strong,em,hyperlink"
+                }
+              },
+              "description": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Description",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "multi": "strong,em,hyperlink"
+                }
+              },
+              "featured_image": {
+                "type": "Image",
+                "config": {
+                  "label": "Featured Image",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "cta": {
+                "type": "Link",
+                "config": {
+                  "label": "CTA",
+                  "placeholder": "",
+                  "select": null,
+                  "allowTargetBlank": true,
+                  "allowText": true,
+                  "repeat": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
     }
   ]
 }
