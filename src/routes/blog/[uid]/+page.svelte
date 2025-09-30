@@ -55,7 +55,7 @@
 <!-- Related Posts -->
 {#if data.relatedPosts && data.relatedPosts.length > 0}
 	<section class="w-full max-w-4xl mx-auto my-12 px-4 lg:px-0">
-		<h2 class="h2 my-12 font-display font-semibold text-primary-900-100 text-balance text-center">Related Posts</h2>
+		<h2 class="h2 my-12 font-display font-semibold text-balance text-center">Related Posts</h2>
 		<div class="grid md:grid-cols-2 gap-4 lg:gap-6 lg:grid-cols-3">
 			{#each data.relatedPosts as post, index (post.id + index)}
 				<div class="py-1">

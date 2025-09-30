@@ -1,6 +1,6 @@
 <script lang="ts">
     import { type Content } from '@prismicio/client';
-	import { PrismicImage, PrismicLink } from '@prismicio/svelte';
+    import { PrismicImage, PrismicLink } from '@prismicio/svelte';
 
     type PageProps = { items: Content.BlogPostDocument[] | Content.ProjectsDocument[] };
     let { items } = $props();
@@ -46,7 +46,7 @@
 
     // Filter items by tag
     function filterByTag(items: Array<Content.BlogPostDocument | Content.ProjectsDocument>, tag: string): (Content.BlogPostDocument | Content.ProjectsDocument)[] {
-        if (!tag) return originalItems; // Return unfiltered items when no tag is selected
+        if (!tag) {items.sort(sortByDate); return originalItems;} // Return unfiltered items when no tag is selected
         return items.filter(item => {
             if ('tags' in item && item.tags) {
                 items.sort(sortByDate);
@@ -56,18 +56,44 @@
         });
     }
 
-    // Initial sort by date
-    items.sort(sortByDate);
+    // State variables
     let selectedTag = $state<string>(''); // default to "All"
 
+    // Pagination
+    let currentPage = $state<number>(1);
+    let filteredItems = $state([...items]); // Filtered items will be updated dynamically
+    const itemsPerPage = 12;
+
+    // Update total pages whenever items change
+    const totalPages = $derived(() => Math.ceil(filteredItems.length / itemsPerPage));
+
+    // Pagination functions
+    function nextPage() {
+        if (currentPage < totalPages()) {
+            currentPage += 1;
+        }
+    }
+    function prevPage() {
+        if (currentPage > 1) {
+            currentPage -= 1;
+        }
+    }
+
+    // Watch for tag changes and apply filtering
+    $effect(() => {
+        filteredItems = filterByTag(originalItems, selectedTag);
+        currentPage = 1; // Reset to page 1 when a new filter is applied
+        items.sort(sortByDate);
+    });
+
+    items.sort(sortByDate);
 </script>
 
 <!-- Sort by tag -->
- <div class="w-full lg:max-w-4xl grid auto-cols-max grid-flow-col gap-2 lg:gap-4 py-6">
+<div class="w-full lg:max-w-4xl grid auto-cols-max grid-flow-col gap-2 lg:gap-4 py-6">
    <button
 	onclick={() => {
 		selectedTag = '';
-		items = filterByTag(originalItems, selectedTag);
 	}}
 	class="px-4 py-1 rounded-full font-medium capitalize
 		{selectedTag === '' ? 'bg-primary-800 text-white' : 'bg-primary-100 text-primary-800 hover:bg-primary-200'}"
@@ -79,7 +105,6 @@
 	<button
 		onclick={() => {
 			selectedTag = tag;
-			items = filterByTag(originalItems, tag);
 		}}
 		class="px-4 py-1 rounded-full font-medium capitalize
 			{selectedTag === tag ? 'bg-primary-800 text-white' : 'bg-primary-100 text-primary-800 hover:bg-primary-200'}"
@@ -88,13 +113,12 @@
 	</button>
 {/each}
 
-
-    <!-- <button onclick={() => items = filterByTag(items, 'featured')} class="px-4 py-2 bg-primary-100 text-primary-800 rounded-full font-medium">Featured</button> -->
  </div>
 
+<!-- Page Items -->
 <div class="grid md:grid-cols-2 gap-4 lg:gap-6 lg:grid-cols-3 py-6">
-    {#each items as post, index (post.id + index)}
-       
+    {#each filteredItems as post, index (post.id + index)}
+        {#if index >= (currentPage - 1) * itemsPerPage && index < currentPage * itemsPerPage}
             <div class="py-1">
                 <PrismicLink document={post}>
                     <div class="group bg-surface-50 rounded-xl">
@@ -105,13 +129,13 @@
                         </header>
             
                         <article class="col-span-2 space-y-4 p-4 text-left">
-
+    
                             <div class="h3 md:h4 leading-6 md:leading-7 line-clamp-4 pb-1 font-display font-normal dark:text-primary-100 text-balance group-hover:text-primary-900-100">
                                 {('title' in post.data && post.data.title)
                                     || ('name' in post.data && post.data.name)
                                     || ''}
                             </div>
-
+    
                         </article>
             
                         <footer class="flex items-center justify-between gap-4 px-4 py-2 md:p-4 text-surface-600 dark:text-secondary-400 group-hover:text-secondary-600 group-hover:dark:text-secondary-200">
@@ -126,13 +150,27 @@
                             {#if 'view_more_text' in post.data}
                                 <small class="text-primary-500">{post.data.view_more_text}</small>
                             {/if}
-                            <!-- {#if getPublishDate(post)}
-                                <small class="whitespace-nowrap text-surface-700">{getPublishDate(post)}</small>
-                            {/if} -->
                         </footer>
                     </div>
                 </PrismicLink>
             </div>       
-
+        {/if}
     {/each}
 </div>
+
+<!-- Pagination controls -->
+ {#if totalPages() > 1}
+ <div class="flex justify-center items-center gap-4 py-6">
+   <button
+    onclick={prevPage}
+    class="px-4 py-2 bg-primary-100 text-primary-800 rounded-full font-medium disabled:opacity-50"
+    disabled={currentPage === 1}
+    >Previous</button>
+   <span>Page {currentPage} of {totalPages()}</span>
+   <button
+    onclick={nextPage}
+    class="px-4 py-2 bg-primary-100 text-primary-800 rounded-full font-medium disabled:opacity-50"
+    disabled={currentPage === totalPages()}
+    >Next</button>
+ </div>
+ {/if}

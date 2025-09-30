@@ -16,8 +16,6 @@ export const load: PageServerLoad = async ({ params, fetch, cookies }) => {
 	const previousPage = currentIndex < allPages.length - 1 ? allPages[currentIndex + 1] : null;
 	const tags = page.tags || [];
 
-	// You can also pass tags or other related posts if needed
-
 	return {
 		page,
 		tags,
