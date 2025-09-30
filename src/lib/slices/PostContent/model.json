@@ -137,14 +137,6 @@
             "placeholder": ""
           }
         },
-        "featured_image": {
-          "type": "Image",
-          "config": {
-            "label": "Featured Image",
-            "constraint": {},
-            "thumbnails": []
-          }
-        },
         "quote": {
           "type": "StructuredText",
           "config": {
@@ -152,6 +144,14 @@
             "placeholder": "",
             "allowTargetBlank": true,
             "multi": "heading4,heading5,heading6,strong,em,hyperlink"
+          }
+        },
+        "featured_image": {
+          "type": "Image",
+          "config": {
+            "label": "Featured Image",
+            "constraint": {},
+            "thumbnails": []
           }
         },
         "content": {

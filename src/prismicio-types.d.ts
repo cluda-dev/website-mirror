@@ -1524,16 +1524,6 @@ export interface PostContentSliceSuccessCasePrimary {
 	title: prismic.KeyTextField;
 
 	/**
-	 * Featured Image field in *PostContent → SuccessCase → Primary*
-	 *
-	 * - **Field Type**: Image
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: post_content.successCase.primary.featured_image
-	 * - **Documentation**: https://prismic.io/docs/fields/image
-	 */
-	featured_image: prismic.ImageField<never>;
-
-	/**
 	 * Quote field in *PostContent → SuccessCase → Primary*
 	 *
 	 * - **Field Type**: Rich Text
@@ -1542,6 +1532,16 @@ export interface PostContentSliceSuccessCasePrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	quote: prismic.RichTextField;
+
+	/**
+	 * Featured Image field in *PostContent → SuccessCase → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.successCase.primary.featured_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	featured_image: prismic.ImageField<never>;
 
 	/**
 	 * Content field in *PostContent → SuccessCase → Primary*
