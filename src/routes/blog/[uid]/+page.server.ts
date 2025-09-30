@@ -6,8 +6,26 @@ export const load: PageServerLoad = async ({ params, fetch, cookies }) => {
 
 	const page = await client.getByUID('blog_post', params.uid);
 
+	// Fetch all blog posts sorted by date (descending)
+	const allPages = await client.getAllByType('blog_post', {
+		orderings: [{ field: 'my.blog_post.date', direction: 'desc' }]
+	});
+
+	const currentIndex = allPages.findIndex((p) => p.uid === params.uid);
+	const nextPage = currentIndex > 0 ? allPages[currentIndex - 1] : null;
+	const previousPage = currentIndex < allPages.length - 1 ? allPages[currentIndex + 1] : null;
+	const tags = page.tags || [];
+
+	// You can also pass tags or other related posts if needed
+
 	return {
-		page
+		page,
+		tags,
+		nextPage,
+		previousPage,
+		relatedPosts: allPages
+			.filter((p) => p.uid !== params.uid && p.tags.some((tag) => tags.includes(tag)))
+			.slice(0, 3)
 	};
 };
 
@@ -17,6 +35,6 @@ export const entries: EntryGenerator = async () => {
 	const pages = await client.getAllByType('blog_post');
 
 	return pages.map((page) => {
-		return { uid: page.uid };
+		return { uid: page.uid, tags: page.tags || [] };
 	});
 };
