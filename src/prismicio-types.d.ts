@@ -570,6 +570,26 @@ export interface ContentListSliceDefaultPrimary {
 	title: prismic.KeyTextField;
 
 	/**
+	 * Subtitle field in *ContentList → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: content_list.default.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	subtitle: prismic.RichTextField;
+
+	/**
+	 * Description field in *ContentList → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: content_list.default.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
 	 * Featured Image field in *ContentList → Default → Primary*
 	 *
 	 * - **Field Type**: Image

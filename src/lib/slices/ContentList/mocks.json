@@ -51,6 +51,28 @@
 				"__TYPE__": "FieldContent",
 				"value": "Blog Post",
 				"type": "Select"
+			},
+			"subtitle": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Minim aute qui ullamco excepteur et ea sit nisi consequat voluptate commodo velit veniam nisi aute."
+						}
+					}
+				]
+			},
+			"description": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Est ipsum irure labore irure anim et ut aute adipisicing non cupidatat exercitation deserunt aute nisi."
+						}
+					}
+				]
 			}
 		},
 		"items": []

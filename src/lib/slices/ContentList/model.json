@@ -31,6 +31,24 @@
             "placeholder": ""
           }
         },
+        "subtitle": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Subtitle",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "heading4,heading5,heading6,strong,em,hyperlink,paragraph"
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Description",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "heading5,heading6,strong,em,hyperlink,paragraph"
+          }
+        },
         "featured_image": {
           "type": "Image",
           "config": {

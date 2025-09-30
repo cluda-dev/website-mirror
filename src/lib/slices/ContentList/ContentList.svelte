@@ -112,23 +112,23 @@
                                     || ''}
                             </div>
 
-                            {#if 'tags' in post && post.tags.length > 0}
-                                <div class="flex flex-wrap gap-2">
-                                    {#each post.tags as tag}
-                                        <span class="text-xs bg-primary-100 text-primary-800 px-2 py-1 rounded-full font-medium capitalize">{tag}</span>
-                                    {/each}
-                                </div>
-                            {/if}
-
                         </article>
             
                         <footer class="flex items-center justify-between gap-4 px-4 py-2 md:p-4 text-surface-600 dark:text-secondary-400 group-hover:text-secondary-600 group-hover:dark:text-secondary-200">
+                            {#if 'tags' in post && post.tags.length > 0}
+                                <div class="flex flex-wrap gap-2">
+                                    {#each post.tags as tag}
+                                        <span class="text-xs bg-primary-50 text-primary-800 px-3 py-1 rounded-full font-medium capitalize">{tag}</span>
+                                    {/each}
+                                </div>
+                            {/if}
+                            
                             {#if 'view_more_text' in post.data}
                                 <small class="text-primary-500">{post.data.view_more_text}</small>
                             {/if}
-                            {#if getPublishDate(post)}
+                            <!-- {#if getPublishDate(post)}
                                 <small class="whitespace-nowrap text-surface-700">{getPublishDate(post)}</small>
-                            {/if}
+                            {/if} -->
                         </footer>
                     </div>
                 </PrismicLink>
