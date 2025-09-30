@@ -46,16 +46,18 @@
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
 	<div class="w-full max-w-4xl mx-auto">
 
-			<div class="quote w-full h-fit mt-30 relative bg-white/50">
+			<div class="quote w-full h-fit mt-30 relative bg-white/50 rounded-lg">
 				{#if isFilled.richText(slice.primary.quote)}					
 					<!-- Render content as HTML -->
-					<blockquote class="self-start font-medium-it text-2xl text-pretty leading-8 line-clamp-8 px-8 py-12 text-surface-900">
-						<PrismicRichText field={slice.primary.quote}/>				
+					<blockquote class="relative self-start font-medium-it text-2xl text-pretty leading-8 line-clamp-8 p-12 text-surface-900 rounded-lg">
+						<div class="before:content-['“'] before:text-primary-500/50 before:text-7xl before:mr-4 before:absolute before:top-6 before:left-4 before:select-none">
+							<PrismicRichText field={slice.primary.quote}/>			
+						</div>
 					</blockquote>
 				{/if}
 			</div>
 
-			<PrismicImage field={slice.primary.featured_image} class="w-full object-cover h-fit lg:h-[35dvh] lg:object-center mt-12" />
+			<PrismicImage field={slice.primary.featured_image} class="w-full object-cover h-fit lg:h-[35dvh] lg:object-center mt-12 rounded-t-xl" />
 		
 			<div class="px-8 py-2 mb-12 bg-white/50 dark:bg-secondary-800/20">
 
