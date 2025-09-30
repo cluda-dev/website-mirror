@@ -1369,6 +1369,31 @@ export interface PostContentSliceSpecialPostPrimaryAuthorItem {
 }
 
 /**
+ * Item in *PostContent → SuccessCase → Primary → Author*
+ */
+export interface PostContentSliceSuccessCasePrimaryAuthorItem {
+	/**
+	 * Name field in *PostContent → SuccessCase → Primary → Author*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.successCase.primary.author[].name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	name: prismic.KeyTextField;
+
+	/**
+	 * Avatar field in *PostContent → SuccessCase → Primary → Author*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.successCase.primary.author[].avatar
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	avatar: prismic.ImageField<never>;
+}
+
+/**
  * Primary content in *PostContent → Default → Primary*
  */
 export interface PostContentSliceDefaultPrimary {
@@ -1485,9 +1510,80 @@ export type PostContentSliceSpecialPost = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *PostContent → SuccessCase → Primary*
+ */
+export interface PostContentSliceSuccessCasePrimary {
+	/**
+	 * Title field in *PostContent → SuccessCase → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.successCase.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Featured Image field in *PostContent → SuccessCase → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.successCase.primary.featured_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	featured_image: prismic.ImageField<never>;
+
+	/**
+	 * Quote field in *PostContent → SuccessCase → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.successCase.primary.quote
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	quote: prismic.RichTextField;
+
+	/**
+	 * Content field in *PostContent → SuccessCase → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.successCase.primary.content
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	content: prismic.RichTextField;
+
+	/**
+	 * Author field in *PostContent → SuccessCase → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: post_content.successCase.primary.author[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	author: prismic.GroupField<Simplify<PostContentSliceSuccessCasePrimaryAuthorItem>>;
+}
+
+/**
+ * SuccessCase variation for PostContent Slice
+ *
+ * - **API ID**: `successCase`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PostContentSliceSuccessCase = prismic.SharedSliceVariation<
+	'successCase',
+	Simplify<PostContentSliceSuccessCasePrimary>,
+	never
+>;
+
+/**
  * Slice variation for *PostContent*
  */
-type PostContentSliceVariation = PostContentSliceDefault | PostContentSliceSpecialPost;
+type PostContentSliceVariation =
+	| PostContentSliceDefault
+	| PostContentSliceSpecialPost
+	| PostContentSliceSuccessCase;
 
 /**
  * PostContent Shared Slice
@@ -2455,9 +2551,12 @@ declare module '@prismicio/client' {
 			PostContentSliceDefaultPrimary,
 			PostContentSliceSpecialPostPrimaryAuthorItem,
 			PostContentSliceSpecialPostPrimary,
+			PostContentSliceSuccessCasePrimaryAuthorItem,
+			PostContentSliceSuccessCasePrimary,
 			PostContentSliceVariation,
 			PostContentSliceDefault,
 			PostContentSliceSpecialPost,
+			PostContentSliceSuccessCase,
 			ProductFeaturesSlice,
 			ProductFeaturesSliceDefaultPrimary,
 			ProductFeaturesSliceGridLeftPrimary,

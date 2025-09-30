@@ -1,9 +1,46 @@
 <script lang="ts">
-    import {isFilled, type Content, type ImageField, type KeyTextField} from '@prismicio/client';
-	import { PrismicImage, PrismicLink, PrismicRichText } from '@prismicio/svelte';
+    import { type Content } from '@prismicio/client';
+	import { PrismicImage, PrismicLink } from '@prismicio/svelte';
 
     type PageProps = { items: Content.BlogPostDocument[] | Content.ProjectsDocument[] };
     let { items } = $props();
+
+    // Get the publication date of a document
+    function getPublishDate(doc: Content.BlogPostDocument | Content.ProjectsDocument) {
+        if (doc.last_publication_date) {
+            return new Date(doc.last_publication_date).toLocaleDateString('en-gb', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+            });
+        } else if (doc.first_publication_date) {
+            return new Date(doc.first_publication_date).toLocaleDateString('en-gb', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+            });
+        } else {
+            return null;
+        }
+    }
+
+    // Sort items by publication date (newest first)
+    function sortByDate(a: Content.BlogPostDocument | Content.ProjectsDocument, b: Content.BlogPostDocument | Content.ProjectsDocument) {
+        const dateA = a.last_publication_date ? new Date(a.last_publication_date) : new Date(a.first_publication_date || 0);
+        const dateB = b.last_publication_date ? new Date(b.last_publication_date) : new Date(b.first_publication_date || 0);
+        return dateB.getTime() - dateA.getTime();
+    }
+    items.sort(sortByDate);
+
+    // Sort items by title alphabetically
+    function sortByTitle(a: Content.BlogPostDocument | Content.ProjectsDocument, b: Content.BlogPostDocument | Content.ProjectsDocument) {
+        const titleA = String(('title' in a.data && a.data.title) || ('name' in a.data && a.data.name) || '');
+        const titleB = String(('title' in b.data && b.data.title) || ('name' in b.data && b.data.name) || '');
+        return titleA.localeCompare(titleB);
+    }
+    // items.sort(sortByTitle);
+
+    console.log(items.map(item => item.uid));
     
 </script>
 

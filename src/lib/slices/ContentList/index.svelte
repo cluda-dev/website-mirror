@@ -2,6 +2,7 @@
 	import { isFilled, type Content } from '@prismicio/client';
 	import { type SliceComponentProps } from '@prismicio/svelte';
 	import ContentList from './ContentList.svelte';
+	import { get } from 'svelte/store';
 
 	type Props = SliceComponentProps<Content.ContentListSlice>;
 
@@ -9,7 +10,8 @@
 
 	let items = $state(initialItems);
 
-	// console.log(items);
+	// console.log(items[0].first_publication_date);
+	
 </script>
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
