@@ -9,8 +9,6 @@
 	const { slice, items: initialItems }: Props = $props();
 
 	let items = $state(initialItems);
-
-	// console.log(items[0].first_publication_date);
 	
 </script>
 
