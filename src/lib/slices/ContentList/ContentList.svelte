@@ -25,7 +25,6 @@
         const dateB = b.last_publication_date ? new Date(b.last_publication_date) : new Date(b.first_publication_date || 0);
         return dateB.getTime() - dateA.getTime();
     }
-    items.sort(sortByDate);
 
     // Sort items by title alphabetically
     function sortByTitle(a: Content.BlogPostDocument | Content.ProjectsDocument, b: Content.BlogPostDocument | Content.ProjectsDocument) {
@@ -33,10 +32,8 @@
         const titleB = String(('title' in b.data && b.data.title) || ('name' in b.data && b.data.name) || '');
         return titleA.localeCompare(titleB);
     }
-    // items.sort(sortByTitle);
 
-    // console.log(items.map(item => item.uid));
-
+    // Extract unique tags from items
     function getTags(items: Array<Content.BlogPostDocument | Content.ProjectsDocument>): string[] {
         const tagsSet = new Set<string>();
         items.forEach(item => {
@@ -47,6 +44,7 @@
         return Array.from(tagsSet);
     }
 
+    // Filter items by tag
     function filterByTag(items: Array<Content.BlogPostDocument | Content.ProjectsDocument>, tag: string): (Content.BlogPostDocument | Content.ProjectsDocument)[] {
         if (!tag) return originalItems; // Return unfiltered items when no tag is selected
         return items.filter(item => {
@@ -58,7 +56,8 @@
         });
     }
 
-    // items = filterByTag(items, 'featured');
+    // Initial sort by date
+    items.sort(sortByDate);
     let selectedTag = $state<string>(''); // default to "All"
 
 </script>
@@ -116,7 +115,7 @@
                             {#if 'tags' in post && post.tags.length > 0}
                                 <div class="flex flex-wrap gap-2">
                                     {#each post.tags as tag}
-                                        <span class="text-xs bg-primary-100 text-primary-800 px-2 py-1 rounded-full font-medium">{tag}</span>
+                                        <span class="text-xs bg-primary-100 text-primary-800 px-2 py-1 rounded-full font-medium capitalize">{tag}</span>
                                     {/each}
                                 </div>
                             {/if}
