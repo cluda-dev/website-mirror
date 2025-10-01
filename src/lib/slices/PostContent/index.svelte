@@ -49,7 +49,7 @@
 			<div class="quote w-full h-fit mt-30 relative ">
 				{#if isFilled.richText(slice.primary.quote)}					
 					<!-- Render content as HTML -->
-					<blockquote class="relative self-start font-medium-it text-2xl text-pretty leading-8 line-clamp-8 p-12 text-surface-900 rounded-lg">
+					<blockquote class="relative self-start font-medium-it text-2xl text-pretty leading-8 line-clamp-10 p-12 text-surface-900 rounded-lg">
 						<div>
 							<!-- <PrismicRichText field={slice.primary.quote}/> -->
 							{@render textContent(slice.primary.quote)}

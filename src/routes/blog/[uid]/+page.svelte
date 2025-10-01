@@ -9,7 +9,6 @@
 </script>
 
 <svelte:head>
-	<title>{data.page.data.meta_title}</title>
 	{#if data.page.data.meta_description}
 		<meta name="description" content={data.page.data.meta_description} />
 	{/if}
