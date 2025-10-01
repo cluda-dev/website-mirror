@@ -96,7 +96,7 @@
 		selectedTag = '';
 	}}
 	class="px-4 py-1 rounded-full font-medium capitalize
-		{selectedTag === '' ? 'bg-primary-800 text-white' : 'bg-primary-100 text-primary-800 hover:bg-primary-400 hover:text-surface-50 transition-all duration-300'}"
+		{selectedTag === '' ? 'bg-primary-800 text-white' : 'bg-primary-100 text-primary-800 hover:bg-primary-600 hover:text-surface-50 transition-all duration-300'}"
 >
 	All
 </button>
@@ -107,7 +107,7 @@
 			selectedTag = tag;
 		}}
 		class="px-4 py-1 rounded-full font-medium capitalize
-			{selectedTag === tag ? 'bg-primary-800 text-white' : 'bg-primary-100 text-primary-800 hover:bg-primary-400 hover:text-surface-50 transition-all duration-300'}"
+			{selectedTag === tag ? 'bg-primary-800 text-white' : 'bg-primary-100 text-primary-800 hover:bg-primary-600 hover:text-surface-50 transition-all duration-300'}"
 	>
 		{tag}
 	</button>
