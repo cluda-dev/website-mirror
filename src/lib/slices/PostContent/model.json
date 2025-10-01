@@ -143,7 +143,7 @@
             "label": "Quote",
             "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "heading4,heading5,heading6,strong,em,hyperlink"
+            "multi": "heading4,heading5,heading6,strong,em,hyperlink,paragraph,heading1,heading2,heading3"
           }
         },
         "featured_image": {

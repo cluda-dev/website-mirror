@@ -275,9 +275,9 @@
 				"__TYPE__": "StructuredTextContent",
 				"value": [
 					{
-						"type": "heading4",
+						"type": "paragraph",
 						"content": {
-							"text": "Rough"
+							"text": "Ex fugiat anim pariatur occaecat magna aliquip velit qui aliqua tempor."
 						}
 					}
 				]
