@@ -16,7 +16,7 @@
 </svelte:head>
 
 {#snippet textContent(field: any)}
-	<div class="content mt-8 mb-4 text-pretty tracking-wide prose-h1:h2 prose-h1:mb-4 prose-h1:text-primary-300 prose-h1:font-medium prose-h1:tracking-wider prose-h1:text-pretty prose-h2:text-2xl prose-h3:text-xl prose-h3:text-gray-900-100 prose-h4:text-lg prose-h5:font-medium prose-p:font-display prose-p:mb-6 prose-a:font-medium prose-a:hover:underline prose-a:text-primary-500 hover:prose-a:text-primary-400 prose-ul:font-display prose-ol:font-display prose-ul:text-left prose-ol:text-left prose-ul:ml-4 prose-ol:ml-4 prose-ul:my-4 prose-ol:my-4 prose-li:my-2 prose-ul:list-disc prose-ol:list-decimal prose-strong:font-medium prose-em:italic prose-blockquote:border-l-primary-600-400 prose-blockquote:bg-secondary-200/50 dark:prose-blockquote:bg-gray-800/50 prose-blockquote:text-primary-700-300 prose-blockquote:px-4 prose-blockquote:py-2 prose-blockquote:my-6 hover:prose-blockquote:bg-secondary-100/50 dark:hover:prose-blockquote:bg-gray-900/50 prose-img:rounded-xl prose-img:w-full">
+	<div class="content mt-8 mb-4 text-black/85 text-pretty tracking-wide prose-headings:font-display-it prose-h1:h2 prose-h1:mb-4 prose-h1:text-primary-300 prose-h1:font-medium prose-h1:tracking-wider prose-h1:text-pretty prose-h2:text-2xl prose-h3:text-xl prose-h3:text-gray-900-100 prose-h4:text-lg prose-h5:font-medium prose-p:font-display prose-p:mb-6 prose-a:font-medium prose-a:hover:underline prose-a:text-primary-500 hover:prose-a:text-primary-400 prose-ul:font-display prose-ol:font-display prose-ul:text-left prose-ol:text-left prose-ul:ml-4 prose-ol:ml-4 prose-ul:my-4 prose-ol:my-4 prose-li:my-2 prose-ul:list-disc prose-ol:list-decimal prose-strong:font-medium prose-em:italic prose-blockquote:border-l-primary-600-400 prose-blockquote:bg-secondary-200/50 dark:prose-blockquote:bg-gray-800/50 prose-blockquote:text-primary-700-300 prose-blockquote:px-4 prose-blockquote:py-2 prose-blockquote:my-6 hover:prose-blockquote:bg-secondary-100/50 dark:hover:prose-blockquote:bg-gray-900/50 prose-img:rounded-xl prose-img:w-full">
 		<PrismicRichText {field}/>				
 	</div>
 {/snippet}
@@ -44,24 +44,25 @@
 
 {:else if slice.variation === 'successCase'}
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full max-w-4xl mx-auto">
+	<div class="w-full max-w-4xl mx-auto ">
 
-			<div class="quote w-full h-fit mt-30 relative bg-white/50 rounded-lg">
+			<div class="quote w-full h-fit mt-30 relative ">
 				{#if isFilled.richText(slice.primary.quote)}					
 					<!-- Render content as HTML -->
 					<blockquote class="relative self-start font-medium-it text-2xl text-pretty leading-8 line-clamp-8 p-12 text-surface-900 rounded-lg">
-						<div class="before:content-['“'] before:text-primary-500/50 before:text-7xl before:mr-4 before:absolute before:top-6 before:left-4 before:select-none">
-							<PrismicRichText field={slice.primary.quote}/>			
+						<div>
+							<!-- <PrismicRichText field={slice.primary.quote}/> -->
+							{@render textContent(slice.primary.quote)}
 						</div>
 					</blockquote>
 				{/if}
 			</div>
 
-			<PrismicImage field={slice.primary.featured_image} class="w-full object-cover h-fit lg:h-[35dvh] lg:object-center mt-12 rounded-t-xl" />
+			<PrismicImage field={slice.primary.featured_image} class="w-full object-cover h-fit lg:h-[35dvh] lg:object-center mt-12 md:rounded-t-xl" />
 		
 			<div class="px-8 py-2 mb-12 bg-white/50 dark:bg-secondary-800/20">
 
-				<h2 class="h1 lg:h2 pt-8 font-display font-semibold text-primary-900-100 text-balance">{slice.primary.title}</h2>
+				<div class="h2 pt-8 font-display font-semibold text-black text-balance">{slice.primary.title}</div>
 
 				{@render textContent(slice.primary.content)}
 

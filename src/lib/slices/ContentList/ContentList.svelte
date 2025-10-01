@@ -96,7 +96,7 @@
 		selectedTag = '';
 	}}
 	class="px-4 py-1 rounded-full font-medium capitalize
-		{selectedTag === '' ? 'bg-primary-800 text-white' : 'bg-primary-100 text-primary-800 hover:bg-primary-200'}"
+		{selectedTag === '' ? 'bg-primary-800 text-white' : 'bg-primary-100 text-primary-800 hover:bg-primary-400 hover:text-surface-50 transition-all duration-300'}"
 >
 	All
 </button>
@@ -107,7 +107,7 @@
 			selectedTag = tag;
 		}}
 		class="px-4 py-1 rounded-full font-medium capitalize
-			{selectedTag === tag ? 'bg-primary-800 text-white' : 'bg-primary-100 text-primary-800 hover:bg-primary-200'}"
+			{selectedTag === tag ? 'bg-primary-800 text-white' : 'bg-primary-100 text-primary-800 hover:bg-primary-400 hover:text-surface-50 transition-all duration-300'}"
 	>
 		{tag}
 	</button>
@@ -121,10 +121,10 @@
         {#if index >= (currentPage - 1) * itemsPerPage && index < currentPage * itemsPerPage}
             <div class="py-1">
                 <PrismicLink document={post}>
-                    <div class="group bg-surface-50 rounded-xl">
+                    <div class="group bg-surface-50 rounded-xl grayscale-0 hover:grayscale transition-all duration-300">
                         <header class="w-fit col-span-1">
                         {#if 'thumbnail' in post.data && post.data.thumbnail}
-                            <PrismicImage field={post.data.thumbnail} class="w-full h-full object-cover aspect-video grayscale-50 md:grayscale group-hover:grayscale-0 rounded-t-xl transition-all duration-500" />
+                            <PrismicImage field={post.data.thumbnail} class="w-full h-full object-cover aspect-video rounded-t-xl transition-all duration-500" />
                         {/if}
                         </header>
             
@@ -138,7 +138,7 @@
     
                         </article>
             
-                        <footer class="flex items-center justify-between gap-4 px-4 py-2 md:p-4 text-surface-600 dark:text-secondary-400 group-hover:text-secondary-600 group-hover:dark:text-secondary-200">
+                        <footer class="flex items-center justify-between gap-4 p-4 text-surface-600 dark:text-secondary-400 group-hover:text-secondary-600 group-hover:dark:text-secondary-200">
                             {#if 'tags' in post && post.tags.length > 0}
                                 <div class="flex flex-wrap gap-2">
                                     {#each post.tags as tag}
