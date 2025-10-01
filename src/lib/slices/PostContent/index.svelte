@@ -27,7 +27,7 @@
 				<PrismicImage field={slice.primary.featured_image} class="w-full object-cover h-fit lg:h-[35dvh] lg:object-center mt-30 md:rounded-t-xl" />
 			
 				<div class="px-8 py-2 bg-white/50 dark:bg-secondary-800/20">
-					<h2 class="h1 lg:h2 pt-8 font-display font-semibold text-primary-900-100 text-balance">{slice.primary.title}</h2>
+					<div class="h2 pt-8 font-display font-semibold text-black text-balance">{slice.primary.title}</div>
 					{#each slice.primary.author as item }
 						{#if isFilled.image(item.avatar)}
 						<div class="author flex gap-3 w-32 content-center justify-start items-center pt-4">
@@ -83,7 +83,7 @@
 			<PrismicImage field={slice.primary.featured_image} class="w-full object-cover h-fit lg:h-[35dvh] lg:object-center mt-30 md:rounded-t-xl" />
 		
 			<div class="px-8 py-2 mb-12 bg-white/50 dark:bg-secondary-800/20">
-				<h2 class="h1 lg:h2 pt-8 font-display font-semibold text-primary-900-100 text-balance">{slice.primary.title}</h2>
+				<div class="h2 pt-8 font-display font-semibold text-black text-balance">{slice.primary.title}</div>
 				{#each slice.primary.author as item }
 					{#if isFilled.image(item.avatar)}
 					<div class="author flex gap-3 w-32 content-center justify-start items-center pt-4">

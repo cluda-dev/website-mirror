@@ -29,7 +29,7 @@
 		{#if !data.previousPage}
 		<div class="flex justify-end">
 			{#if data.nextPage}
-				<a href={`/blog/${data.nextPage.uid}`} class="px-4 py-2 bg-surface-50/50 text-black/50 rounded-lg hover:bg-primary-200 hover:text-black">
+				<a href={`/blog/${data.nextPage.uid}`} class="px-4 py-2 bg-surface-50/50 text-black/50 rounded-lg hover:bg-primary-500 hover:text-white">
 					Previous &rarr;
 				</a>
 			{/if}
@@ -37,12 +37,12 @@
 		{:else}
 		<div class="flex justify-between">
 			{#if data.previousPage}
-				<a href={`/blog/${data.previousPage.uid}`} class="px-4 py-2 bg-surface-50/50 text-black/50 rounded-lg hover:bg-primary-200 hover:text-black">
+				<a href={`/blog/${data.previousPage.uid}`} class="px-4 py-2 bg-surface-50/50 text-black/50 rounded-lg hover:bg-primary-500 hover:text-white">
 					&larr; Next
 				</a>
 			{/if}
 			{#if data.nextPage}
-				<a href={`/blog/${data.nextPage.uid}`} class="px-4 py-2 bg-surface-50/50 text-black/50 rounded-lg hover:bg-primary-200 hover:text-black">
+				<a href={`/blog/${data.nextPage.uid}`} class="px-4 py-2 bg-surface-50/50 text-black/50 rounded-lg hover:bg-primary-500 hover:text-white">
 					Previous &rarr;
 				</a>
 			{/if}
@@ -54,7 +54,7 @@
 <!-- Related Posts -->
 {#if data.relatedPosts && data.relatedPosts.length > 0}
 	<section class="w-full max-w-4xl mx-auto my-12 px-4 lg:px-0">
-		<h2 class="h2 my-12 font-display font-semibold text-balance text-center">Related Posts</h2>
+		<h2 class="h2 my-12 font-display font-semibold text-balance text-center text-black">Related Posts</h2>
 		<div class="grid md:grid-cols-2 gap-4 lg:gap-6 lg:grid-cols-3">
 			{#each data.relatedPosts as post, index (post.id + index)}
 				<div class="py-1">

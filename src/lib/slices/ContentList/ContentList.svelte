@@ -163,13 +163,13 @@
  <div class="flex justify-center items-center gap-4 py-6">
    <button
     onclick={prevPage}
-    class="px-4 py-2 bg-primary-100 text-primary-800 rounded-full font-medium disabled:opacity-50"
+    class="px-4 py-2 bg-surface-50/50 text-black/50 rounded-lg hover:bg-primary-500 hover:text-white disabled:opacity-50"
     disabled={currentPage === 1}
     >Previous</button>
    <span>Page {currentPage} of {totalPages()}</span>
    <button
     onclick={nextPage}
-    class="px-4 py-2 bg-primary-100 text-primary-800 rounded-full font-medium disabled:opacity-50"
+    class="px-4 py-2 bg-surface-50/50 text-black/50 rounded-lg hover:bg-primary-500 hover:text-white disabled:opacity-50"
     disabled={currentPage === totalPages()}
     >Next</button>
  </div>
