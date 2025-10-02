@@ -16,8 +16,11 @@ export const load: PageServerLoad = async ({ params, fetch, cookies }) => {
 	});
 
 	const currentIndex = allPages.findIndex((p) => p.uid === params.uid);
-	const nextPage = currentIndex > 0 ? allPages[currentIndex - 1] : null;
-	const previousPage = currentIndex < allPages.length - 1 ? allPages[currentIndex + 1] : null;
+
+	const nextPage = currentIndex > 0 && currentIndex !== -1 ? allPages[currentIndex - 1] : null;
+	const previousPage =
+		currentIndex !== -1 && currentIndex < allPages.length - 1 ? allPages[currentIndex + 1] : null;
+
 	const tags = page.tags || [];
 
 	return {
