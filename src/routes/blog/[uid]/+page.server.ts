@@ -1,10 +1,14 @@
 import { createClient } from '$lib/prismicio';
+import { error } from '@sveltejs/kit';
 import type { PageServerLoad, EntryGenerator } from './$types';
 
 export const load: PageServerLoad = async ({ params, fetch, cookies }) => {
 	const client = createClient({ fetch, cookies });
 
-	const page = await client.getByUID('blog_post', params.uid);
+	const page = await client.getByUID('blog_post', params.uid).catch(() => null);
+	if (!page) {
+		throw error(404, 'Blog post not found');
+	}
 
 	// Fetch all blog posts sorted by date (descending)
 	const allPages = await client.getAllByType('blog_post', {
