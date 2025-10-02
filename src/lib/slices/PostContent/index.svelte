@@ -14,6 +14,14 @@
 	</div>
 {/snippet}
 
+{#snippet quoteContent(field: any)}
+	<div class="content mt-8 mb-4 px-6 text-black/85 text-pretty tracking-wide prose-headings:font-display-it prose-h1:h2 prose-h1:mb-4 prose-h1:text-primary-300 prose-h1:font-medium prose-h1:tracking-wider prose-h1:text-pretty prose-h2:text-2xl prose-h3:text-xl prose-h3:text-gray-900-100 prose-h4:text-lg prose-h5:font-medium prose-p:font-display prose-p:mb-6 prose-a:font-medium prose-a:hover:underline prose-a:text-primary-500 hover:prose-a:text-primary-400 prose-ul:font-display prose-ol:font-display prose-ul:text-left prose-ol:text-left prose-ul:ml-4 prose-ol:ml-4 prose-ul:my-4 prose-ol:my-4 prose-li:my-2 prose-ul:list-disc prose-ol:list-decimal prose-strong:font-medium prose-em:italic">
+		<div class="before:content-['“'] before:absolute before:-left-1 before:top-0 before:text-7xl before:text-primary-500 before:-z-30">
+			<PrismicRichText {field}/>				
+		</div>
+	</div>
+{/snippet}
+
 {#if slice.variation === 'specialPost'}
 	<section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
 		<div class="w-full max-w-4xl mx-auto">
@@ -39,25 +47,11 @@
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
 	<div class="w-full max-w-4xl mx-auto ">
 
-			<div class="quote w-full h-fit mt-30 relative ">
-				{#if isFilled.richText(slice.primary.quote)}					
-					<!-- Render content as HTML -->
-					<blockquote class="relative self-start font-medium-it text-2xl text-pretty leading-8 line-clamp-10 p-12 text-surface-900 rounded-lg">
-						<div>
-							<!-- <PrismicRichText field={slice.primary.quote}/> -->
-							{@render textContent(slice.primary.quote)}
-						</div>
-					</blockquote>
-				{/if}
-			</div>
-
-			<PrismicImage field={slice.primary.featured_image} class="w-full object-cover h-fit lg:h-[35dvh] lg:object-center mt-12 md:rounded-t-xl" />
+			<PrismicImage field={slice.primary.featured_image} class="w-full object-cover h-fit lg:h-[35dvh] lg:object-center mt-30 md:rounded-t-xl" />
 		
 			<div class="px-8 py-2 mb-12 bg-white/50 dark:bg-secondary-800/20">
 
 				<div class="h2 pt-8 font-display font-semibold text-black text-balance">{slice.primary.title}</div>
-
-				{@render textContent(slice.primary.content)}
 
 				{#each slice.primary.author as item }
 					{#if isFilled.image(item.avatar)}
@@ -67,6 +61,21 @@
 					</div>
 					{/if}
 				{/each}
+
+				<div class="quote w-full h-fit relative my-4">
+					{#if isFilled.richText(slice.primary.quote)}					
+						<!-- Render content as HTML -->
+						<blockquote class="relative self-start font-medium-it text-2xl text-pretty leading-8 line-clamp-10 text-surface-900">
+							<div>
+								<!-- <PrismicRichText field={slice.primary.quote}/> -->
+								{@render quoteContent(slice.primary.quote)}
+							</div>
+						</blockquote>
+					{/if}
+				</div>
+
+				{@render textContent(slice.primary.content)}
+
 			</div>
 		</div>
 </section>

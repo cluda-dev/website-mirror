@@ -11,8 +11,18 @@ export const load: PageServerLoad = async ({ params, fetch, cookies }) => {
 	}
 
 	// Fetch all blog posts sorted by date (descending)
+	// const allPages = await client.getAllByType('blog_post', {
+	// 	orderings: [{ field: 'my.blog_post.date', direction: 'desc' }]
+	// });
+
+	// Fetch all blog posts sorted by first_publication_date (descending)
+	// const allPages = await client.getAllByType('blog_post', {
+	// 	orderings: [{ field: 'document.first_publication_date', direction: 'desc' }]
+	// });
+
+	// Fetch all blog posts sorted by last_publication_date (ascending)
 	const allPages = await client.getAllByType('blog_post', {
-		orderings: [{ field: 'my.blog_post.date', direction: 'desc' }]
+		orderings: [{ field: 'document.last_publication_date', direction: 'asc' }]
 	});
 
 	const currentIndex = allPages.findIndex((p) => p.uid === params.uid);
