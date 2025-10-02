@@ -37,6 +37,13 @@ export const entries: EntryGenerator = async () => {
 	const pages = await client.getAllByType('blog_post');
 
 	return pages.map((page) => {
-		return { uid: page.uid, tags: page.tags || [] };
+		return {
+			uid: page.uid,
+			title: page.data.title || page.data.meta_title,
+			meta_title: page.data.meta_title || page.data.title,
+			meta_description: page.data.meta_description,
+			meta_image: page.data.meta_image,
+			tags: page.tags || []
+		};
 	});
 };
