@@ -13,30 +13,11 @@
 
 	// Check if the publication date is the same as the original publication date
 	const isUpdated = context.publicationDate !== context.originalPublicationDate;
-	// Function to render publication info
-	function publishedInfo(){
-		return isUpdated ? `Published on: ${new Date(context.originalPublicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })} Updated on: ${new Date(context.publicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })} by:` : `Published on: ${new Date(context.publicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })} by:`;
-	}
 
 </script>
 
 {#snippet postInfo()}
-<div class="grid md:flex justify-start items-center content-center gap-4 mt-4 md:mt-2">
-	<!-- Publication Date -->
-	{#if context.publicationDate}
-		<div>
-			<div class="text-sm text-black/60 font-display max-w-[24ch]">
-				<!-- Format date -->
-				<!-- {publishedInfo()} -->
-				{#if isUpdated}
-					<p class="italic">Published on: {new Date(context.originalPublicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })} <br/> <span class="font-medium-it"> Updated on: {new Date(context.publicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })} by: </span></p>
-				{:else}
-					<p class="italic ">Published on: {new Date(context.originalPublicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-				{/if}
-			</div>
-		</div>
-	{/if}
-
+<div class="grid md:flex justify-start items-center content-center gap-3 mt-4 md:mt-2">
 	<!-- Author Information -->
 	{#each slice.primary.author as item }
 		{#if isFilled.image(item.avatar)}
@@ -46,6 +27,21 @@
 		</div>
 		{/if}
 	{/each}	
+
+	<!-- Publication Date -->
+	{#if context.publicationDate}
+		<div class="post-date text-xs text-black/60 font-display max-w-[24ch] md:max-w-fit">
+			<!-- Format date -->
+			<!-- {publishedInfo()} -->
+			{#if isUpdated}
+				<p class="italic">Published on: {new Date(context.originalPublicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })} <br/> <span class="font-medium-it">Updated on: {new Date(context.publicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}</span></p>
+			{:else}
+				<p class="italic">Published on: {new Date(context.originalPublicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+			{/if}
+		</div>
+	{/if}
+
+	
 </div>
 	
 {/snippet}
