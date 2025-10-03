@@ -8,7 +8,10 @@
 	
 </script>
 
-<SliceZone slices={data.page.data.slices} {components} />
+<SliceZone slices={data.page.data.slices} {components} context={{ 
+	publicationDate: data.page.last_publication_date, 
+	originalPublicationDate: data.page.first_publication_date 
+}} />
 
 <!-- Pagination -->
 {#if data.nextPage || data.previousPage}
