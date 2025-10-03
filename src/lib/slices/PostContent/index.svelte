@@ -15,20 +15,25 @@
 	const isUpdated = context.publicationDate !== context.originalPublicationDate;
 	// Function to render publication info
 	function publishedInfo(){
-		return isUpdated ? `Updated on: ${new Date(context.publicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })} by:` : `Published on: ${new Date(context.publicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })} by:`;
+		return isUpdated ? `Published on: ${new Date(context.originalPublicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })} Updated on: ${new Date(context.publicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })} by:` : `Published on: ${new Date(context.publicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })} by:`;
 	}
 
 </script>
 
-{#snippet publishInfo()}
-<div class="grid md:flex justify-start items-center content-center gap-3 mt-4 md:mt-2">
+{#snippet postInfo()}
+<div class="grid md:flex justify-start items-center content-center gap-4 mt-4 md:mt-2">
 	<!-- Publication Date -->
 	{#if context.publicationDate}
 		<div>
-			<p class="text-sm text-black/60 font-display">
+			<div class="text-sm text-black/60 font-display max-w-[24ch]">
 				<!-- Format date -->
-				{publishedInfo()}
-			</p>
+				<!-- {publishedInfo()} -->
+				{#if isUpdated}
+					<p class="italic">Published on: {new Date(context.originalPublicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })} <br/> <span class="font-medium-it"> Updated on: {new Date(context.publicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })} by: </span></p>
+				{:else}
+					<p class="italic ">Published on: {new Date(context.originalPublicationDate).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+				{/if}
+			</div>
 		</div>
 	{/if}
 
@@ -66,7 +71,7 @@
 			
 				<div class="px-8 py-2 bg-white/50 dark:bg-secondary-800/20">
 					<div class="h2 pt-8 font-display font-semibold text-black text-balance">{slice.primary.title}</div>
-					{@render publishInfo()}
+					{@render postInfo()}
 
 					{@render textContent(slice.primary.content)}
 				</div>
@@ -83,7 +88,7 @@
 
 				<div class="h2 pt-8 font-display font-semibold text-black text-balance">{slice.primary.title}</div>
 
-				{@render publishInfo()}
+				{@render postInfo()}
 
 				<div class="quote w-full h-fit relative my-4">
 					{#if isFilled.richText(slice.primary.quote)}					
@@ -109,7 +114,7 @@
 		
 			<div class="px-8 py-2 mb-12 bg-white/50 dark:bg-secondary-800/20">
 				<div class="h2 pt-8 font-display font-semibold text-black text-balance">{slice.primary.title}</div>
-				{@render publishInfo()}
+				{@render postInfo()}
 
 				{@render textContent(slice.primary.content)}
 
