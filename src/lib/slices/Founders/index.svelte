@@ -14,8 +14,8 @@
 {/snippet}
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full max-w-7xl mx-auto h-fit pb-12">
-		<div class="pt-12 pb-4 px-4 md:px-0 text-center text-balance text-black">
+	<div class="w-full h-fit py-12 bg-surface-100">
+		<div class="max-w-7xl mx-auto pt-12 pb-4 px-4 md:px-0 text-center text-balance text-black">
 			{#if isFilled.keyText(slice.primary.title)}
 				<div class="h1">{slice.primary.title}</div>
 			{/if}
@@ -28,7 +28,7 @@
 				{@render bodyContent(slice.primary.description)}
 			</div>
 			{/if}
-			<div class="h1 py-6">Founders</div>
+			<div class="h2 py-6">Founders</div>
 		</div>
 
 		<div class="w-full max-w-lg lg:max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 p-6 md:py-4">

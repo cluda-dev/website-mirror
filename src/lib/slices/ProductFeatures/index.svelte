@@ -93,24 +93,27 @@
 			{#if isFilled.keyText(slice.primary.subtitle)}
 				<div class="h4 my-4 px-4 text-balance">{slice.primary.subtitle}</div>
 			{/if}
-			{#if isFilled.richText(slice.primary.description)}
-			<div class="my-4 lg:mb-8 max-w-[80ch] text-balance mx-auto font-display">
-				<!-- <PrismicRichText field={slice.primary.description} /> -->
-				{@render bodyContent(slice.primary.description)}
-			</div>
-			{/if}
-			{#if isFilled.link(slice.primary.cta) }
-                <PrismicLink field={slice.primary.cta} class="inline-flex px-6 py-1 mb-4 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-50 hover:text-white text-md rounded-full mx-auto transition-all duration-200" />
-				{#if isFilled.richText(slice.primary.cta_more_text)}
-					<div class="font-display tracking-wide text-balance px-6 -mt-8">{@render bodyContent(slice.primary.cta_more_text)}</div>
-				{/if}
-            {/if}
+			
 
 			{#if isFilled.image(slice.primary.featured_image)}
 			<div class="preview mt-8 md:px-8 lg:px-0">
 				<PrismicImage field={slice.primary.featured_image} class="rounded-xl object-cover" />
 			</div>
 			{/if}
+
+			{#if isFilled.richText(slice.primary.description)}
+			<div class="my-4 lg:mb-8 text-balance mx-auto font-display">
+				<!-- <PrismicRichText field={slice.primary.description} /> -->
+				{@render bodyContent(slice.primary.description)}
+			</div>
+			{/if}
+
+			{#if isFilled.link(slice.primary.cta) }
+                <PrismicLink field={slice.primary.cta} class="inline-flex px-6 py-1 mb-4 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-50 hover:text-white text-md rounded-full mx-auto transition-all duration-200" />
+				{#if isFilled.richText(slice.primary.cta_more_text)}
+					<div class="font-display tracking-wide text-balance px-6 -mt-8">{@render bodyContent(slice.primary.cta_more_text)}</div>
+				{/if}
+            {/if}
 		</div>
 	</div>
 </section>
