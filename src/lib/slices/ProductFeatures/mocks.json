@@ -61,6 +61,17 @@
 					"url": "http://twitter.com",
 					"text": "pure"
 				}
+			},
+			"cta_more_text": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Officia consectetur pariatur amet veniam proident qui eu est deserunt aute. Consectetur ipsum excepteur exercitation ut anim id dolore."
+						}
+					}
+				]
 			}
 		},
 		"items": []
@@ -217,8 +228,8 @@
 				}
 			},
 			"cta": {
-				"__TYPE__": "LinkContent",
 				"key": "36378c29-6200-4f4e-bd47-1eca248837b3",
+				"__TYPE__": "LinkContent",
 				"value": {
 					"__TYPE__": "ExternalLink",
 					"url": "http://google.com",
@@ -283,6 +294,26 @@
 						"type": "paragraph",
 						"content": {
 							"text": "In et ut ad veniam aliqua Lorem ea nisi."
+						}
+					}
+				]
+			},
+			"cta": {
+				"key": "15fc1984-671c-45eb-b9d4-85e8e7ea6485",
+				"__TYPE__": "LinkContent",
+				"value": {
+					"__TYPE__": "ExternalLink",
+					"url": "https://slicemachine.dev",
+					"text": "farmer"
+				}
+			},
+			"cta_more_text": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Excepteur velit consectetur Lorem esse dolor eiusmod reprehenderit voluptate non. Consequat non laboris minim ullamco deserunt sit. Eu aliqua pariatur nulla consectetur in ullamco ut duis deserunt amet pariatur."
 						}
 					}
 				]

@@ -1707,6 +1707,16 @@ export interface ProductFeaturesSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/link
 	 */
 	cta: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+
+	/**
+	 * CTA More Text field in *ProductFeatures → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.default.primary.cta_more_text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	cta_more_text: prismic.RichTextField;
 }
 
 /**
@@ -1921,6 +1931,26 @@ export interface ProductFeaturesSliceDarkPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/image
 	 */
 	featured_image: prismic.ImageField<never>;
+
+	/**
+	 * CTA field in *ProductFeatures → Dark → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.dark.primary.cta
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	cta: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+
+	/**
+	 * CTA More Text field in *ProductFeatures → Dark → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.dark.primary.cta_more_text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	cta_more_text: prismic.RichTextField;
 }
 
 /**

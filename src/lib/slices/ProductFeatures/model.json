@@ -55,6 +55,15 @@
             "allowText": true,
             "repeat": false
           }
+        },
+        "cta_more_text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "CTA More Text",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "strong,em,hyperlink"
+          }
         }
       },
       "items": {}
@@ -226,6 +235,26 @@
             "label": "Featured Image",
             "constraint": {},
             "thumbnails": []
+          }
+        },
+        "cta": {
+          "type": "Link",
+          "config": {
+            "label": "CTA",
+            "placeholder": "",
+            "select": null,
+            "allowTargetBlank": true,
+            "allowText": true,
+            "repeat": false
+          }
+        },
+        "cta_more_text": {
+          "type": "StructuredText",
+          "config": {
+            "label": "CTA More Text",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "strong,em,hyperlink"
           }
         }
       },

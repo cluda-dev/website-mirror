@@ -69,7 +69,10 @@
 			{/if}
 
 			{#if isFilled.link(slice.primary.cta) }
-                <PrismicLink field={slice.primary.cta} class="inline-flex px-6 py-1 mt-12 mb-8 lg:mb-6 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-50 hover:text-white text-md rounded-full mx-auto transition-all duration-200" />
+                <PrismicLink field={slice.primary.cta} class="inline-flex px-6 py-1 mb-4 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-50 hover:text-white text-md rounded-full mx-auto transition-all duration-200" />
+				{#if isFilled.richText(slice.primary.cta_more_text)}
+					<div class="font-display tracking-wide text-balance px-6 -mt-8">{@render bodyContent(slice.primary.cta_more_text)}</div>
+				{/if}
             {/if}
 
 			{#if isFilled.image(slice.primary.featured_image)}
@@ -97,7 +100,10 @@
 			</div>
 			{/if}
 			{#if isFilled.link(slice.primary.cta) }
-                <PrismicLink field={slice.primary.cta} class="inline-flex px-6 py-1 mt-12 mb-8 lg:mb-6 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-50 hover:text-white text-md rounded-full mx-auto transition-all duration-200" />
+                <PrismicLink field={slice.primary.cta} class="inline-flex px-6 py-1 mb-4 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-50 hover:text-white text-md rounded-full mx-auto transition-all duration-200" />
+				{#if isFilled.richText(slice.primary.cta_more_text)}
+					<div class="font-display tracking-wide text-balance px-6 -mt-8">{@render bodyContent(slice.primary.cta_more_text)}</div>
+				{/if}
             {/if}
 
 			{#if isFilled.image(slice.primary.featured_image)}
