@@ -89,6 +89,17 @@
 						]
 					}
 				]
+			},
+			"after_founders": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Officia ut consequat dolore proident officia excepteur. Anim reprehenderit anim culpa do Lorem dolore proident et."
+						}
+					}
+				]
 			}
 		},
 		"items": []

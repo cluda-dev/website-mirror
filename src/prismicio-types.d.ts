@@ -817,6 +817,16 @@ export interface FoundersSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
 	 */
 	founders: prismic.GroupField<Simplify<FoundersSliceDefaultPrimaryFoundersItem>>;
+
+	/**
+	 * After Founders field in *Founders → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: founders.default.primary.after_founders
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	after_founders: prismic.RichTextField;
 }
 
 /**
