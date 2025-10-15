@@ -79,5 +79,19 @@
 		</div>
 		{/if}
 
+		<div class="max-w-7xl mx-auto pt-6 pb-4 px-4 md:px-0 text-center text-balance text-black">
+			<div class="h2">Ready to save hours this week?</div>
+			<div class="mt-8">
+				<!-- Button -->
+				<a href="https://app.cluda.ai/signup" target="_self">
+					<div class="feature_cta inline-flex px-8 py-1 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-500 text-md rounded-full mx-auto">
+					Get Started
+					</div>
+				</a>
+				<div class="font-display tracking-wide text-balance px-6 mt-4">100 credits <strong>on us</strong>.</div>
+			</div>
+
+		</div>
+
 	</div>
 </section>
