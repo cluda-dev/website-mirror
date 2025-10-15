@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ArrowRight } from '@lucide/svelte';
 	import { isFilled, type Content } from '@prismicio/client';
-	import { PrismicImage, PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
+	import { PrismicImage, PrismicLink, PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
 	import FeaturesGrid from './FeaturesGrid.svelte';
 	import FeaturesGridRtl from './FeaturesGridRtl.svelte';
 
@@ -68,6 +68,10 @@
 			</div>
 			{/if}
 
+			{#if isFilled.link(slice.primary.cta) }
+                <PrismicLink field={slice.primary.cta} class="inline-flex px-6 py-1 mt-12 mb-8 lg:mb-6 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-50 hover:text-white text-md rounded-full mx-auto transition-all duration-200" />
+            {/if}
+
 			{#if isFilled.image(slice.primary.featured_image)}
 			<div class="preview mt-8 md:px-8 lg:px-0">
 				<PrismicImage field={slice.primary.featured_image} class="rounded-xl object-cover" />
@@ -92,6 +96,9 @@
 				{@render bodyContent(slice.primary.description)}
 			</div>
 			{/if}
+			{#if isFilled.link(slice.primary.cta) }
+                <PrismicLink field={slice.primary.cta} class="inline-flex px-6 py-1 mt-12 mb-8 lg:mb-6 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-50 hover:text-white text-md rounded-full mx-auto transition-all duration-200" />
+            {/if}
 
 			{#if isFilled.image(slice.primary.featured_image)}
 			<div class="preview mt-8 md:px-8 lg:px-0">

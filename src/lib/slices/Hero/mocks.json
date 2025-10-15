@@ -18,6 +18,37 @@
 						}
 					}
 				]
+			},
+			"subtitle": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Officia quis cupidatat officia occaecat est excepteur."
+						}
+					}
+				]
+			},
+			"cta": {
+				"key": "849856f4-6bfc-4911-954e-d7305ab70f0a",
+				"__TYPE__": "LinkContent",
+				"value": {
+					"__TYPE__": "ExternalLink",
+					"url": "https://slicemachine.dev",
+					"text": "coast"
+				}
+			},
+			"description": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Dolore aute do id exercitation. Commodo fugiat aute ex ad sit cupidatat cillum elit."
+						}
+					}
+				]
 			}
 		},
 		"items": []

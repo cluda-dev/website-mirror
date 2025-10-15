@@ -1,6 +1,7 @@
 <script>
-	import { PrismicRichText } from "@prismicio/svelte";
+	import { isFilled } from "@prismicio/client";
 	import Teaser from "./Teaser.svelte";
+	import { PrismicLink, PrismicRichText } from "@prismicio/svelte";
 
 
     let {slice} = $props();
@@ -16,9 +17,17 @@
     <!-- Hero Copy -->
     <div class="w-full bg-black text-surface-50 py-6">
         <div class="grid max-w-4xl mx-auto text-center px-4 py-12">
-            <div class="h1 text-balance">Cluda turns hours of policy review into minutes — <em>with precision you can trust.</em></div>
-            <button class="inline-flex px-6 py-1 mt-12 mb-8 lg:mb-6 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-50 hover:text-white text-md rounded-full mx-auto transition-all duration-200">Get Started</button>
-            <div class="text-sm font-display tracking-wide text-balance px-6">Your first 100 credits cover up to <span class="font-medium">25 policy comparisons</span>.</div>
+            {#if isFilled.richText(slice.primary.subtitle)}
+                <div class="h1 text-balance"><PrismicRichText field={slice.primary.subtitle} /></div>
+            {/if}
+
+            {#if isFilled.link(slice.primary.cta) }
+                <PrismicLink field={slice.primary.cta} class="inline-flex px-6 py-1 mt-12 mb-8 lg:mb-6 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-50 hover:text-white text-md rounded-full mx-auto transition-all duration-200" />
+            {/if}
+            
+            {#if isFilled.richText(slice.primary.description)}
+                <div class="text-sm font-display tracking-wide text-balance px-6"><PrismicRichText field={slice.primary.description} /></div>
+            {/if}
         </div>
     </div>
 

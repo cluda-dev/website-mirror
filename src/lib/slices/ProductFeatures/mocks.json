@@ -52,6 +52,15 @@
 						}
 					}
 				]
+			},
+			"cta": {
+				"key": "5fc89ace-5f42-47fd-83fa-43ae6e063d2e",
+				"__TYPE__": "LinkContent",
+				"value": {
+					"__TYPE__": "ExternalLink",
+					"url": "http://twitter.com",
+					"text": "pure"
+				}
 			}
 		},
 		"items": []
@@ -122,6 +131,15 @@
 					"size": "0",
 					"text": "bicycle"
 				}
+			},
+			"cta": {
+				"key": "0a7637c0-c7c7-4ac5-b14a-efbdfae45b12",
+				"__TYPE__": "LinkContent",
+				"value": {
+					"__TYPE__": "ExternalLink",
+					"url": "http://google.com",
+					"text": "lesson"
+				}
 			}
 		},
 		"items": [
@@ -186,8 +204,8 @@
 				]
 			},
 			"featured_video": {
-				"__TYPE__": "LinkContent",
 				"key": "3732972a-f8ac-4913-baee-b7d8d2d9cf78",
+				"__TYPE__": "LinkContent",
 				"value": {
 					"__TYPE__": "FileLink",
 					"id": "mock_Media_link",
@@ -196,6 +214,15 @@
 					"url": "https://source.unsplash.com/daily",
 					"size": "0",
 					"text": "yet"
+				}
+			},
+			"cta": {
+				"__TYPE__": "LinkContent",
+				"key": "36378c29-6200-4f4e-bd47-1eca248837b3",
+				"value": {
+					"__TYPE__": "ExternalLink",
+					"url": "http://google.com",
+					"text": "soon"
 				}
 			}
 		},

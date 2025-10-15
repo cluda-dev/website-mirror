@@ -32,7 +32,7 @@
 
 		<div class="w-full max-w-lg lg:max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 p-6 md:py-4">
 			{#each slice.primary.founders as founder }
-			<div class="founder card group p-4 bg-black text-surface-600">
+			<!-- <div class="founder card group p-4 bg-black text-surface-600">
 				{#if isFilled.image(founder.avatar) }
 					<PrismicImage field={founder.avatar} class="mx-auto mb-4 w-full h-fit rounded-md" />
 				{/if}
@@ -47,6 +47,25 @@
 					<PrismicRichText field={founder.quote} />
 				</div>
 				{/if}
+			</div> -->
+			
+			<div class="founder card group grid grid-cols-3 p-4 bg-black text-surface-600">
+				{#if isFilled.image(founder.avatar) }
+					<PrismicImage field={founder.avatar} class="w-full h-fit rounded-md" />
+				{/if}
+				<div class="col-span-2 pl-4">
+					{#if isFilled.keyText(founder.name) }
+						<div class="h3 lg:h4 text-surface-50">{founder.name}</div>
+					{/if}
+					{#if isFilled.keyText(founder.position) }
+						<div class="h6 text-sm text-primary-300">{founder.position}</div>
+					{/if}
+					{#if isFilled.richText(founder.quote) }
+					<div class="text-sm pt-2 text-pretty line-clamp-3 overflow-hidden">
+						<PrismicRichText field={founder.quote} />
+					</div>
+					{/if}
+				</div>
 			</div>
 			{/each}
 		</div>

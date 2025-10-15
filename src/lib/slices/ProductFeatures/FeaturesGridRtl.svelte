@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { isFilled, type Content } from '@prismicio/client';
-	import { PrismicImage, PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
+	import { PrismicImage, PrismicLink, PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
 
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
@@ -95,14 +95,17 @@
             <div class="md:text-right text-surface-500">
                 <!-- Text -->
                 {@render textContent()}
-                <div class="feature_cta md:place-self-end">
-                    <!-- Button -->
-                    <a href="https://app.cluda.ai/signup" target="_self">
-                        <div class="inline-flex px-8 py-1 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-500 text-md rounded-full mx-auto">
-                            Get Started
-                        </div>
-                    </a>
-                </div>
+				{#if isFilled.link(data.primary.cta) }
+					<div class="feature_cta md:place-self-end">
+					<!-- Button -->
+					<!-- <a href="https://app.cluda.ai/signup" target="_self">
+						<div class="inline-flex px-8 py-1 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-500 text-md rounded-full mx-auto">
+							Get Started
+						</div>
+					</a> -->
+						<PrismicLink field={data.primary.cta} class="inline-flex px-6 py-1 mt-12 mb-8 lg:mb-6 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-50 hover:text-white text-md rounded-full mx-auto transition-all duration-200" />
+					</div>
+				{/if}
             </div>
         </div>  
     </div>
