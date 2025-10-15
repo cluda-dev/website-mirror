@@ -31,7 +31,7 @@
 			<div class="h2 py-6">Founders</div>
 		</div>
 
-		<div class="w-full max-w-lg lg:max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 p-6 md:py-4">
+		<div class="w-full max-w-lg lg:max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 p-6 md:py-4">
 			{#each slice.primary.founders as founder }
 			<!-- <div class="founder card group p-4 bg-black text-surface-600">
 				{#if isFilled.image(founder.avatar) }
@@ -56,7 +56,7 @@
 				{/if}
 				<div class="col-span-2 pl-4">
 					{#if isFilled.keyText(founder.name) }
-						<div class="h3 lg:h4 text-surface-50">{founder.name}</div>
+						<div class="h3 lg:h4 text-white">{founder.name}</div>
 					{/if}
 					{#if isFilled.keyText(founder.position) }
 						<div class="h6 text-sm text-primary-300">{founder.position}</div>
@@ -84,7 +84,7 @@
 			<div class="mt-8">
 				<!-- Button -->
 				<a href="https://app.cluda.ai/signup" target="_self">
-					<div class="feature_cta inline-flex px-8 py-1 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-500 text-md rounded-full mx-auto">
+					<div class="feature_cta inline-flex px-8 py-1 min-w-fit bg-primary-600 hover:bg-primary-500 text-surface-50 hover:text-white text-md rounded-full mx-auto transition-all duration-200">
 					Get Started
 					</div>
 				</a>
