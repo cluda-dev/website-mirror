@@ -254,4 +254,9 @@
         pointer-events: none;
         z-index: 5;
     }
+
+	.logo #teaser_c, .logo #teaser_line, .logo #teaser_dot, .slogan {
+		opacity: 0;
+		will-change: transform, opacity;
+	}
 </style>
