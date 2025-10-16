@@ -14,7 +14,7 @@
 {/snippet}
 
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full bg-black py-12">
+	<div class="w-full bg-black/85 py-12">
 		<div class="max-w-6xl mx-auto pt-6 px-6 xl:px-0">
 			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 text-center lg:text-left">
 				<div class="lg:col-span-5">

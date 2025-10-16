@@ -2149,13 +2149,92 @@ export type ProductFeaturesSliceDark = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *ProductFeatures → Header → Primary*
+ */
+export interface ProductFeaturesSliceHeaderPrimary {
+	/**
+	 * Title field in *ProductFeatures → Header → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.header.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	title: prismic.RichTextField;
+
+	/**
+	 * Subtitle field in *ProductFeatures → Header → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.header.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	subtitle: prismic.KeyTextField;
+
+	/**
+	 * Description field in *ProductFeatures → Header → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.header.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * Featured Image field in *ProductFeatures → Header → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.header.primary.featured_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	featured_image: prismic.ImageField<never>;
+
+	/**
+	 * CTA field in *ProductFeatures → Header → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.header.primary.cta
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	cta: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+
+	/**
+	 * CTA More Text field in *ProductFeatures → Header → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: product_features.header.primary.cta_more_text
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	cta_more_text: prismic.RichTextField;
+}
+
+/**
+ * Header variation for ProductFeatures Slice
+ *
+ * - **API ID**: `header`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ProductFeaturesSliceHeader = prismic.SharedSliceVariation<
+	'header',
+	Simplify<ProductFeaturesSliceHeaderPrimary>,
+	never
+>;
+
+/**
  * Slice variation for *ProductFeatures*
  */
 type ProductFeaturesSliceVariation =
 	| ProductFeaturesSliceDefault
 	| ProductFeaturesSliceGridLeft
 	| ProductFeaturesSliceGridRight
-	| ProductFeaturesSliceDark;
+	| ProductFeaturesSliceDark
+	| ProductFeaturesSliceHeader;
 
 /**
  * ProductFeatures Shared Slice
@@ -2872,11 +2951,13 @@ declare module '@prismicio/client' {
 			ProductFeaturesSliceGridLeftPrimary,
 			ProductFeaturesSliceGridRightPrimary,
 			ProductFeaturesSliceDarkPrimary,
+			ProductFeaturesSliceHeaderPrimary,
 			ProductFeaturesSliceVariation,
 			ProductFeaturesSliceDefault,
 			ProductFeaturesSliceGridLeft,
 			ProductFeaturesSliceGridRight,
 			ProductFeaturesSliceDark,
+			ProductFeaturesSliceHeader,
 			RichTextSlice,
 			RichTextSliceDefaultPrimary,
 			RichTextSliceVariation,
