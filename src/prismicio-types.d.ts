@@ -587,9 +587,70 @@ export type AboutGridSliceBgImage = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *AboutGrid → Centered With Green Subtitle → Primary*
+ */
+export interface AboutGridSliceCenteredWgSPrimary {
+	/**
+	 * Title field in *AboutGrid → Centered With Green Subtitle → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about_grid.centeredWgS.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *AboutGrid → Centered With Green Subtitle → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about_grid.centeredWgS.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	subtitle: prismic.RichTextField;
+
+	/**
+	 * Description field in *AboutGrid → Centered With Green Subtitle → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about_grid.centeredWgS.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * BG Image field in *AboutGrid → Centered With Green Subtitle → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about_grid.centeredWgS.primary.bg_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	bg_image: prismic.ImageField<never>;
+}
+
+/**
+ * Centered With Green Subtitle variation for AboutGrid Slice
+ *
+ * - **API ID**: `centeredWgS`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type AboutGridSliceCenteredWgS = prismic.SharedSliceVariation<
+	'centeredWgS',
+	Simplify<AboutGridSliceCenteredWgSPrimary>,
+	never
+>;
+
+/**
  * Slice variation for *AboutGrid*
  */
-type AboutGridSliceVariation = AboutGridSliceDefault | AboutGridSliceBgImage;
+type AboutGridSliceVariation =
+	| AboutGridSliceDefault
+	| AboutGridSliceBgImage
+	| AboutGridSliceCenteredWgS;
 
 /**
  * AboutGrid Shared Slice
@@ -2750,9 +2811,11 @@ declare module '@prismicio/client' {
 			AboutGridSlice,
 			AboutGridSliceDefaultPrimary,
 			AboutGridSliceBgImagePrimary,
+			AboutGridSliceCenteredWgSPrimary,
 			AboutGridSliceVariation,
 			AboutGridSliceDefault,
 			AboutGridSliceBgImage,
+			AboutGridSliceCenteredWgS,
 			BrokerRegistrationSlice,
 			BrokerRegistrationSliceDefaultPrimary,
 			BrokerRegistrationSliceVariation,
