@@ -15,13 +15,16 @@
 
 {#if slice.variation === 'bgImage' }
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full mx-auto h-fit pt-6 pb-12">
+	<div class="w-full mx-auto h-fit lg:pt-6 lg:pb-12">
 	{#if isFilled.image(slice.primary.bg_image)}
-	<div class="relative w-full h-full py-28 overflow-hidden">
+	<div class="relative w-full h-full py-12 lg:py-28 overflow-hidden">
 		<img src={slice.primary.bg_image.url} alt={slice.primary.bg_image.alt ?? ''} class="absolute top-0 left-0 w-fit h-full object-cover -z-10 hidden lg:block" />
+		<div class="w-full h-full lg:hidden p-4">
+			<PrismicImage field={slice.primary.bg_image} class="rounded-lg object-cover aspect-square" />
+		</div>
 		<div class="bg-surface-500 absolute top-0 left-0 w-full h-full -z-20"></div>
 
-		<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center h-full px-6 lg:px-0">
+		<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center h-full px-6 lg:px-0 text-center lg:text-left">
 				<div class="lg:col-span-7">
 				</div>
 				<div class="lg:col-span-5 lg:place-self-center text-black">
@@ -75,8 +78,8 @@
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
 	<div class="w-full max-w-7xl mx-auto h-fit pt-6 pb-16">
 		<div class="py-8 px-6 xl:px-0 text-black">
-			<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-				<div class="lg:col-span-8">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 text-center lg:text-left">
+				<div class="lg:col-span-7">
 					{#if isFilled.keyText(slice.primary.title)}
 						<div class="h1 text-balance">{slice.primary.title}</div>
 					{/if}
@@ -84,9 +87,9 @@
 						<div class="h4 mt-4 text-primary-500 prose-em:font-medium-it"><PrismicRichText field={slice.primary.subtitle} /></div>
 					{/if}
 				</div>
-				<div class="lg:col-span-4 lg:place-self-center">
+				<div class="lg:col-span-5 lg:place-self-center">
 					{#if isFilled.richText(slice.primary.description)}
-						<div class="text-pretty font-display leading-6">
+						<div class="text-pretty text-lg font-display leading-7">
 							<PrismicRichText field={slice.primary.description} />
 						</div>
 					{/if}

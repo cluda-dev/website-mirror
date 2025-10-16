@@ -16,8 +16,8 @@
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
 	<div class="w-full bg-black py-12">
 		<div class="max-w-6xl mx-auto pt-6 px-6 xl:px-0">
-			<div class="grid lg:grid-cols-12 gap-12">
-				<div class="col-span-5">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 text-center lg:text-left">
+				<div class="lg:col-span-5">
 					{#if isFilled.keyText(slice.primary.title)}
 						<div class="h1 leading-12 text-balance text-white">{slice.primary.title}</div>
 					{/if}
@@ -25,9 +25,9 @@
 						<div class="my-4 text-xl text-balance uppercase font-medium text-primary-500">{slice.primary.subtitle}</div>
 					{/if}
 				</div>
-				<div class="col-span-7 lg:place-self-end">
+				<div class="lg:col-span-7 lg:place-self-end">
 					{#if isFilled.richText(slice.primary.description)}
-					<div class="text-white max-w-[50ch]">
+					<div class="text-white max-w-[50ch] mx-auto">
 						{@render bodyContent(slice.primary.description)}
 					</div>
 					{/if}

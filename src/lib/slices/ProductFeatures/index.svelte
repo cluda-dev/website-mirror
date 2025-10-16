@@ -96,8 +96,12 @@
 			
 
 			{#if isFilled.image(slice.primary.featured_image)}
-			<div class="preview py-8 md:px-8 lg:px-0">
+			<div class="preview py-8 md:px-8 lg:px-0 hidden lg:block">
 				<PrismicImage field={slice.primary.featured_image} class="rounded-xl object-cover" />
+			</div>
+
+			<div class="w-full h-full lg:hidden p-4">
+				<PrismicImage field={slice.primary.featured_image} class="rounded-lg object-cover aspect-square" />
 			</div>
 			{/if}
 
