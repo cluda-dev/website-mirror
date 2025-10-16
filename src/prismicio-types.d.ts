@@ -322,6 +322,7 @@ export type MainNavDocument<Lang extends string = string> = prismic.PrismicDocum
 >;
 
 type PageDocumentDataSlicesSlice =
+	| AboutGridSlice
 	| SpecialFeaturesSlice
 	| FeaturedVideoSlice
 	| ImageBlockSlice
@@ -478,6 +479,68 @@ export type AllDocumentTypes =
 	| MainNavDocument
 	| PageDocument
 	| ProjectsDocument;
+
+/**
+ * Primary content in *AboutGrid → Default → Primary*
+ */
+export interface AboutGridSliceDefaultPrimary {
+	/**
+	 * Title field in *AboutGrid → Default → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about_grid.default.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *AboutGrid → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about_grid.default.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	subtitle: prismic.RichTextField;
+
+	/**
+	 * Description field in *AboutGrid → Default → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about_grid.default.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+}
+
+/**
+ * Default variation for AboutGrid Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type AboutGridSliceDefault = prismic.SharedSliceVariation<
+	'default',
+	Simplify<AboutGridSliceDefaultPrimary>,
+	never
+>;
+
+/**
+ * Slice variation for *AboutGrid*
+ */
+type AboutGridSliceVariation = AboutGridSliceDefault;
+
+/**
+ * AboutGrid Shared Slice
+ *
+ * - **API ID**: `about_grid`
+ * - **Description**: AboutGrid
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type AboutGridSlice = prismic.SharedSlice<'about_grid', AboutGridSliceVariation>;
 
 /**
  * Primary content in *BrokerRegistration → Default → Primary*
@@ -2626,6 +2689,10 @@ declare module '@prismicio/client' {
 			ProjectsDocumentData,
 			ProjectsDocumentDataSlicesSlice,
 			AllDocumentTypes,
+			AboutGridSlice,
+			AboutGridSliceDefaultPrimary,
+			AboutGridSliceVariation,
+			AboutGridSliceDefault,
 			BrokerRegistrationSlice,
 			BrokerRegistrationSliceDefaultPrimary,
 			BrokerRegistrationSliceVariation,

@@ -27,6 +27,9 @@
 				"fieldset": "Slice Zone",
 				"config": {
 					"choices": {
+						"about_grid": {
+							"type": "SharedSlice"
+						},
 						"special_features": {
 							"type": "SharedSlice"
 						},

@@ -15,7 +15,7 @@
     </div>
     
     <!-- Hero Copy -->
-    <div class="w-full bg-black text-surface-50 py-6">
+    <!-- <div class="w-full bg-black text-surface-50 py-6">
         <div class="grid max-w-4xl mx-auto text-center px-4 py-12">
             {#if isFilled.richText(slice.primary.subtitle)}
                 <div class="h1 text-balance"><PrismicRichText field={slice.primary.subtitle} /></div>
@@ -29,7 +29,7 @@
                 <div class="text-sm font-display tracking-wide text-balance px-6"><PrismicRichText field={slice.primary.description} /></div>
             {/if}
         </div>
-    </div>
+    </div> -->
 
 </div>
 

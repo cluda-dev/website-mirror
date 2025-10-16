@@ -1,0 +1,36 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"title": {
+				"__TYPE__": "FieldContent",
+				"value": "bad",
+				"type": "Text"
+			},
+			"subtitle": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Officia excepteur commodo excepteur fugiat consequat consequat pariatur culpa sunt. Do sunt minim enim sit."
+						}
+					}
+				]
+			},
+			"description": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Veniam eu nulla culpa veniam tempor fugiat nostrud ex nostrud est. Nostrud ut magna Lorem mollit laboris Lorem."
+						}
+					}
+				]
+			}
+		},
+		"items": []
+	}
+]
