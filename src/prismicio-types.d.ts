@@ -529,9 +529,67 @@ export type AboutGridSliceDefault = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *AboutGrid → BGImage → Primary*
+ */
+export interface AboutGridSliceBgImagePrimary {
+	/**
+	 * Title field in *AboutGrid → BGImage → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about_grid.bgImage.primary.title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+
+	/**
+	 * Subtitle field in *AboutGrid → BGImage → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about_grid.bgImage.primary.subtitle
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	subtitle: prismic.RichTextField;
+
+	/**
+	 * Description field in *AboutGrid → BGImage → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about_grid.bgImage.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+
+	/**
+	 * BG Image field in *AboutGrid → BGImage → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: about_grid.bgImage.primary.bg_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	bg_image: prismic.ImageField<never>;
+}
+
+/**
+ * BGImage variation for AboutGrid Slice
+ *
+ * - **API ID**: `bgImage`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type AboutGridSliceBgImage = prismic.SharedSliceVariation<
+	'bgImage',
+	Simplify<AboutGridSliceBgImagePrimary>,
+	never
+>;
+
+/**
  * Slice variation for *AboutGrid*
  */
-type AboutGridSliceVariation = AboutGridSliceDefault;
+type AboutGridSliceVariation = AboutGridSliceDefault | AboutGridSliceBgImage;
 
 /**
  * AboutGrid Shared Slice
@@ -2691,8 +2749,10 @@ declare module '@prismicio/client' {
 			AllDocumentTypes,
 			AboutGridSlice,
 			AboutGridSliceDefaultPrimary,
+			AboutGridSliceBgImagePrimary,
 			AboutGridSliceVariation,
 			AboutGridSliceDefault,
+			AboutGridSliceBgImage,
 			BrokerRegistrationSlice,
 			BrokerRegistrationSliceDefaultPrimary,
 			BrokerRegistrationSliceVariation,
