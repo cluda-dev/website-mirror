@@ -29,7 +29,7 @@
 						<div class="h1 text-balance">{slice.primary.title}</div>
 					{/if}
 					{#if isFilled.richText(slice.primary.subtitle)}
-						<div class="h5 my-4 text-balance"><PrismicRichText field={slice.primary.subtitle} /></div>
+						<div class="h4 my-4 max-w-[28ch]"><PrismicRichText field={slice.primary.subtitle} /></div>
 					{/if}
 					{#if isFilled.richText(slice.primary.description)}
 						<div class="h6 text-pretty font-display leading-6 text-primary-500 prose-em:font-medium-it">
@@ -73,7 +73,7 @@
 </section>
 {:else}
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full max-w-7xl mx-auto h-fit pt-6 pb-12">
+	<div class="w-full max-w-7xl mx-auto h-fit pt-6 pb-16">
 		<div class="py-8 px-6 xl:px-0 text-black">
 			<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
 				<div class="lg:col-span-8">
