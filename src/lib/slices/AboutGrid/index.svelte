@@ -17,10 +17,10 @@
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
 	<div class="w-full mx-auto h-fit lg:pt-6 lg:pb-12">
 	{#if isFilled.image(slice.primary.bg_image)}
-	<div class="relative w-full h-full py-12 lg:py-28 overflow-hidden">
+	<div class="relative w-full h-full pb-12 lg:py-28 overflow-hidden">
 		<img src={slice.primary.bg_image.url} alt={slice.primary.bg_image.alt ?? ''} class="absolute top-0 left-0 w-fit h-full object-cover -z-10 hidden lg:block" />
-		<div class="w-full h-full lg:hidden p-4">
-			<PrismicImage field={slice.primary.bg_image} class="rounded-lg object-cover aspect-square" />
+		<div class="w-full h-full lg:hidden">
+			<PrismicImage field={slice.primary.bg_image} class="object-cover mb-4" />
 		</div>
 		<div class="bg-surface-500 absolute top-0 left-0 w-full h-full -z-20"></div>
 
@@ -48,7 +48,7 @@
 
 {:else if slice.variation === 'centeredWgS' }
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<div class="w-full max-w-7xl mx-auto h-fit pb-6">
+	<div class="w-full max-w-7xl mx-auto h-fit py-6">
 		<div class="py-8 px-4 md:px-0 text-center text-balance text-black">
 			{#if isFilled.keyText(slice.primary.title)}
 			<div class="h1">{slice.primary.title}</div>
