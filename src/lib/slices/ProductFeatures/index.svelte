@@ -99,7 +99,7 @@
 			<div class="relative preview py-8 md:px-8 lg:px-0">
 				<!-- Centered text over image -->
 				<div class="absolute inset-0 flex items-center justify-center">
-					<p class="text-xl text-white tracking-wide font-medium">the ai built <em>by</em> brokers <em>for</em> brokers</p>
+					<p class="px-4 text-2xl lg:text-xl text-white tracking-wide font-medium">the ai built <em>by</em> brokers <em>for</em> brokers</p>
 				</div>
 				<PrismicImage field={slice.primary.featured_image} class="h-90 rounded-xl object-cover" />
 			</div>

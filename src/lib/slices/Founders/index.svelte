@@ -16,10 +16,10 @@
 <section data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
 	<div class="w-full bg-black/85 py-12">
 		<div class="max-w-6xl mx-auto pt-6 px-6 xl:px-0">
-			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 text-center lg:text-left">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 text-center lg:text-left">
 				<div class="lg:col-span-5">
 					{#if isFilled.keyText(slice.primary.title)}
-						<div class="h1 leading-12 text-balance text-white">{slice.primary.title}</div>
+						<div class="h1 lg:leading-12 text-balance text-white">{slice.primary.title}</div>
 					{/if}
 					{#if isFilled.keyText(slice.primary.subtitle)}
 						<div class="my-4 text-xl text-balance uppercase font-medium text-primary-500">{slice.primary.subtitle}</div>
@@ -37,7 +37,7 @@
 
 			<div class="grid md:grid-cols-2 gap-12 lg:gap-24 py-12">
 				{#each slice.primary.founders as founder }
-					<div class="founder group grid grid-cols-3 text-white">
+					<div class="founder group grid grid-cols-3 gap-2 text-white min-h-[170px]">
 						{#if isFilled.image(founder.avatar) }
 							<PrismicImage field={founder.avatar} class="w-fit h-full object-cover rounded-md" />
 						{/if}
