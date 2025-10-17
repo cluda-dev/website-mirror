@@ -41,7 +41,7 @@
 						{#if isFilled.image(founder.avatar) }
 							<PrismicImage field={founder.avatar} class="w-fit h-full object-cover rounded-md" />
 						{/if}
-						<div class="col-span-2 pl-4">
+						<div class="col-span-2 pl-4 -mt-1 ">
 							{#if isFilled.keyText(founder.name) }
 								<div class="h3 lg:h4 text-white">{founder.name}</div>
 							{/if}
