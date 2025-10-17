@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { isFilled, type Content } from '@prismicio/client';
-	import { PrismicImage, PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
+	import { PrismicImage, PrismicLink, PrismicRichText, type SliceComponentProps } from '@prismicio/svelte';
 
 	type Props = SliceComponentProps<Content.FoundersSlice>;
 
@@ -39,7 +39,7 @@
 				{#each slice.primary.founders as founder }
 					<div class="founder group grid grid-cols-3 text-white">
 						{#if isFilled.image(founder.avatar) }
-							<PrismicImage field={founder.avatar} class="w-full h-fit rounded-md" />
+							<PrismicImage field={founder.avatar} class="w-fit h-full object-cover rounded-md" />
 						{/if}
 						<div class="col-span-2 pl-4">
 							{#if isFilled.keyText(founder.name) }
@@ -52,6 +52,15 @@
 							<div class="text-md font-display pt-2 text-pretty line-clamp-3 overflow-hidden max-w-[24ch]">
 								<PrismicRichText field={founder.quote} />
 							</div>
+							{/if}
+
+							<!-- Linkedin -->
+							{#if isFilled.link(founder.linkedin) }
+								<PrismicLink field={founder.linkedin} aria-label="LinkedIn Profile" target="_blank" rel="noopener noreferrer">
+									<svg class="w-4 h-4 mt-4 cursor-pointer hover:text-primary-500 transition-colors duration-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+										<path d="M4.983 3.5c0 1.381-1.11 2.5-2.483 2.5S0 4.881 0 3.5 1.11 1 2.5 1s2.483 1.119 2.483 2.5ZM.2 8.999h4.566V24H.2V8.999ZM8.339 8.999h4.381v2.082h.063c.61-1.154 2.102-2.372 4.324-2.372C21.176 8.709 24 10.48 24 15.192V24h-4.566v-7.396c0-1.763-.032-4.029-2.457-4.029-2.46 0-2.836 1.922-2.836 3.909V24H8.339V8.999Z"/>
+									</svg>
+								</PrismicLink>
 							{/if}
 						</div>
 					</div>

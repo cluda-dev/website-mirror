@@ -954,6 +954,16 @@ export interface FoundersSliceDefaultPrimaryFoundersItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
 	quote: prismic.RichTextField;
+
+	/**
+	 * Linkedin field in *Founders → Default → Primary → Founders*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: founders.default.primary.founders[].linkedin
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	linkedin: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
 }
 
 /**

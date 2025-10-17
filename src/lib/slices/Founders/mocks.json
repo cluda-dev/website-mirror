@@ -85,6 +85,18 @@
 										}
 									]
 								}
+							],
+							[
+								"linkedin",
+								{
+									"__TYPE__": "LinkContent",
+									"key": "a53efdbe-900d-4c3a-85c4-6fde4207fe18",
+									"value": {
+										"__TYPE__": "ExternalLink",
+										"url": "https://prismic.io",
+										"text": "stared"
+									}
+								}
 							]
 						]
 					}
