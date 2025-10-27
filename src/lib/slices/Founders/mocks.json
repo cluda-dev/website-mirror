@@ -89,8 +89,8 @@
 							[
 								"linkedin",
 								{
-									"__TYPE__": "LinkContent",
 									"key": "a53efdbe-900d-4c3a-85c4-6fde4207fe18",
+									"__TYPE__": "LinkContent",
 									"value": {
 										"__TYPE__": "ExternalLink",
 										"url": "https://prismic.io",
