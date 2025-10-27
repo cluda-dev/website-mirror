@@ -35,13 +35,13 @@
 
 			</div>
 
-			<div class="grid md:grid-cols-2 gap-12 lg:gap-24 py-12">
+			<div class="grid md:grid-cols-3 gap-12 py-12">
 				{#each slice.primary.founders as founder }
-					<div class="founder group grid grid-cols-3 gap-2 text-white min-h-[170px]">
+					<div class="founder group grid grid-cols-3 md:grid-cols-1 lg:grid-cols-3 gap-1 text-white min-h-[170px]">
 						{#if isFilled.image(founder.avatar) }
-							<PrismicImage field={founder.avatar} class="w-fit h-full object-cover rounded-md" />
+							<PrismicImage field={founder.avatar} class="w-fit h-full lg:w-full lg:h-fit pb-0 md:pb-4 lg:pb-0 object-cover rounded-md" />
 						{/if}
-						<div class="col-span-2 pl-4 -mt-1 ">
+						<div class="col-span-2 pl-4 md:pl-0 lg:pl-4 -mt-1  ">
 							{#if isFilled.keyText(founder.name) }
 								<div class="h3 lg:h4 text-white">{founder.name}</div>
 							{/if}
