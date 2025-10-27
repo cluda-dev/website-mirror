@@ -35,21 +35,21 @@
 
 			</div>
 
-			<div class="grid md:grid-cols-3 gap-12 py-12">
+			<div class="grid md:grid-cols-3 gap-14 py-12">
 				{#each slice.primary.founders as founder }
-					<div class="founder group grid grid-cols-3 md:grid-cols-1 lg:grid-cols-3 gap-1 text-white min-h-[170px]">
+					<div class="founder group grid grid-cols-3 md:grid-cols-1 gap-4 text-white min-h-[170px]">
 						{#if isFilled.image(founder.avatar) }
-							<PrismicImage field={founder.avatar} class="w-fit h-full lg:w-full lg:h-fit pb-0 md:pb-4 lg:pb-0 object-cover rounded-md" />
+							<PrismicImage field={founder.avatar} class="w-fit h-full md:w-full md:h-fit pb-0 md:pb-4 object-cover rounded-md" />
 						{/if}
-						<div class="col-span-2 pl-4 md:pl-0 lg:pl-4 -mt-1  ">
+						<div class="col-span-2 pl-4 md:pl-0 -mt-1 md:mt-0  ">
 							{#if isFilled.keyText(founder.name) }
-								<div class="h3 lg:h4 text-white">{founder.name}</div>
+								<div class="h3 text-white">{founder.name}</div>
 							{/if}
 							{#if isFilled.keyText(founder.position) }
 								<div class="h6 text-sm text-primary-400">{founder.position}</div>
 							{/if}
 							{#if isFilled.richText(founder.quote) }
-							<div class="text-md font-display pt-2 text-pretty line-clamp-3 overflow-hidden max-w-[24ch]">
+							<div class="text-md font-display pt-2 text-pretty min-h-[3.5rem] line-clamp-3 overflow-hidden max-w-[24ch]">
 								<PrismicRichText field={founder.quote} />
 							</div>
 							{/if}
