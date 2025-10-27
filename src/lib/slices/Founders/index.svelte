@@ -39,7 +39,7 @@
 				{#each slice.primary.founders as founder }
 					<div class="founder group grid grid-cols-3 md:grid-cols-1 gap-4 text-white min-h-[170px]">
 						{#if isFilled.image(founder.avatar) }
-							<PrismicImage field={founder.avatar} class="w-fit h-full md:w-full md:h-fit pb-0 md:pb-4 object-cover rounded-md" />
+							<PrismicImage field={founder.avatar} class="w-fit h-full md:w-full md:h-fit pb-0 md:mb-4 object-cover rounded-md" />
 						{/if}
 						<div class="col-span-2 pl-4 md:pl-0 -mt-1 md:mt-0  ">
 							{#if isFilled.keyText(founder.name) }
