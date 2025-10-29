@@ -3,6 +3,9 @@
 
 	import { components } from '$lib/slices';
 	import type { PageProps } from './$types';
+	
+	import { PrismicPreview } from '@prismicio/svelte/kit';
+	import { repositoryName } from '$lib/prismicio';
 
 	const { data }: PageProps = $props();
 	
@@ -77,3 +80,5 @@
 		</div>
 	</section>
 {/if}
+
+<PrismicPreview {repositoryName} />
