@@ -13,7 +13,7 @@ const config = {
 		},
 		adapter: adapter({
 			edge: true,
-			split: true
+			split: false
 		})
 	}
 };
