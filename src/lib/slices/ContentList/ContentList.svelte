@@ -130,7 +130,7 @@
             
                         <article class="col-span-2 space-y-4 p-4 text-left">
     
-                            <div class="h3 md:h4 leading-6 md:leading-7 line-clamp-4 min-h-22 pb-1 font-display font-normal dark:text-primary-100 text-balance group-hover:text-primary-900-100">
+                            <div class="h3 md:h4 leading-6 md:leading-7 line-clamp-4 md:min-h-22 pb-1 font-display font-normal dark:text-primary-100 text-balance group-hover:text-primary-900-100">
                                 {('title' in post.data && post.data.title)
                                     || ('name' in post.data && post.data.name)
                                     || ''}
