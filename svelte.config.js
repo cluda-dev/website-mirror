@@ -2,6 +2,10 @@ import adapter from '@sveltejs/adapter-netlify';
 
 const config = {
 	kit: {
+		adapter: adapter({
+			edge: false,
+			split: true
+		}),
 		prerender: {
 			handleHttpError: ({ status, path, referrer }) => {
 				if (status === 404) {
@@ -10,11 +14,7 @@ const config = {
 				}
 				throw error(status, `Error prerendering ${path}`);
 			}
-		},
-		adapter: adapter({
-			edge: false,
-			split: true
-		})
+		}
 	}
 };
 
