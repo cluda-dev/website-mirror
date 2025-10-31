@@ -26,13 +26,17 @@ const routes: Route[] = [
  *
  * @param config - Configuration for the Prismic client.
  */
-export const createClient = ({ cookies, ...config }: CreateClientConfig = {}) => {
+export const createClient = ({ fetch, cookies, ...config }: CreateClientConfig = {}) => {
 	const client = baseCreateClient(repositoryName, {
 		routes,
+		fetch,
 		...config
 	});
 
-	enableAutoPreviews({ client, cookies });
+	if (cookies) {
+		// Ensure previews are enabled server-side (SSR)
+		enableAutoPreviews({ client, cookies });
+	}
 
 	return client;
 };
