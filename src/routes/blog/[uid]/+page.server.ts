@@ -1,8 +1,8 @@
-export const prerender = false;
-
 import { createClient } from '$lib/prismicio';
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
+
+export const prerender = false;
 
 export const load: PageServerLoad = async ({ params, fetch, cookies }) => {
 	const client = createClient({ fetch, cookies });
