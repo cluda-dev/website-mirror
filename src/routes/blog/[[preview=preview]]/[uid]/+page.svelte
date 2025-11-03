@@ -3,7 +3,7 @@
 	import { components } from '$lib/slices';
 	import type { PageProps } from './$types';
 
-	const { data }: PageProps = $props();
+	const { data, params }: PageProps = $props();
 	
 </script>
 
