@@ -3,9 +3,9 @@ import { enableAutoPreviews } from '@prismicio/svelte/kit';
 
 export const prerender = 'auto';
 
-export async function load({ url }) {
-	const client = createClient();
-	enableAutoPreviews({ client });
+export async function load(event) {
+	const client = createClient(event);
+	enableAutoPreviews({ client, event });
 
 	const navigation = await client.getSingle('main_nav');
 	const footer = await client.getSingle('footer');
@@ -13,6 +13,6 @@ export async function load({ url }) {
 	return {
 		navigation,
 		footer,
-		url: url.pathname
+		url: event.url.pathname
 	};
 }
